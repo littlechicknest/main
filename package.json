@@ -1,0 +1,17 @@
+{
+  "name": "lcn-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "import": "node tools/import-wp.mjs"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "swiper": "^14.5.0"
+  }
+}

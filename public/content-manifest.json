@@ -1,0 +1,4010 @@
+[
+ {
+  "key": "site.link.fdc37e10",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "%BASE%",
+  "value": "%BASE%",
+  "sort": 0
+ },
+ {
+  "key": "site.link.08739527",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "HOME",
+  "value": "%BASE%",
+  "sort": 1
+ },
+ {
+  "key": "site.link.aa1f58f6",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "OUR HENS",
+  "value": "%BASE%our-hens",
+  "sort": 2
+ },
+ {
+  "key": "site.link.5e55a228",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "LIVE CAM",
+  "value": "%BASE%live-cam",
+  "sort": 3
+ },
+ {
+  "key": "site.link.f9760eba",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "KIDS CORNER",
+  "value": "%BASE%kids-corner",
+  "sort": 4
+ },
+ {
+  "key": "site.link.fe1a85ee",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "PREMIUM",
+  "value": "%BASE%premium",
+  "sort": 5
+ },
+ {
+  "key": "site.link.8afcd50d",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "SHOP",
+  "value": "%BASE%shop/",
+  "sort": 6
+ },
+ {
+  "key": "site.link.a1763409",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Men’s",
+  "value": "%BASE%shop/#/shop?category=Men",
+  "sort": 7
+ },
+ {
+  "key": "site.link.73815dc0",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Women’s",
+  "value": "%BASE%shop/#/shop?category=Women",
+  "sort": 8
+ },
+ {
+  "key": "site.link.123c224f",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Kid’s",
+  "value": "%BASE%shop/#/shop?category=Kids",
+  "sort": 9
+ },
+ {
+  "key": "site.link.14f5dde9",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Accessories",
+  "value": "%BASE%shop/#/shop?category=Accessories",
+  "sort": 10
+ },
+ {
+  "key": "site.link.598217fb",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new",
+  "sort": 11
+ },
+ {
+  "key": "site.link.daecd79a",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "MEMBERSHIP",
+  "value": "%BASE%membership",
+  "sort": 12
+ },
+ {
+  "key": "site.link.fa2cfb5e",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Free Access",
+  "value": "%BASE%free-access",
+  "sort": 13
+ },
+ {
+  "key": "site.link.656b5b64",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Premium",
+  "value": "%BASE%premium",
+  "sort": 14
+ },
+ {
+  "key": "site.link.73c6dda6",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "HELP & FAQ",
+  "value": "%BASE%faq",
+  "sort": 15
+ },
+ {
+  "key": "site.link.22a340f5",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "JOIN NOW",
+  "value": "%BASE%membership-levels/",
+  "sort": 16
+ },
+ {
+  "key": "site.link.72de516f",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "From our shop Signature Ceramic Mug£12Shop now",
+  "value": "%BASE%shop/#/product/36f53d1e-e32a-42db-a8a5-fc1c08a85163?color=Ceramic%20Black",
+  "sort": 17
+ },
+ {
+  "key": "site.link.db253ec5",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Home",
+  "value": "%BASE%",
+  "sort": 18
+ },
+ {
+  "key": "site.link.430576df",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Our Hens",
+  "value": "%BASE%our-hens",
+  "sort": 19
+ },
+ {
+  "key": "site.link.74bfcf55",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Watch Live",
+  "value": "%BASE%watch-live",
+  "sort": 20
+ },
+ {
+  "key": "site.link.8286adea",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Live Cam",
+  "value": "%BASE%live-cam",
+  "sort": 21
+ },
+ {
+  "key": "site.link.118b1ddc",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Kids Corner",
+  "value": "%BASE%kids-corner",
+  "sort": 22
+ },
+ {
+  "key": "site.link.a5b9e508",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Shop",
+  "value": "%BASE%shop/",
+  "sort": 23
+ },
+ {
+  "key": "site.link.eab0857e",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "About Us",
+  "value": "%BASE%about",
+  "sort": 24
+ },
+ {
+  "key": "site.link.d9e6014a",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Contact US",
+  "value": "%BASE%contact-new",
+  "sort": 25
+ },
+ {
+  "key": "site.link.9183febb",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Membership",
+  "value": "%BASE%membership",
+  "sort": 26
+ },
+ {
+  "key": "site.link.62df8bad",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Log In",
+  "value": "%BASE%login",
+  "sort": 27
+ },
+ {
+  "key": "site.link.ae98f59a",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Try 5 Days Free",
+  "value": "%BASE%membership-checkout/?pmpro_level=1",
+  "sort": 28
+ },
+ {
+  "key": "site.link.e42e7966",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Help & FAQ",
+  "value": "%BASE%faq",
+  "sort": 29
+ },
+ {
+  "key": "site.link.910f6d0c",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 30
+ },
+ {
+  "key": "about.link.910f6d0c",
+  "page": "About Us",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 31
+ },
+ {
+  "key": "about.link.8b8f81d6",
+  "page": "About Us",
+  "kind": "link",
+  "label": "Contact page",
+  "value": "/contact-new/",
+  "sort": 32
+ },
+ {
+  "key": "about.link.e52b19e2",
+  "page": "About Us",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new/",
+  "sort": 33
+ },
+ {
+  "key": "site.link.487ec47d",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Terms & Conditions",
+  "value": "%BASE%terms-conditions",
+  "sort": 34
+ },
+ {
+  "key": "site.link.569e91b3",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Privacy Policy",
+  "value": "%BASE%privacy-policy",
+  "sort": 35
+ },
+ {
+  "key": "site.link.2512254c",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Cookie Policy",
+  "value": "%BASE%cookie-policy",
+  "sort": 36
+ },
+ {
+  "key": "site.link.5fbf8d79",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Instagram",
+  "value": "https://www.instagram.com/littlechicknest",
+  "sort": 37
+ },
+ {
+  "key": "site.link.9e6d9119",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Tiktok",
+  "value": "http://www.tiktok.com/@little.chicknest",
+  "sort": 38
+ },
+ {
+  "key": "site.link.1aa6f2cb",
+  "page": "Every page (header / menu / footer)",
+  "kind": "link",
+  "label": "Youtube",
+  "value": "https://www.youtube.com/@littlechicknest",
+  "sort": 39
+ },
+ {
+  "key": "site.image.67e882b8",
+  "page": "Every page (header / menu / footer)",
+  "kind": "image",
+  "label": "e7cf27e4f9dc65.webp",
+  "value": "%BASE%a/e7cf27e4f9dc65.webp",
+  "sort": 40
+ },
+ {
+  "key": "site.image.528d4761",
+  "page": "Every page (header / menu / footer)",
+  "kind": "image",
+  "label": "Little Chick Nest ceramic mug",
+  "value": "https://wsrv.nl/?url=https%3A%2F%2Fgroyltayfbxzsalzvsai.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fproduct-images%2Fmockups%2F36f53d1e-e32a-42db-a8a5-fc1c08a85163%2F5b57c9ea00652fb4de3ef01a.webp&w=420&output=webp",
+  "sort": 41
+ },
+ {
+  "key": "about.image.e42ae55d",
+  "page": "About Us",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 42
+ },
+ {
+  "key": "site.text.071c0055",
+  "page": "Every page (header / menu / footer)",
+  "kind": "text",
+  "label": "JOIN NOW",
+  "value": "JOIN NOW",
+  "sort": 43
+ },
+ {
+  "key": "site.text.6222c500",
+  "page": "Every page (header / menu / footer)",
+  "kind": "text",
+  "label": "£12",
+  "value": "£12",
+  "sort": 44
+ },
+ {
+  "key": "site.text.e31e2db3",
+  "page": "Every page (header / menu / footer)",
+  "kind": "text",
+  "label": "Shop now",
+  "value": "Shop now",
+  "sort": 45
+ },
+ {
+  "key": "about.text.3454ced6",
+  "page": "About Us",
+  "kind": "text",
+  "label": "About Us",
+  "value": "About Us",
+  "sort": 46
+ },
+ {
+  "key": "about.text.2957a4a4",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Meet the friendly flock behind our live farm cameras. Each h",
+  "value": "Meet the friendly flock behind our live farm cameras. Each hen has her own story and her own personality.",
+  "sort": 47
+ },
+ {
+  "key": "about.text.ae7933c9",
+  "page": "About Us",
+  "kind": "text",
+  "label": "The Story Behind the Clucks ♡",
+  "value": "The Story Behind the Clucks ♡",
+  "sort": 48
+ },
+ {
+  "key": "about.text.a3f0eaf6",
+  "page": "About Us",
+  "kind": "text",
+  "label": "About Little Chick Nest",
+  "value": "About Little Chick Nest",
+  "sort": 49
+ },
+ {
+  "key": "about.text.54503acc",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Little Chick Nest started with a simple idea: let people eve",
+  "value": "Little Chick Nest started with a simple idea: let people everywhere share the everyday life of our hens. We set up cameras around the coop, the nest boxes and the run, so you can watch them eat, explore, sunbathe and settle down for the night, live.",
+  "sort": 50
+ },
+ {
+  "key": "about.text.e2335467",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Every hen has her own name and personality, and her own page",
+  "value": "Every hen has her own name and personality, and her own page where you can get to know her. Some are bossy, some are shy, and some will do anything for a snack.",
+  "sort": 51
+ },
+ {
+  "key": "about.text.15f4e038",
+  "page": "About Us",
+  "kind": "text",
+  "label": "What you can do here",
+  "value": "What you can do here",
+  "sort": 52
+ },
+ {
+  "key": "about.text.7e12bbb4",
+  "page": "About Us",
+  "kind": "text",
+  "label": "How we look after the flock",
+  "value": "How we look after the flock",
+  "sort": 53
+ },
+ {
+  "key": "about.text.1e9e8359",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Say hello",
+  "value": "Say hello",
+  "sort": 54
+ },
+ {
+  "key": "about.text.73854ccf",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Little stories from the henhouse",
+  "value": "Little stories from the henhouse",
+  "sort": 55
+ },
+ {
+  "key": "about.text.e6be9990",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Why is there a roofing sheet in there?",
+  "value": "Why is there a roofing sheet in there?",
+  "sort": 56
+ },
+ {
+  "key": "about.text.e7262c34",
+  "page": "About Us",
+  "kind": "text",
+  "label": "We’d only put the sheet there temporarily, but then it start",
+  "value": "We’d only put the sheet there temporarily, but then it started raining and the hens took shelter under it, so we left it in place. When the rain finally stopped two days later, we took it away. The hens looked so confused and sad that we put it straight back. It may look a little makeshift, but what matters to us is that they’re happy.",
+  "sort": 57
+ },
+ {
+  "key": "about.text.5e4c782a",
+  "page": "About Us",
+  "kind": "text",
+  "label": "And why a plastic tub for water?",
+  "value": "And why a plastic tub for water?",
+  "sort": 58
+ },
+ {
+  "key": "about.text.7720c26a",
+  "page": "About Us",
+  "kind": "text",
+  "label": "We swapped their old plastic tub for a proper poultry drinke",
+  "value": "We swapped their old plastic tub for a proper poultry drinker, but the hens refused to drink from it, even in the heat. Maybe the old tub was better after all. It was easy to pop a few ice cubes into it!",
+  "sort": 59
+ },
+ {
+  "key": "about.text.21142ff7",
+  "page": "About Us",
+  "kind": "text",
+  "label": "“Whether it’s for a minute or an hour a day, there’s somethi",
+  "value": "“Whether it’s for a minute or an hour a day, there’s something lovely about watching these animals go about their lives, with their little worries and the occasional squabble. You get to see a chick hatch, get its name, take its first bite and sip of water, and make its first hop onto whatever’s nearby.",
+  "sort": 60
+ },
+ {
+  "key": "about.text.31b72105",
+  "page": "About Us",
+  "kind": "text",
+  "label": "For many of us, these moments are the only break we get from",
+  "value": "For many of us, these moments are the only break we get from everyday worries. And for younger viewers, they’re a chance to see the world a little differently. In the henhouse, in the woods or beneath the water, life goes on at its own pace, following its own rules.”",
+  "sort": 61
+ },
+ {
+  "key": "about.text.12b6fe2f",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Healthy Chickens · Better Eggs · A Greener Tomorrow",
+  "value": "Healthy Chickens · Better Eggs · A Greener Tomorrow",
+  "sort": 62
+ },
+ {
+  "key": "about.text.66b81203",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Meet Our Chickens",
+  "value": "Meet Our Chickens",
+  "sort": 63
+ },
+ {
+  "key": "about.text.60379790",
+  "page": "About Us",
+  "kind": "text",
+  "label": "Each of our chickens has a story. Visit their individual pag",
+  "value": "Each of our chickens has a story. Visit their individual page to learn more about their personality, care, and what makes them special.",
+  "sort": 64
+ },
+ {
+  "key": "about.text.354e7662",
+  "page": "About Us",
+  "kind": "text",
+  "label": "CONTACT US",
+  "value": "CONTACT US",
+  "sort": 65
+ },
+ {
+  "key": "site.text.d64f067f",
+  "page": "Every page (header / menu / footer)",
+  "kind": "text",
+  "label": "© All Rights Reserved 2026 | Little Chick Nest",
+  "value": "© All Rights Reserved 2026 | Little Chick Nest",
+  "sort": 66
+ },
+ {
+  "key": "site.text.0f6018be",
+  "page": "Every page (header / menu / footer)",
+  "kind": "text",
+  "label": "Terms & Conditions",
+  "value": "Terms & Conditions",
+  "sort": 67
+ },
+ {
+  "key": "site.text.76d9da26",
+  "page": "Every page (header / menu / footer)",
+  "kind": "text",
+  "label": "Privacy Policy",
+  "value": "Privacy Policy",
+  "sort": 68
+ },
+ {
+  "key": "site.text.a7680ee0",
+  "page": "Every page (header / menu / footer)",
+  "kind": "text",
+  "label": "Cookie Policy",
+  "value": "Cookie Policy",
+  "sort": 69
+ },
+ {
+  "key": "contact-new.link.910f6d0c",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 70
+ },
+ {
+  "key": "contact-new.link.72ec93c3",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Email Us",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 71
+ },
+ {
+  "key": "contact-new.link.9bd01ca9",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Call Us",
+  "value": "tel:00000000",
+  "sort": 72
+ },
+ {
+  "key": "contact-new.link.d2c1df06",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Our Location",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 73
+ },
+ {
+  "key": "contact-new.link.5fbf8d79",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Instagram",
+  "value": "https://www.instagram.com/littlechicknest",
+  "sort": 74
+ },
+ {
+  "key": "contact-new.link.1aa6f2cb",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Youtube",
+  "value": "https://www.youtube.com/@littlechicknest",
+  "sort": 75
+ },
+ {
+  "key": "contact-new.link.9e6d9119",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Tiktok",
+  "value": "http://www.tiktok.com/@little.chicknest",
+  "sort": 76
+ },
+ {
+  "key": "contact-new.link.e7015c32",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Need Help",
+  "value": "%BASE%faq",
+  "sort": 77
+ },
+ {
+  "key": "contact-new.image.e42ae55d",
+  "page": "Contact Us",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 78
+ },
+ {
+  "key": "contact-new.text.997bc03e",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "We’d Love to Hear From You!",
+  "value": "We’d Love to Hear From You!",
+  "sort": 79
+ },
+ {
+  "key": "contact-new.text.3070c9d2",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "Little questions. Big conversations. ♡",
+  "value": "Little questions. Big conversations. ♡",
+  "sort": 80
+ },
+ {
+  "key": "contact-new.text.9b831b5a",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "❧ Contact Information",
+  "value": "❧ Contact Information",
+  "sort": 81
+ },
+ {
+  "key": "contact-new.text.73e919de",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "You can reach us through any of the following channels.",
+  "value": "You can reach us through any of the following channels.",
+  "sort": 82
+ },
+ {
+  "key": "contact-new.text.e29c4257",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "london eye (We’re a small family-run nest!)",
+  "value": "london eye (We’re a small family-run nest!)",
+  "sort": 83
+ },
+ {
+  "key": "contact-new.text.21eb5269",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "Follow Our Journey",
+  "value": "Follow Our Journey",
+  "sort": 84
+ },
+ {
+  "key": "contact-new.text.dda9f1b0",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "☏ Send Us a Message",
+  "value": "☏ Send Us a Message",
+  "sort": 85
+ },
+ {
+  "key": "contact-new.text.10dadbac",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "Fill out the form below and we’ll get back to you as soon as",
+  "value": "Fill out the form below and we’ll get back to you as soon as possible.",
+  "sort": 86
+ },
+ {
+  "key": "contact-new.text.f8d8e970",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "Send",
+  "value": "Send",
+  "sort": 87
+ },
+ {
+  "key": "contact-new.text.cd89c9d2",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "Before You Reach Out...",
+  "value": "Before You Reach Out...",
+  "sort": 88
+ },
+ {
+  "key": "contact-new.text.5f9be089",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "We’re happy to help!",
+  "value": "We’re happy to help!",
+  "sort": 89
+ },
+ {
+  "key": "contact-new.text.755993e4",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "You might find the answer to your question in our FAQ sectio",
+  "value": "You might find the answer to your question in our FAQ section.",
+  "sort": 90
+ },
+ {
+  "key": "contact-new.text.427f2351",
+  "page": "Contact Us",
+  "kind": "text",
+  "label": "Need Help",
+  "value": "Need Help",
+  "sort": 91
+ },
+ {
+  "key": "cookie-policy.link.910f6d0c",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 92
+ },
+ {
+  "key": "cookie-policy.link.b70b128f",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "1. Cookies are just small files",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 93
+ },
+ {
+  "key": "cookie-policy.link.6b1de758",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "2. Essential cookies keep it working",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 94
+ },
+ {
+  "key": "cookie-policy.link.70c1f62a",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "3. No analytics cookies right now",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 95
+ },
+ {
+  "key": "cookie-policy.link.892f091b",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "4. No advertising cookies",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 96
+ },
+ {
+  "key": "cookie-policy.link.e144c3b6",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "5. YouTube sets its own cookies",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 97
+ },
+ {
+  "key": "cookie-policy.link.532a94de",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "6. Only essential cookies run by default",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 98
+ },
+ {
+  "key": "cookie-policy.link.ce74396c",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "7. You can change your mind",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 99
+ },
+ {
+  "key": "cookie-policy.link.0e918069",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "8. Blocking cookies is your call ",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 100
+ },
+ {
+  "key": "cookie-policy.link.00ff161f",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "8. Blocking cookies is your call",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 101
+ },
+ {
+  "key": "cookie-policy.link.e52b19e2",
+  "page": "Cookie Policy",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new/",
+  "sort": 102
+ },
+ {
+  "key": "cookie-policy.image.e42ae55d",
+  "page": "Cookie Policy",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 103
+ },
+ {
+  "key": "cookie-policy.text.a7680ee0",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "Cookie Policy",
+  "value": "Cookie Policy",
+  "sort": 104
+ },
+ {
+  "key": "cookie-policy.text.830fcd24",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "Happy To Help ♡",
+  "value": "Happy To Help ♡",
+  "sort": 105
+ },
+ {
+  "key": "cookie-policy.text.a49852c9",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "They let the site remember you from one page to the next.",
+  "value": "They let the site remember you from one page to the next.",
+  "sort": 106
+ },
+ {
+  "key": "cookie-policy.text.f28663d5",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "They keep you logged in, hold your basket and help payment g",
+  "value": "They keep you logged in, hold your basket and help payment go through.",
+  "sort": 107
+ },
+ {
+  "key": "cookie-policy.text.939f6960",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "We don't use analytics at the moment. If we add it, it will ",
+  "value": "We don't use analytics at the moment. If we add it, it will only run with your permission.",
+  "sort": 108
+ },
+ {
+  "key": "cookie-policy.text.91a4593a",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "We don't use advertising or social media tracking cookies.",
+  "value": "We don't use advertising or social media tracking cookies.",
+  "sort": 109
+ },
+ {
+  "key": "cookie-policy.text.cf5ae098",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "If you press play on an embedded video, YouTube's rules appl",
+  "value": "If you press play on an embedded video, YouTube's rules apply to that.",
+  "sort": 110
+ },
+ {
+  "key": "cookie-policy.text.ee7f3a1b",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "Everything else waits until you choose. No sneaky pre-ticked",
+  "value": "Everything else waits until you choose. No sneaky pre-ticked boxes.",
+  "sort": 111
+ },
+ {
+  "key": "cookie-policy.text.58cfa339",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "Use \"Cookie preferences\" on the site any time to switch thin",
+  "value": "Use \"Cookie preferences\" on the site any time to switch things off.",
+  "sort": 112
+ },
+ {
+  "key": "cookie-policy.text.e1dc9420",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "It just means you'll be logged out and can't complete a chec",
+  "value": "It just means you'll be logged out and can't complete a checkout.",
+  "sort": 113
+ },
+ {
+  "key": "cookie-policy.text.c3c15199",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "Still have a question?",
+  "value": "Still have a question?",
+  "sort": 114
+ },
+ {
+  "key": "cookie-policy.text.5f9be089",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "We’re happy to help!",
+  "value": "We’re happy to help!",
+  "sort": 115
+ },
+ {
+  "key": "cookie-policy.text.6571d1a1",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "If you didn’t find what you’re looking for, feel free to rea",
+  "value": "If you didn’t find what you’re looking for, feel free to reach out. Our team will get back to you as soon as possible.",
+  "sort": 116
+ },
+ {
+  "key": "cookie-policy.text.354e7662",
+  "page": "Cookie Policy",
+  "kind": "text",
+  "label": "CONTACT US",
+  "value": "CONTACT US",
+  "sort": 117
+ },
+ {
+  "key": "faq.link.910f6d0c",
+  "page": "Help & FAQ",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 118
+ },
+ {
+  "key": "faq.link.327f62c9",
+  "page": "Help & FAQ",
+  "kind": "link",
+  "label": "Our Hens",
+  "value": "/our-hens/",
+  "sort": 119
+ },
+ {
+  "key": "faq.link.29188435",
+  "page": "Help & FAQ",
+  "kind": "link",
+  "label": "littlechicknest@gmail.com",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 120
+ },
+ {
+  "key": "faq.link.3739c5cc",
+  "page": "Help & FAQ",
+  "kind": "link",
+  "label": "Live Cam",
+  "value": "/live-cam/",
+  "sort": 121
+ },
+ {
+  "key": "faq.link.e52b19e2",
+  "page": "Help & FAQ",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new/",
+  "sort": 122
+ },
+ {
+  "key": "faq.image.e42ae55d",
+  "page": "Help & FAQ",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 123
+ },
+ {
+  "key": "faq.text.c663ebd6",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "HELP & FAQ",
+  "value": "HELP & FAQ",
+  "sort": 124
+ },
+ {
+  "key": "faq.text.08bcdace",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Frequently Asked Questions",
+  "value": "Frequently Asked Questions",
+  "sort": 125
+ },
+ {
+  "key": "faq.text.28fba7fe",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Find quick answers about our hens, memberships, the shop and",
+  "value": "Find quick answers about our hens, memberships, the shop and more.",
+  "sort": 126
+ },
+ {
+  "key": "faq.text.4ed02efa",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "We're here to help!♡",
+  "value": "We're here to help!♡",
+  "sort": 127
+ },
+ {
+  "key": "faq.text.d916dcca",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "General Information",
+  "value": "General Information",
+  "sort": 128
+ },
+ {
+  "key": "faq.text.8a953f12",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "What is Little Chick Nest?",
+  "value": "What is Little Chick Nest?",
+  "sort": 129
+ },
+ {
+  "key": "faq.text.cdef5aaa",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "A small, family-run nest with live cameras on our hens. Watc",
+  "value": "A small, family-run nest with live cameras on our hens. Watch them live, get to know each hen on her own page, and play the free games in Kids Corner.",
+  "sort": 130
+ },
+ {
+  "key": "faq.text.5bed6c00",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Who are the hens?",
+  "value": "Who are the hens?",
+  "sort": 131
+ },
+ {
+  "key": "faq.text.0a4a78a2",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "How did you start?",
+  "value": "How did you start?",
+  "sort": 132
+ },
+ {
+  "key": "faq.text.40473a0a",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Little Chick Nest began from a love of hens and nature, and ",
+  "value": "Little Chick Nest began from a love of hens and nature, and wanting to share that with families everywhere.",
+  "sort": 133
+ },
+ {
+  "key": "faq.text.edf89682",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Is it suitable for children?",
+  "value": "Is it suitable for children?",
+  "sort": 134
+ },
+ {
+  "key": "faq.text.68ca5c83",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Yes. The cameras are calm and family friendly, and Kids Corn",
+  "value": "Yes. The cameras are calm and family friendly, and Kids Corner games are free with no purchases.",
+  "sort": 135
+ },
+ {
+  "key": "faq.text.607b5190",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Is the stream really live?",
+  "value": "Is the stream really live?",
+  "sort": 136
+ },
+ {
+  "key": "faq.text.a34ba0fc",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Yes. The cameras show what is happening right now. Sometimes",
+  "value": "Yes. The cameras show what is happening right now. Sometimes a camera goes offline because of power, weather or the hens’ wellbeing.",
+  "sort": 137
+ },
+ {
+  "key": "faq.text.9546fb11",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Memberships & Payment",
+  "value": "Memberships & Payment",
+  "sort": 138
+ },
+ {
+  "key": "faq.text.6bba1052",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Plans, payment and renewals.",
+  "value": "Plans, payment and renewals.",
+  "sort": 139
+ },
+ {
+  "key": "faq.text.9efa5ada",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "What plans do you have?",
+  "value": "What plans do you have?",
+  "sort": 140
+ },
+ {
+  "key": "faq.text.3a39c31b",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Free Access is free for 5 days. Premium is £5.99 a month for",
+  "value": "Free Access is free for 5 days. Premium is £5.99 a month for every camera, and you can cancel any time.",
+  "sort": 141
+ },
+ {
+  "key": "faq.text.da09a92d",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "How do I pay?",
+  "value": "How do I pay?",
+  "sort": 142
+ },
+ {
+  "key": "faq.text.5c2a28d2",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Pay securely by card at checkout. Payments are handled by St",
+  "value": "Pay securely by card at checkout. Payments are handled by Stripe, and we never see your full card number.",
+  "sort": 143
+ },
+ {
+  "key": "faq.text.33567ce2",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Does Premium renew automatically?",
+  "value": "Does Premium renew automatically?",
+  "sort": 144
+ },
+ {
+  "key": "faq.text.e33e0d5f",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Yes. Premium is £5.99 a month and renews automatically, so y",
+  "value": "Yes. Premium is £5.99 a month and renews automatically, so you never miss a moment. You can cancel any time from your account page, and you keep access until the end of the month you have paid for.",
+  "sort": 145
+ },
+ {
+  "key": "faq.text.dc87f5bf",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "I need help with my membership",
+  "value": "I need help with my membership",
+  "sort": 146
+ },
+ {
+  "key": "faq.text.6a2e155d",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Shop & Delivery",
+  "value": "Shop & Delivery",
+  "sort": 147
+ },
+ {
+  "key": "faq.text.efcffab8",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Our shop: how items are made and delivered.",
+  "value": "Our shop: how items are made and delivered.",
+  "sort": 148
+ },
+ {
+  "key": "faq.text.dd4ff4ff",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "What can I buy in the shop?",
+  "value": "What can I buy in the shop?",
+  "sort": 149
+ },
+ {
+  "key": "faq.text.3efab159",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Little Chick Nest clothes, mugs and accessories. Every purch",
+  "value": "Little Chick Nest clothes, mugs and accessories. Every purchase supports our flock.",
+  "sort": 150
+ },
+ {
+  "key": "faq.text.85ac55e8",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "How are shop items made?",
+  "value": "How are shop items made?",
+  "sort": 151
+ },
+ {
+  "key": "faq.text.66c1f0f5",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Each item is printed to order by our print partner and then ",
+  "value": "Each item is printed to order by our print partner and then shipped to you.",
+  "sort": 152
+ },
+ {
+  "key": "faq.text.1db9965f",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "How long does delivery take?",
+  "value": "How long does delivery take?",
+  "sort": 153
+ },
+ {
+  "key": "faq.text.f85b63da",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "It depends on where you live. You will see the delivery opti",
+  "value": "It depends on where you live. You will see the delivery options and times at checkout.",
+  "sort": 154
+ },
+ {
+  "key": "faq.text.91f97292",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Can I return an item?",
+  "value": "Can I return an item?",
+  "sort": 155
+ },
+ {
+  "key": "faq.text.19450c26",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Unused items can be returned within 14 days. If something ar",
+  "value": "Unused items can be returned within 14 days. If something arrives faulty, we refund it.",
+  "sort": 156
+ },
+ {
+  "key": "faq.text.58121b1e",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Cameras & Watching",
+  "value": "Cameras & Watching",
+  "sort": 157
+ },
+ {
+  "key": "faq.text.510bb231",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "How to watch, and what to do if a camera is offline.",
+  "value": "How to watch, and what to do if a camera is offline.",
+  "sort": 158
+ },
+ {
+  "key": "faq.text.af747808",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "How do I watch the cameras?",
+  "value": "How do I watch the cameras?",
+  "sort": 159
+ },
+ {
+  "key": "faq.text.6ddee0a0",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Why is a camera offline?",
+  "value": "Why is a camera offline?",
+  "sort": 160
+ },
+ {
+  "key": "faq.text.850a4933",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Power cuts, bad weather or the hens’ needs can take a camera",
+  "value": "Power cuts, bad weather or the hens’ needs can take a camera offline for a while. We always try to bring it back quickly.",
+  "sort": 161
+ },
+ {
+  "key": "faq.text.d96b04d7",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Can I share my login?",
+  "value": "Can I share my login?",
+  "sort": 162
+ },
+ {
+  "key": "faq.text.fe6a690d",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Please don’t. Your membership is for you and your household ",
+  "value": "Please don’t. Your membership is for you and your household only.",
+  "sort": 163
+ },
+ {
+  "key": "faq.text.100136d4",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Can I get the app?",
+  "value": "Can I get the app?",
+  "sort": 164
+ },
+ {
+  "key": "faq.text.c3c15199",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "Still have a question?",
+  "value": "Still have a question?",
+  "sort": 165
+ },
+ {
+  "key": "faq.text.5f9be089",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "We’re happy to help!",
+  "value": "We’re happy to help!",
+  "sort": 166
+ },
+ {
+  "key": "faq.text.6571d1a1",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "If you didn’t find what you’re looking for, feel free to rea",
+  "value": "If you didn’t find what you’re looking for, feel free to reach out. Our team will get back to you as soon as possible.",
+  "sort": 167
+ },
+ {
+  "key": "faq.text.354e7662",
+  "page": "Help & FAQ",
+  "kind": "text",
+  "label": "CONTACT US",
+  "value": "CONTACT US",
+  "sort": 168
+ },
+ {
+  "key": "free-access.link.910f6d0c",
+  "page": "Free Access",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 169
+ },
+ {
+  "key": "free-access.image.e42ae55d",
+  "page": "Free Access",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 170
+ },
+ {
+  "key": "home.link.910f6d0c",
+  "page": "Home",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 171
+ },
+ {
+  "key": "home.link.82dd5f8f",
+  "page": "Home",
+  "kind": "link",
+  "label": "Shop now",
+  "value": "%BASE%shop/",
+  "sort": 172
+ },
+ {
+  "key": "home.link.dce941c9",
+  "page": "Home",
+  "kind": "link",
+  "label": "GET PREMIUM ACCESS",
+  "value": "%BASE%membership-checkout/?pmpro_level=3",
+  "sort": 173
+ },
+ {
+  "key": "home.link.e80d0f42",
+  "page": "Home",
+  "kind": "link",
+  "label": "Ask us how",
+  "value": "%BASE%contact-new/",
+  "sort": 174
+ },
+ {
+  "key": "home.link.20b019ad",
+  "page": "Home",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/peep-and-puzzle.html",
+  "sort": 175
+ },
+ {
+  "key": "home.link.1e3910cf",
+  "page": "Home",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/flappy-chicken.html",
+  "sort": 176
+ },
+ {
+  "key": "home.link.ee869556",
+  "page": "Home",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/space-chicken.html",
+  "sort": 177
+ },
+ {
+  "key": "home.link.bb2b5be0",
+  "page": "Home",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/chicken-dash.html",
+  "sort": 178
+ },
+ {
+  "key": "home.link.c9c054b1",
+  "page": "Home",
+  "kind": "link",
+  "label": "See all games →",
+  "value": "/kids-corner/",
+  "sort": 179
+ },
+ {
+  "key": "home.link.cfb7445e",
+  "page": "Home",
+  "kind": "link",
+  "label": "SHOP NOW",
+  "value": "%BASE%shop/",
+  "sort": 180
+ },
+ {
+  "key": "home.image.89bbe2a1",
+  "page": "Home",
+  "kind": "image",
+  "label": "Dad and kids watching chicks in the incubator",
+  "value": "%BASE%a/510dcb9a4ddf73.webp",
+  "sort": 181
+ },
+ {
+  "key": "home.image.ee06b452",
+  "page": "Home",
+  "kind": "image",
+  "label": "Family watching chicks hatch",
+  "value": "%BASE%a/e53c3b5b257ae7.webp",
+  "sort": 182
+ },
+ {
+  "key": "home.image.67e882b8",
+  "page": "Home",
+  "kind": "image",
+  "label": "e7cf27e4f9dc65.webp",
+  "value": "%BASE%a/e7cf27e4f9dc65.webp",
+  "sort": 183
+ },
+ {
+  "key": "home.image.f96ec84b",
+  "page": "Home",
+  "kind": "image",
+  "label": "Little Chick Nest app icon",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 184
+ },
+ {
+  "key": "home.image.1a1f1670",
+  "page": "Home",
+  "kind": "image",
+  "label": "aa30bfc104d0a9.png",
+  "value": "%BASE%a/aa30bfc104d0a9.png",
+  "sort": 185
+ },
+ {
+  "key": "home.image.9d1ee845",
+  "page": "Home",
+  "kind": "image",
+  "label": "41ab68a6df4b0f.png",
+  "value": "%BASE%a/41ab68a6df4b0f.png",
+  "sort": 186
+ },
+ {
+  "key": "home.image.504f29ca",
+  "page": "Home",
+  "kind": "image",
+  "label": "6749411484f604.png",
+  "value": "%BASE%a/6749411484f604.png",
+  "sort": 187
+ },
+ {
+  "key": "home.image.5e9ec24a",
+  "page": "Home",
+  "kind": "image",
+  "label": "75f102c1a23fec.png",
+  "value": "%BASE%a/75f102c1a23fec.png",
+  "sort": 188
+ },
+ {
+  "key": "home.image.9952f93b",
+  "page": "Home",
+  "kind": "image",
+  "label": "fe20a8780314f1.png",
+  "value": "%BASE%a/fe20a8780314f1.png",
+  "sort": 189
+ },
+ {
+  "key": "home.image.e42ae55d",
+  "page": "Home",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 190
+ },
+ {
+  "key": "home.video.b69e65db",
+  "page": "Home",
+  "kind": "video",
+  "label": "Members Livestream (YouTube id)",
+  "value": "rC2i9RB6pPw",
+  "sort": 191
+ },
+ {
+  "key": "home.video.81448ad2",
+  "page": "Home",
+  "kind": "video",
+  "label": "Incubator live (YouTube id)",
+  "value": "mNg_NBOtyFE",
+  "sort": 192
+ },
+ {
+  "key": "home.text.e7f1f89a",
+  "page": "Home",
+  "kind": "text",
+  "label": "Watch our happy hens, live.",
+  "value": "Watch our happy hens, live.",
+  "sort": 193
+ },
+ {
+  "key": "home.text.22615ba8",
+  "page": "Home",
+  "kind": "text",
+  "label": "Relax with our live cameras, 24/7.",
+  "value": "Relax with our live cameras, 24/7.",
+  "sort": 194
+ },
+ {
+  "key": "home.text.e31e2db3",
+  "page": "Home",
+  "kind": "text",
+  "label": "Shop now",
+  "value": "Shop now",
+  "sort": 195
+ },
+ {
+  "key": "home.text.d819faa9",
+  "page": "Home",
+  "kind": "text",
+  "label": "Our chicks are on their way!",
+  "value": "Our chicks are on their way!",
+  "sort": 196
+ },
+ {
+  "key": "home.text.741d8529",
+  "page": "Home",
+  "kind": "text",
+  "label": "12 December",
+  "value": "12 December",
+  "sort": 197
+ },
+ {
+  "key": "home.text.4785dac0",
+  "page": "Home",
+  "kind": "text",
+  "label": "Premium Access",
+  "value": "Premium Access",
+  "sort": 198
+ },
+ {
+  "key": "home.text.bbb5d19a",
+  "page": "Home",
+  "kind": "text",
+  "label": "MOST POPULAR",
+  "value": "MOST POPULAR",
+  "sort": 199
+ },
+ {
+  "key": "home.text.731bf58c",
+  "page": "Home",
+  "kind": "text",
+  "label": "BEST VALUE",
+  "value": "BEST VALUE",
+  "sort": 200
+ },
+ {
+  "key": "home.text.419208be",
+  "page": "Home",
+  "kind": "text",
+  "label": "ALL POSSIBLE CAMERAS",
+  "value": "ALL POSSIBLE CAMERAS",
+  "sort": 201
+ },
+ {
+  "key": "home.text.31836d5a",
+  "page": "Home",
+  "kind": "text",
+  "label": "£5.99",
+  "value": "£5.99",
+  "sort": 202
+ },
+ {
+  "key": "home.text.14a84f03",
+  "page": "Home",
+  "kind": "text",
+  "label": "Access to all cameras, 24/7",
+  "value": "Access to all cameras, 24/7",
+  "sort": 203
+ },
+ {
+  "key": "home.text.2fac22d1",
+  "page": "Home",
+  "kind": "text",
+  "label": "Watch your favourite hens and chicks every day",
+  "value": "Watch your favourite hens and chicks every day",
+  "sort": 204
+ },
+ {
+  "key": "home.text.d7049339",
+  "page": "Home",
+  "kind": "text",
+  "label": "Hens life on your mobile with our app",
+  "value": "Hens life on your mobile with our app",
+  "sort": 205
+ },
+ {
+  "key": "home.text.d5b430dc",
+  "page": "Home",
+  "kind": "text",
+  "label": "Renews monthly, so you never miss a moment",
+  "value": "Renews monthly, so you never miss a moment",
+  "sort": 206
+ },
+ {
+  "key": "home.text.d4618b88",
+  "page": "Home",
+  "kind": "text",
+  "label": "GET PREMIUM ACCESS",
+  "value": "GET PREMIUM ACCESS",
+  "sort": 207
+ },
+ {
+  "key": "home.text.efd870c0",
+  "page": "Home",
+  "kind": "text",
+  "label": "Every camera, one pass",
+  "value": "Every camera, one pass",
+  "sort": 208
+ },
+ {
+  "key": "home.text.be957001",
+  "page": "Home",
+  "kind": "text",
+  "label": "11 cameras",
+  "value": "11 cameras",
+  "sort": 209
+ },
+ {
+  "key": "home.text.19855f8c",
+  "page": "Home",
+  "kind": "text",
+  "label": "Give it as a gift.",
+  "value": "Give it as a gift.",
+  "sort": 210
+ },
+ {
+  "key": "home.text.d57e8f98",
+  "page": "Home",
+  "kind": "text",
+  "label": "OUR HENS",
+  "value": "OUR HENS",
+  "sort": 211
+ },
+ {
+  "key": "home.text.a6dc9cb2",
+  "page": "Home",
+  "kind": "text",
+  "label": "Why Families Love Us",
+  "value": "Why Families Love Us",
+  "sort": 212
+ },
+ {
+  "key": "home.text.1598c92d",
+  "page": "Home",
+  "kind": "text",
+  "label": "Life in the Nest",
+  "value": "Life in the Nest",
+  "sort": 213
+ },
+ {
+  "key": "home.text.a3e94515",
+  "page": "Home",
+  "kind": "text",
+  "label": "Watching the hens every day, as they’re always looking for s",
+  "value": "Watching the hens every day, as they’re always looking for something.",
+  "sort": 214
+ },
+ {
+  "key": "home.text.e9419d01",
+  "page": "Home",
+  "kind": "text",
+  "label": "New",
+  "value": "New",
+  "sort": 215
+ },
+ {
+  "key": "home.text.a25f6a6a",
+  "page": "Home",
+  "kind": "text",
+  "label": "Hens life on your mobile",
+  "value": "Hens life on your mobile",
+  "sort": 216
+ },
+ {
+  "key": "home.text.d77f2137",
+  "page": "Home",
+  "kind": "text",
+  "label": "Get the Little Chick Nest app and watch the flock live in on",
+  "value": "Get the Little Chick Nest app and watch the flock live in one tap, right from your home screen. A minute or an hour a day, there’s always something going on in the henhouse.",
+  "sort": 217
+ },
+ {
+  "key": "home.text.ad21efbf",
+  "page": "Home",
+  "kind": "text",
+  "label": "Every camera you have access to",
+  "value": "Every camera you have access to",
+  "sort": 218
+ },
+ {
+  "key": "home.text.44b4669b",
+  "page": "Home",
+  "kind": "text",
+  "label": "Opens straight to the live view",
+  "value": "Opens straight to the live view",
+  "sort": 219
+ },
+ {
+  "key": "home.text.226de5f6",
+  "page": "Home",
+  "kind": "text",
+  "label": "Free to install, no app store needed",
+  "value": "Free to install, no app store needed",
+  "sort": 220
+ },
+ {
+  "key": "home.text.a7dea2aa",
+  "page": "Home",
+  "kind": "text",
+  "label": "Kids Corner",
+  "value": "Kids Corner",
+  "sort": 221
+ },
+ {
+  "key": "home.text.609a23d4",
+  "page": "Home",
+  "kind": "text",
+  "label": "Peep & Puzzle",
+  "value": "Peep & Puzzle",
+  "sort": 222
+ },
+ {
+  "key": "home.text.d7273ea2",
+  "page": "Home",
+  "kind": "text",
+  "label": "Play Now",
+  "value": "Play Now",
+  "sort": 223
+ },
+ {
+  "key": "home.text.4cb38dbd",
+  "page": "Home",
+  "kind": "text",
+  "label": "Flappy Chicken",
+  "value": "Flappy Chicken",
+  "sort": 224
+ },
+ {
+  "key": "home.text.42f23047",
+  "page": "Home",
+  "kind": "text",
+  "label": "Space Chicken",
+  "value": "Space Chicken",
+  "sort": 225
+ },
+ {
+  "key": "home.text.1d83a831",
+  "page": "Home",
+  "kind": "text",
+  "label": "Run, little chick, run!",
+  "value": "Run, little chick, run!",
+  "sort": 226
+ },
+ {
+  "key": "home.text.30070ab6",
+  "page": "Home",
+  "kind": "text",
+  "label": "Shop our collection",
+  "value": "Shop our collection",
+  "sort": 227
+ },
+ {
+  "key": "home.text.9020d0da",
+  "page": "Home",
+  "kind": "text",
+  "label": "SHOP NOW",
+  "value": "SHOP NOW",
+  "sort": 228
+ },
+ {
+  "key": "home.text.0a2c67db",
+  "page": "Home",
+  "kind": "text",
+  "label": "A cozy online sanctuary made for you.",
+  "value": "A cozy online sanctuary made for you.",
+  "sort": 229
+ },
+ {
+  "key": "home.text.10e9d3bc",
+  "page": "Home",
+  "kind": "text",
+  "label": "Subscribe",
+  "value": "Subscribe",
+  "sort": 230
+ },
+ {
+  "key": "home.text.021f0a40",
+  "page": "Home",
+  "kind": "text",
+  "label": "Made with love for you.",
+  "value": "Made with love for you.",
+  "sort": 231
+ },
+ {
+  "key": "kids-corner.link.910f6d0c",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 232
+ },
+ {
+  "key": "kids-corner.link.20b019ad",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/peep-and-puzzle.html",
+  "sort": 233
+ },
+ {
+  "key": "kids-corner.link.1e3910cf",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/flappy-chicken.html",
+  "sort": 234
+ },
+ {
+  "key": "kids-corner.link.ee869556",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/space-chicken.html",
+  "sort": 235
+ },
+ {
+  "key": "kids-corner.link.83144ba7",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/chicken-farm.html",
+  "sort": 236
+ },
+ {
+  "key": "kids-corner.link.d10a5263",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/chicken-crossing.html",
+  "sort": 237
+ },
+ {
+  "key": "kids-corner.link.13d566dc",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/little-chick-nest-rainbow-rescue.html",
+  "sort": 238
+ },
+ {
+  "key": "kids-corner.link.94de42c8",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/chicken-snake.html",
+  "sort": 239
+ },
+ {
+  "key": "kids-corner.link.bb2b5be0",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/chicken-dash.html",
+  "sort": 240
+ },
+ {
+  "key": "kids-corner.link.4185bb6b",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "Play Now",
+  "value": "%BASE%games/chick-colors.html",
+  "sort": 241
+ },
+ {
+  "key": "kids-corner.link.cfb7445e",
+  "page": "Kids Corner",
+  "kind": "link",
+  "label": "SHOP NOW",
+  "value": "%BASE%shop/",
+  "sort": 242
+ },
+ {
+  "key": "kids-corner.image.1c76362e",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "429cd875eef97f.png",
+  "value": "%BASE%a/429cd875eef97f.png",
+  "sort": 243
+ },
+ {
+  "key": "kids-corner.image.1a1f1670",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "aa30bfc104d0a9.png",
+  "value": "%BASE%a/aa30bfc104d0a9.png",
+  "sort": 244
+ },
+ {
+  "key": "kids-corner.image.9d1ee845",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "41ab68a6df4b0f.png",
+  "value": "%BASE%a/41ab68a6df4b0f.png",
+  "sort": 245
+ },
+ {
+  "key": "kids-corner.image.504f29ca",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "6749411484f604.png",
+  "value": "%BASE%a/6749411484f604.png",
+  "sort": 246
+ },
+ {
+  "key": "kids-corner.image.fad62758",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "14cc1625d245df.png",
+  "value": "%BASE%a/14cc1625d245df.png",
+  "sort": 247
+ },
+ {
+  "key": "kids-corner.image.60552f09",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "18dcc2e58896fd.png",
+  "value": "%BASE%a/18dcc2e58896fd.png",
+  "sort": 248
+ },
+ {
+  "key": "kids-corner.image.07b81bf7",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "004c9f29c81cdb.png",
+  "value": "%BASE%a/004c9f29c81cdb.png",
+  "sort": 249
+ },
+ {
+  "key": "kids-corner.image.0303233d",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "720b1cb27b9455.png",
+  "value": "%BASE%a/720b1cb27b9455.png",
+  "sort": 250
+ },
+ {
+  "key": "kids-corner.image.5e9ec24a",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "75f102c1a23fec.png",
+  "value": "%BASE%a/75f102c1a23fec.png",
+  "sort": 251
+ },
+ {
+  "key": "kids-corner.image.8146ad4a",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "a3559d063abd02.png",
+  "value": "%BASE%a/a3559d063abd02.png",
+  "sort": 252
+ },
+ {
+  "key": "kids-corner.image.9952f93b",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "fe20a8780314f1.png",
+  "value": "%BASE%a/fe20a8780314f1.png",
+  "sort": 253
+ },
+ {
+  "key": "kids-corner.image.e42ae55d",
+  "page": "Kids Corner",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 254
+ },
+ {
+  "key": "kids-corner.text.586ed143",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Little Games, Big Adventures!",
+  "value": "Little Games, Big Adventures!",
+  "sort": 255
+ },
+ {
+  "key": "kids-corner.text.a99f501d",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "PLAY GAMES",
+  "value": "PLAY GAMES",
+  "sort": 256
+ },
+ {
+  "key": "kids-corner.text.a7dea2aa",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Kids Corner",
+  "value": "Kids Corner",
+  "sort": 257
+ },
+ {
+  "key": "kids-corner.text.609a23d4",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Peep & Puzzle",
+  "value": "Peep & Puzzle",
+  "sort": 258
+ },
+ {
+  "key": "kids-corner.text.d7273ea2",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Play Now",
+  "value": "Play Now",
+  "sort": 259
+ },
+ {
+  "key": "kids-corner.text.4cb38dbd",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Flappy Chicken",
+  "value": "Flappy Chicken",
+  "sort": 260
+ },
+ {
+  "key": "kids-corner.text.42f23047",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Space Chicken",
+  "value": "Space Chicken",
+  "sort": 261
+ },
+ {
+  "key": "kids-corner.text.f8511204",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Chicken Farm",
+  "value": "Chicken Farm",
+  "sort": 262
+ },
+ {
+  "key": "kids-corner.text.01d0194d",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Chicken Crossing",
+  "value": "Chicken Crossing",
+  "sort": 263
+ },
+ {
+  "key": "kids-corner.text.77cf6ab5",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Chicken Nest: Rainbow Rescue",
+  "value": "Chicken Nest: Rainbow Rescue",
+  "sort": 264
+ },
+ {
+  "key": "kids-corner.text.d42c3f69",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "One Little Chick",
+  "value": "One Little Chick",
+  "sort": 265
+ },
+ {
+  "key": "kids-corner.text.1d83a831",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Run, little chick, run!",
+  "value": "Run, little chick, run!",
+  "sort": 266
+ },
+ {
+  "key": "kids-corner.text.382ef417",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "matches the little eggs",
+  "value": "matches the little eggs",
+  "sort": 267
+ },
+ {
+  "key": "kids-corner.text.30070ab6",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Shop our collection",
+  "value": "Shop our collection",
+  "sort": 268
+ },
+ {
+  "key": "kids-corner.text.9020d0da",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "SHOP NOW",
+  "value": "SHOP NOW",
+  "sort": 269
+ },
+ {
+  "key": "kids-corner.text.10e9d3bc",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Subscribe",
+  "value": "Subscribe",
+  "sort": 270
+ },
+ {
+  "key": "kids-corner.text.021f0a40",
+  "page": "Kids Corner",
+  "kind": "text",
+  "label": "Made with love for you.",
+  "value": "Made with love for you.",
+  "sort": 271
+ },
+ {
+  "key": "live-cam.link.910f6d0c",
+  "page": "Live Cam",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 272
+ },
+ {
+  "key": "live-cam.link.f603ccce",
+  "page": "Live Cam",
+  "kind": "link",
+  "label": "FREE CAMERA",
+  "value": "%BASE%free-access/",
+  "sort": 273
+ },
+ {
+  "key": "live-cam.link.70685ba8",
+  "page": "Live Cam",
+  "kind": "link",
+  "label": "SEE PAID ACCESS",
+  "value": "%BASE%membership-levels/",
+  "sort": 274
+ },
+ {
+  "key": "live-cam.link.2703c670",
+  "page": "Live Cam",
+  "kind": "link",
+  "label": "GET FREE ACCESS",
+  "value": "%BASE%membership-checkout/?pmpro_level=1",
+  "sort": 275
+ },
+ {
+  "key": "live-cam.link.dce941c9",
+  "page": "Live Cam",
+  "kind": "link",
+  "label": "GET PREMIUM ACCESS",
+  "value": "%BASE%membership-checkout/?pmpro_level=3",
+  "sort": 276
+ },
+ {
+  "key": "live-cam.image.fc5f721d",
+  "page": "Live Cam",
+  "kind": "image",
+  "label": "d4a83cf4042850.png",
+  "value": "%BASE%a/d4a83cf4042850.png",
+  "sort": 277
+ },
+ {
+  "key": "live-cam.image.cc26d85c",
+  "page": "Live Cam",
+  "kind": "image",
+  "label": "e705d66239d872.png",
+  "value": "%BASE%a/e705d66239d872.png",
+  "sort": 278
+ },
+ {
+  "key": "live-cam.image.e42ae55d",
+  "page": "Live Cam",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 279
+ },
+ {
+  "key": "live-cam.video.b69e65db",
+  "page": "Live Cam",
+  "kind": "video",
+  "label": "Members Livestream (YouTube id)",
+  "value": "rC2i9RB6pPw",
+  "sort": 280
+ },
+ {
+  "key": "live-cam.text.6e298d08",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Live Cam",
+  "value": "Live Cam",
+  "sort": 281
+ },
+ {
+  "key": "live-cam.text.4d8b8ed3",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "One free camera, then choose your nest access.",
+  "value": "One free camera, then choose your nest access.",
+  "sort": 282
+ },
+ {
+  "key": "live-cam.text.52a678b8",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Everyone can watch one free camera. Premium unlocks every ca",
+  "value": "Everyone can watch one free camera. Premium unlocks every camera we can offer for £5.99/month.",
+  "sort": 283
+ },
+ {
+  "key": "live-cam.text.c438a9cb",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "FREE CAMERA",
+  "value": "FREE CAMERA",
+  "sort": 284
+ },
+ {
+  "key": "live-cam.text.e1ba3b63",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "SEE PAID ACCESS",
+  "value": "SEE PAID ACCESS",
+  "sort": 285
+ },
+ {
+  "key": "live-cam.text.09d20d95",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Free Access",
+  "value": "Free Access",
+  "sort": 286
+ },
+ {
+  "key": "live-cam.text.632f24d3",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "One free public camera",
+  "value": "One free public camera",
+  "sort": 287
+ },
+ {
+  "key": "live-cam.text.cbb0c9fd",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Live YouTube stream",
+  "value": "Live YouTube stream",
+  "sort": 288
+ },
+ {
+  "key": "live-cam.text.43f4421e",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Free for 5 days",
+  "value": "Free for 5 days",
+  "sort": 289
+ },
+ {
+  "key": "live-cam.text.efa35699",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "GET FREE ACCESS",
+  "value": "GET FREE ACCESS",
+  "sort": 290
+ },
+ {
+  "key": "live-cam.text.419208be",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "ALL POSSIBLE CAMERAS",
+  "value": "ALL POSSIBLE CAMERAS",
+  "sort": 291
+ },
+ {
+  "key": "live-cam.text.2fe23d91",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "PREMIUM ACCESS",
+  "value": "PREMIUM ACCESS",
+  "sort": 292
+ },
+ {
+  "key": "live-cam.text.4fb1fd8f",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Everything in Free Access",
+  "value": "Everything in Free Access",
+  "sort": 293
+ },
+ {
+  "key": "live-cam.text.b1b255d2",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Free-Range Run, Hen Nest, Hen Coop",
+  "value": "Free-Range Run, Hen Nest, Hen Coop",
+  "sort": 294
+ },
+ {
+  "key": "live-cam.text.b8e625f2",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Small Run, Small Coop",
+  "value": "Small Run, Small Coop",
+  "sort": 295
+ },
+ {
+  "key": "live-cam.text.b7184eb4",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "Sunbathing and Backyard",
+  "value": "Sunbathing and Backyard",
+  "sort": 296
+ },
+ {
+  "key": "live-cam.text.e16e80b2",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "All possible cameras",
+  "value": "All possible cameras",
+  "sort": 297
+ },
+ {
+  "key": "live-cam.text.d4618b88",
+  "page": "Live Cam",
+  "kind": "text",
+  "label": "GET PREMIUM ACCESS",
+  "value": "GET PREMIUM ACCESS",
+  "sort": 298
+ },
+ {
+  "key": "login.link.910f6d0c",
+  "page": "login",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 299
+ },
+ {
+  "key": "login.image.e42ae55d",
+  "page": "login",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 300
+ },
+ {
+  "key": "membership-account--membership-billing.link.910f6d0c",
+  "page": "membership-account--membership-billing",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 301
+ },
+ {
+  "key": "membership-account--membership-billing.image.e42ae55d",
+  "page": "membership-account--membership-billing",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 302
+ },
+ {
+  "key": "membership-account--membership-cancel.link.910f6d0c",
+  "page": "membership-account--membership-cancel",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 303
+ },
+ {
+  "key": "membership-account--membership-cancel.image.e42ae55d",
+  "page": "membership-account--membership-cancel",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 304
+ },
+ {
+  "key": "membership-account--membership-orders.link.910f6d0c",
+  "page": "membership-account--membership-orders",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 305
+ },
+ {
+  "key": "membership-account--membership-orders.image.e42ae55d",
+  "page": "membership-account--membership-orders",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 306
+ },
+ {
+  "key": "membership-account--your-profile.link.910f6d0c",
+  "page": "membership-account--your-profile",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 307
+ },
+ {
+  "key": "membership-account--your-profile.image.e42ae55d",
+  "page": "membership-account--your-profile",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 308
+ },
+ {
+  "key": "membership-account.link.910f6d0c",
+  "page": "membership-account",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 309
+ },
+ {
+  "key": "membership-account.image.e42ae55d",
+  "page": "membership-account",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 310
+ },
+ {
+  "key": "membership-checkout--membership-confirmation.link.910f6d0c",
+  "page": "membership-checkout--membership-confirmation",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 311
+ },
+ {
+  "key": "membership-checkout--membership-confirmation.image.e42ae55d",
+  "page": "membership-checkout--membership-confirmation",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 312
+ },
+ {
+  "key": "membership-checkout.link.910f6d0c",
+  "page": "membership-checkout",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 313
+ },
+ {
+  "key": "membership-checkout.image.e42ae55d",
+  "page": "membership-checkout",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 314
+ },
+ {
+  "key": "membership-levels.link.910f6d0c",
+  "page": "membership-levels",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 315
+ },
+ {
+  "key": "membership-levels.link.dfc771fb",
+  "page": "membership-levels",
+  "kind": "link",
+  "label": "Select",
+  "value": "%BASE%membership-checkout?pmpro_level=1",
+  "sort": 316
+ },
+ {
+  "key": "membership-levels.link.47cb5eef",
+  "page": "membership-levels",
+  "kind": "link",
+  "label": "Select",
+  "value": "%BASE%membership-checkout?pmpro_level=3",
+  "sort": 317
+ },
+ {
+  "key": "membership-levels.link.e52b19e2",
+  "page": "membership-levels",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new/",
+  "sort": 318
+ },
+ {
+  "key": "membership-levels.image.e42ae55d",
+  "page": "membership-levels",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 319
+ },
+ {
+  "key": "membership-levels.text.ed9feecd",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "Membership Levels",
+  "value": "Membership Levels",
+  "sort": 320
+ },
+ {
+  "key": "membership-levels.text.b45291c7",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "Pick the plan that suits you: try it free for 5 days, or unl",
+  "value": "Pick the plan that suits you: try it free for 5 days, or unlock every camera with Premium.",
+  "sort": 321
+ },
+ {
+  "key": "membership-levels.text.39933660",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "Find the right fit for you and your flock. ♡",
+  "value": "Find the right fit for you and your flock. ♡",
+  "sort": 322
+ },
+ {
+  "key": "membership-levels.text.6cc13aee",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "Membership expires after 5 Days.",
+  "value": "Membership expires after 5 Days.",
+  "sort": 323
+ },
+ {
+  "key": "membership-levels.text.c3c15199",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "Still have a question?",
+  "value": "Still have a question?",
+  "sort": 324
+ },
+ {
+  "key": "membership-levels.text.5f9be089",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "We’re happy to help!",
+  "value": "We’re happy to help!",
+  "sort": 325
+ },
+ {
+  "key": "membership-levels.text.6571d1a1",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "If you didn’t find what you’re looking for, feel free to rea",
+  "value": "If you didn’t find what you’re looking for, feel free to reach out. Our team will get back to you as soon as possible.",
+  "sort": 326
+ },
+ {
+  "key": "membership-levels.text.354e7662",
+  "page": "membership-levels",
+  "kind": "text",
+  "label": "CONTACT US",
+  "value": "CONTACT US",
+  "sort": 327
+ },
+ {
+  "key": "membership.link.910f6d0c",
+  "page": "Membership",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 328
+ },
+ {
+  "key": "membership.link.6a0ddbc2",
+  "page": "Membership",
+  "kind": "link",
+  "label": "Free Access£0 .cls-1 { fill: none; } One free public camera .cls-1 { fill: none; } Live YouTube stream .cls-1 ",
+  "value": "%BASE%membership-checkout/?pmpro_level=1",
+  "sort": 329
+ },
+ {
+  "key": "membership.link.b37f2c7c",
+  "page": "Membership",
+  "kind": "link",
+  "label": "Everything included",
+  "value": "%BASE%membership-checkout/?pmpro_level=3",
+  "sort": 330
+ },
+ {
+  "key": "membership.link.dce941c9",
+  "page": "Membership",
+  "kind": "link",
+  "label": "GET PREMIUM ACCESS",
+  "value": "%BASE%membership-checkout/?pmpro_level=3",
+  "sort": 331
+ },
+ {
+  "key": "membership.image.e42ae55d",
+  "page": "Membership",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 332
+ },
+ {
+  "key": "membership.text.09d20d95",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Free Access",
+  "value": "Free Access",
+  "sort": 333
+ },
+ {
+  "key": "membership.text.3d7c94bf",
+  "page": "Membership",
+  "kind": "text",
+  "label": "£0",
+  "value": "£0",
+  "sort": 334
+ },
+ {
+  "key": "membership.text.632f24d3",
+  "page": "Membership",
+  "kind": "text",
+  "label": "One free public camera",
+  "value": "One free public camera",
+  "sort": 335
+ },
+ {
+  "key": "membership.text.cbb0c9fd",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Live YouTube stream",
+  "value": "Live YouTube stream",
+  "sort": 336
+ },
+ {
+  "key": "membership.text.43f4421e",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Free for 5 days",
+  "value": "Free for 5 days",
+  "sort": 337
+ },
+ {
+  "key": "membership.text.2fe23d91",
+  "page": "Membership",
+  "kind": "text",
+  "label": "PREMIUM ACCESS",
+  "value": "PREMIUM ACCESS",
+  "sort": 338
+ },
+ {
+  "key": "membership.text.512195f3",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Everything included",
+  "value": "Everything included",
+  "sort": 339
+ },
+ {
+  "key": "membership.text.31836d5a",
+  "page": "Membership",
+  "kind": "text",
+  "label": "£5.99",
+  "value": "£5.99",
+  "sort": 340
+ },
+ {
+  "key": "membership.text.4fb1fd8f",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Everything in Free Access",
+  "value": "Everything in Free Access",
+  "sort": 341
+ },
+ {
+  "key": "membership.text.b1b255d2",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Free-Range Run, Hen Nest, Hen Coop",
+  "value": "Free-Range Run, Hen Nest, Hen Coop",
+  "sort": 342
+ },
+ {
+  "key": "membership.text.b8e625f2",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Small Run, Small Coop",
+  "value": "Small Run, Small Coop",
+  "sort": 343
+ },
+ {
+  "key": "membership.text.b7184eb4",
+  "page": "Membership",
+  "kind": "text",
+  "label": "Sunbathing and Backyard",
+  "value": "Sunbathing and Backyard",
+  "sort": 344
+ },
+ {
+  "key": "membership.text.e16e80b2",
+  "page": "Membership",
+  "kind": "text",
+  "label": "All possible cameras",
+  "value": "All possible cameras",
+  "sort": 345
+ },
+ {
+  "key": "membership.text.d4618b88",
+  "page": "Membership",
+  "kind": "text",
+  "label": "GET PREMIUM ACCESS",
+  "value": "GET PREMIUM ACCESS",
+  "sort": 346
+ },
+ {
+  "key": "our-hens.link.910f6d0c",
+  "page": "Our Hens",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 347
+ },
+ {
+  "key": "our-hens.link.23c785e5",
+  "page": "Our Hens",
+  "kind": "link",
+  "label": "Page2",
+  "value": "%BASE%our-hens/2",
+  "sort": 348
+ },
+ {
+  "key": "our-hens.link.9a920253",
+  "page": "Our Hens",
+  "kind": "link",
+  "label": "Next",
+  "value": "%BASE%our-hens/2",
+  "sort": 349
+ },
+ {
+  "key": "our-hens.link.e52b19e2",
+  "page": "Our Hens",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new/",
+  "sort": 350
+ },
+ {
+  "key": "our-hens.image.e42ae55d",
+  "page": "Our Hens",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 351
+ },
+ {
+  "key": "our-hens.text.a2ff41a5",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "Happy Healthy Hens",
+  "value": "Happy Healthy Hens",
+  "sort": 352
+ },
+ {
+  "key": "our-hens.text.e33f78f7",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "Our Hens",
+  "value": "Our Hens",
+  "sort": 353
+ },
+ {
+  "key": "our-hens.text.1be3839e",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "Meet the wonderful chickens that make our farm so special. E",
+  "value": "Meet the wonderful chickens that make our farm so special. Each one has a unique story, personality, and purpose.",
+  "sort": 354
+ },
+ {
+  "key": "our-hens.text.a9aba06e",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "Meet Our Hens ♡",
+  "value": "Meet Our Hens ♡",
+  "sort": 355
+ },
+ {
+  "key": "our-hens.text.12b6fe2f",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "Healthy Chickens · Better Eggs · A Greener Tomorrow",
+  "value": "Healthy Chickens · Better Eggs · A Greener Tomorrow",
+  "sort": 356
+ },
+ {
+  "key": "our-hens.text.66b81203",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "Meet Our Chickens",
+  "value": "Meet Our Chickens",
+  "sort": 357
+ },
+ {
+  "key": "our-hens.text.60379790",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "Each of our chickens has a story. Visit their individual pag",
+  "value": "Each of our chickens has a story. Visit their individual page to learn more about their personality, care, and what makes them special.",
+  "sort": 358
+ },
+ {
+  "key": "our-hens.text.354e7662",
+  "page": "Our Hens",
+  "kind": "text",
+  "label": "CONTACT US",
+  "value": "CONTACT US",
+  "sort": 359
+ },
+ {
+  "key": "password-recovery.link.910f6d0c",
+  "page": "password-recovery",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 360
+ },
+ {
+  "key": "password-recovery.image.e42ae55d",
+  "page": "password-recovery",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 361
+ },
+ {
+  "key": "premium.link.910f6d0c",
+  "page": "Premium",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 362
+ },
+ {
+  "key": "premium.image.e42ae55d",
+  "page": "Premium",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 363
+ },
+ {
+  "key": "privacy-policy.link.910f6d0c",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 364
+ },
+ {
+  "key": "privacy-policy.link.d9f8cfec",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "1. We only ask for what we need",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 365
+ },
+ {
+  "key": "privacy-policy.link.e6b8b149",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "2. We never sell your details",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 366
+ },
+ {
+  "key": "privacy-policy.link.94c6b381",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "3. Your card stays with our payment provider",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 367
+ },
+ {
+  "key": "privacy-policy.link.079f1569",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "4. We use your details to do the job",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 368
+ },
+ {
+  "key": "privacy-policy.link.1982b96c",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "5. Marketing is opt-in only",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 369
+ },
+ {
+  "key": "privacy-policy.link.7c44de82",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "6. We don't keep things forever",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 370
+ },
+ {
+  "key": "privacy-policy.link.7a48c77d",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "7. Your data is yours",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 371
+ },
+ {
+  "key": "privacy-policy.link.ce500824",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "8. You can always complain",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 372
+ },
+ {
+  "key": "privacy-policy.link.e52b19e2",
+  "page": "Privacy Policy",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new/",
+  "sort": 373
+ },
+ {
+  "key": "privacy-policy.image.e42ae55d",
+  "page": "Privacy Policy",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 374
+ },
+ {
+  "key": "privacy-policy.text.76d9da26",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Privacy Policy",
+  "value": "Privacy Policy",
+  "sort": 375
+ },
+ {
+  "key": "privacy-policy.text.d1e76a21",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Your privacy matters to us. This policy explains how we coll",
+  "value": "Your privacy matters to us. This policy explains how we collect, use, and protect your personal information when you visit our website and use our services.",
+  "sort": 376
+ },
+ {
+  "key": "privacy-policy.text.830fcd24",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Happy To Help ♡",
+  "value": "Happy To Help ♡",
+  "sort": 377
+ },
+ {
+  "key": "privacy-policy.text.c83d4e12",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Your name, email, address and payment details — nothing more",
+  "value": "Your name, email, address and payment details — nothing more than that.",
+  "sort": 378
+ },
+ {
+  "key": "privacy-policy.text.65b431e5",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Not to advertisers, not to anyone. Full stop.",
+  "value": "Not to advertisers, not to anyone. Full stop.",
+  "sort": 379
+ },
+ {
+  "key": "privacy-policy.text.72a68543",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "We receive a confirmation, never your full card number.",
+  "value": "We receive a confirmation, never your full card number.",
+  "sort": 380
+ },
+ {
+  "key": "privacy-policy.text.aedcff06",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Run your account, send orders (our print partner gets your d",
+  "value": "Run your account, send orders (our print partner gets your delivery address for shop orders), answer your emails, and keep things secure.",
+  "sort": 381
+ },
+ {
+  "key": "privacy-policy.text.f4dc85d2",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "We email you about the flock only if you ask us to, and ever",
+  "value": "We email you about the flock only if you ask us to, and every email has an unsubscribe link.",
+  "sort": 382
+ },
+ {
+  "key": "privacy-policy.text.b0e2adb7",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Orders and invoices stay for 6 years because tax law says so",
+  "value": "Orders and invoices stay for 6 years because tax law says so. Everything else is deleted when it's no longer needed.",
+  "sort": 383
+ },
+ {
+  "key": "privacy-policy.text.c14a6302",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "You can ask to see, correct, download or delete it any time.",
+  "value": "You can ask to see, correct, download or delete it any time. It's free and we reply within a month.",
+  "sort": 384
+ },
+ {
+  "key": "privacy-policy.text.ebf3ce87",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Tell us first and we'll try to fix it. If we don't, you can ",
+  "value": "Tell us first and we'll try to fix it. If we don't, you can go to the ICO.",
+  "sort": 385
+ },
+ {
+  "key": "privacy-policy.text.c3c15199",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "Still have a question?",
+  "value": "Still have a question?",
+  "sort": 386
+ },
+ {
+  "key": "privacy-policy.text.5f9be089",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "We’re happy to help!",
+  "value": "We’re happy to help!",
+  "sort": 387
+ },
+ {
+  "key": "privacy-policy.text.6571d1a1",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "If you didn’t find what you’re looking for, feel free to rea",
+  "value": "If you didn’t find what you’re looking for, feel free to reach out. Our team will get back to you as soon as possible.",
+  "sort": 388
+ },
+ {
+  "key": "privacy-policy.text.354e7662",
+  "page": "Privacy Policy",
+  "kind": "text",
+  "label": "CONTACT US",
+  "value": "CONTACT US",
+  "sort": 389
+ },
+ {
+  "key": "registration.link.910f6d0c",
+  "page": "registration",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 390
+ },
+ {
+  "key": "registration.image.e42ae55d",
+  "page": "registration",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 391
+ },
+ {
+  "key": "standard.link.910f6d0c",
+  "page": "standard",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 392
+ },
+ {
+  "key": "standard.link.fdc37e10",
+  "page": "standard",
+  "kind": "link",
+  "label": "%BASE%",
+  "value": "%BASE%",
+  "sort": 393
+ },
+ {
+  "key": "standard.link.08739527",
+  "page": "standard",
+  "kind": "link",
+  "label": "HOME",
+  "value": "%BASE%",
+  "sort": 394
+ },
+ {
+  "key": "standard.link.aa1f58f6",
+  "page": "standard",
+  "kind": "link",
+  "label": "OUR HENS",
+  "value": "%BASE%our-hens",
+  "sort": 395
+ },
+ {
+  "key": "standard.link.5e55a228",
+  "page": "standard",
+  "kind": "link",
+  "label": "LIVE CAM",
+  "value": "%BASE%live-cam",
+  "sort": 396
+ },
+ {
+  "key": "standard.link.f9760eba",
+  "page": "standard",
+  "kind": "link",
+  "label": "KIDS CORNER",
+  "value": "%BASE%kids-corner",
+  "sort": 397
+ },
+ {
+  "key": "standard.link.fe1a85ee",
+  "page": "standard",
+  "kind": "link",
+  "label": "PREMIUM",
+  "value": "%BASE%premium",
+  "sort": 398
+ },
+ {
+  "key": "standard.link.8afcd50d",
+  "page": "standard",
+  "kind": "link",
+  "label": "SHOP",
+  "value": "%BASE%shop/",
+  "sort": 399
+ },
+ {
+  "key": "standard.link.a1763409",
+  "page": "standard",
+  "kind": "link",
+  "label": "Men’s",
+  "value": "%BASE%shop/#/shop?category=Men",
+  "sort": 400
+ },
+ {
+  "key": "standard.link.73815dc0",
+  "page": "standard",
+  "kind": "link",
+  "label": "Women’s",
+  "value": "%BASE%shop/#/shop?category=Women",
+  "sort": 401
+ },
+ {
+  "key": "standard.link.123c224f",
+  "page": "standard",
+  "kind": "link",
+  "label": "Kid’s",
+  "value": "%BASE%shop/#/shop?category=Kids",
+  "sort": 402
+ },
+ {
+  "key": "standard.link.14f5dde9",
+  "page": "standard",
+  "kind": "link",
+  "label": "Accessories",
+  "value": "%BASE%shop/#/shop?category=Accessories",
+  "sort": 403
+ },
+ {
+  "key": "standard.link.598217fb",
+  "page": "standard",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new",
+  "sort": 404
+ },
+ {
+  "key": "standard.link.daecd79a",
+  "page": "standard",
+  "kind": "link",
+  "label": "MEMBERSHIP",
+  "value": "%BASE%membership",
+  "sort": 405
+ },
+ {
+  "key": "standard.link.fa2cfb5e",
+  "page": "standard",
+  "kind": "link",
+  "label": "Free Access",
+  "value": "%BASE%free-access",
+  "sort": 406
+ },
+ {
+  "key": "standard.link.656b5b64",
+  "page": "standard",
+  "kind": "link",
+  "label": "Premium",
+  "value": "%BASE%premium",
+  "sort": 407
+ },
+ {
+  "key": "standard.link.73c6dda6",
+  "page": "standard",
+  "kind": "link",
+  "label": "HELP & FAQ",
+  "value": "%BASE%faq",
+  "sort": 408
+ },
+ {
+  "key": "standard.link.22a340f5",
+  "page": "standard",
+  "kind": "link",
+  "label": "JOIN NOW",
+  "value": "%BASE%membership-levels/",
+  "sort": 409
+ },
+ {
+  "key": "standard.link.74bfcf55",
+  "page": "standard",
+  "kind": "link",
+  "label": "Watch Live",
+  "value": "%BASE%watch-live",
+  "sort": 410
+ },
+ {
+  "key": "standard.link.eab0857e",
+  "page": "standard",
+  "kind": "link",
+  "label": "About Us",
+  "value": "%BASE%about",
+  "sort": 411
+ },
+ {
+  "key": "standard.link.62df8bad",
+  "page": "standard",
+  "kind": "link",
+  "label": "Log In",
+  "value": "%BASE%login",
+  "sort": 412
+ },
+ {
+  "key": "standard.link.db253ec5",
+  "page": "standard",
+  "kind": "link",
+  "label": "Home",
+  "value": "%BASE%",
+  "sort": 413
+ },
+ {
+  "key": "standard.link.430576df",
+  "page": "standard",
+  "kind": "link",
+  "label": "Our Hens",
+  "value": "%BASE%our-hens",
+  "sort": 414
+ },
+ {
+  "key": "standard.link.8286adea",
+  "page": "standard",
+  "kind": "link",
+  "label": "Live Cam",
+  "value": "%BASE%live-cam",
+  "sort": 415
+ },
+ {
+  "key": "standard.link.118b1ddc",
+  "page": "standard",
+  "kind": "link",
+  "label": "Kids Corner",
+  "value": "%BASE%kids-corner",
+  "sort": 416
+ },
+ {
+  "key": "standard.link.a5b9e508",
+  "page": "standard",
+  "kind": "link",
+  "label": "Shop",
+  "value": "%BASE%shop/",
+  "sort": 417
+ },
+ {
+  "key": "standard.link.d9e6014a",
+  "page": "standard",
+  "kind": "link",
+  "label": "Contact US",
+  "value": "%BASE%contact-new",
+  "sort": 418
+ },
+ {
+  "key": "standard.link.9183febb",
+  "page": "standard",
+  "kind": "link",
+  "label": "Membership",
+  "value": "%BASE%membership",
+  "sort": 419
+ },
+ {
+  "key": "standard.link.ae98f59a",
+  "page": "standard",
+  "kind": "link",
+  "label": "Try 5 Days Free",
+  "value": "%BASE%membership-checkout/?pmpro_level=1",
+  "sort": 420
+ },
+ {
+  "key": "standard.link.e42e7966",
+  "page": "standard",
+  "kind": "link",
+  "label": "Help & FAQ",
+  "value": "%BASE%faq",
+  "sort": 421
+ },
+ {
+  "key": "standard.link.e7015c32",
+  "page": "standard",
+  "kind": "link",
+  "label": "Need Help",
+  "value": "%BASE%faq",
+  "sort": 422
+ },
+ {
+  "key": "standard.link.487ec47d",
+  "page": "standard",
+  "kind": "link",
+  "label": "Terms & Conditions",
+  "value": "%BASE%terms-conditions",
+  "sort": 423
+ },
+ {
+  "key": "standard.link.569e91b3",
+  "page": "standard",
+  "kind": "link",
+  "label": "Privacy Policy",
+  "value": "%BASE%privacy-policy",
+  "sort": 424
+ },
+ {
+  "key": "standard.link.2512254c",
+  "page": "standard",
+  "kind": "link",
+  "label": "Cookie Policy",
+  "value": "%BASE%cookie-policy",
+  "sort": 425
+ },
+ {
+  "key": "standard.link.5fbf8d79",
+  "page": "standard",
+  "kind": "link",
+  "label": "Instagram",
+  "value": "https://www.instagram.com/littlechicknest",
+  "sort": 426
+ },
+ {
+  "key": "standard.link.9e6d9119",
+  "page": "standard",
+  "kind": "link",
+  "label": "Tiktok",
+  "value": "http://www.tiktok.com/@little.chicknest",
+  "sort": 427
+ },
+ {
+  "key": "standard.link.1aa6f2cb",
+  "page": "standard",
+  "kind": "link",
+  "label": "Youtube",
+  "value": "https://www.youtube.com/@littlechicknest",
+  "sort": 428
+ },
+ {
+  "key": "standard.image.67e882b8",
+  "page": "standard",
+  "kind": "image",
+  "label": "e7cf27e4f9dc65.webp",
+  "value": "%BASE%a/e7cf27e4f9dc65.webp",
+  "sort": 429
+ },
+ {
+  "key": "standard.image.9952f93b",
+  "page": "standard",
+  "kind": "image",
+  "label": "fe20a8780314f1.png",
+  "value": "%BASE%a/fe20a8780314f1.png",
+  "sort": 430
+ },
+ {
+  "key": "standard.image.e42ae55d",
+  "page": "standard",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 431
+ },
+ {
+  "key": "standard.video.e575cd2a",
+  "page": "standard",
+  "kind": "video",
+  "label": "Members Livestream 2 (YouTube id)",
+  "value": "0-ohRI80pkg",
+  "sort": 432
+ },
+ {
+  "key": "standard.text.071c0055",
+  "page": "standard",
+  "kind": "text",
+  "label": "JOIN NOW",
+  "value": "JOIN NOW",
+  "sort": 433
+ },
+ {
+  "key": "standard.text.a239c094",
+  "page": "standard",
+  "kind": "text",
+  "label": "LIVE FROM THE HEN HOUSE",
+  "value": "LIVE FROM THE HEN HOUSE",
+  "sort": 434
+ },
+ {
+  "key": "standard.text.5b5fc97a",
+  "page": "standard",
+  "kind": "text",
+  "label": "See what’s happening around the coop throughout the day — fr",
+  "value": "See what’s happening around the coop throughout the day — from curious moments and feeding time to quiet afternoons in the nest.",
+  "sort": 435
+ },
+ {
+  "key": "standard.text.f2277f48",
+  "page": "standard",
+  "kind": "text",
+  "label": "Watch our hens go about their day a",
+  "value": "Watch our hens go about their day a",
+  "sort": 436
+ },
+ {
+  "key": "standard.text.701fb6b4",
+  "page": "standard",
+  "kind": "text",
+  "label": "Our Live Stream",
+  "value": "Our Live Stream",
+  "sort": 437
+ },
+ {
+  "key": "standard.text.0289673a",
+  "page": "standard",
+  "kind": "text",
+  "label": "Take a look around, meet the hens, and enjoy the everyday mo",
+  "value": "Take a look around, meet the hens, and enjoy the everyday moments happening across the farm.",
+  "sort": 438
+ },
+ {
+  "key": "standard.text.cd89c9d2",
+  "page": "standard",
+  "kind": "text",
+  "label": "Before You Reach Out...",
+  "value": "Before You Reach Out...",
+  "sort": 439
+ },
+ {
+  "key": "standard.text.5f9be089",
+  "page": "standard",
+  "kind": "text",
+  "label": "We’re happy to help!",
+  "value": "We’re happy to help!",
+  "sort": 440
+ },
+ {
+  "key": "standard.text.755993e4",
+  "page": "standard",
+  "kind": "text",
+  "label": "You might find the answer to your question in our FAQ sectio",
+  "value": "You might find the answer to your question in our FAQ section.",
+  "sort": 441
+ },
+ {
+  "key": "standard.text.427f2351",
+  "page": "standard",
+  "kind": "text",
+  "label": "Need Help",
+  "value": "Need Help",
+  "sort": 442
+ },
+ {
+  "key": "standard.text.0f6018be",
+  "page": "standard",
+  "kind": "text",
+  "label": "Terms & Conditions",
+  "value": "Terms & Conditions",
+  "sort": 443
+ },
+ {
+  "key": "standard.text.76d9da26",
+  "page": "standard",
+  "kind": "text",
+  "label": "Privacy Policy",
+  "value": "Privacy Policy",
+  "sort": 444
+ },
+ {
+  "key": "standard.text.a7680ee0",
+  "page": "standard",
+  "kind": "text",
+  "label": "Cookie Policy",
+  "value": "Cookie Policy",
+  "sort": 445
+ },
+ {
+  "key": "terms-conditions.link.910f6d0c",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 446
+ },
+ {
+  "key": "terms-conditions.link.7ca5c839",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "1. Buyers must be 18",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 447
+ },
+ {
+  "key": "terms-conditions.link.0b0b2b78",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "2. Two plans",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 448
+ },
+ {
+  "key": "terms-conditions.link.9efec76d",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "3. Monthly renewal, cancel any time",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 449
+ },
+ {
+  "key": "terms-conditions.link.c92986a7",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "4. No refunds once you start watching",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 450
+ },
+ {
+  "key": "terms-conditions.link.187670ae",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "5. Cameras can go down ",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 451
+ },
+ {
+  "key": "terms-conditions.link.857718a5",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "5. Cameras can go down",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 452
+ },
+ {
+  "key": "terms-conditions.link.eb6b685d",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "6. Don't copy or share the streams",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 453
+ },
+ {
+  "key": "terms-conditions.link.fec7c7f7",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "7. Games need a grown-up nearby",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 454
+ },
+ {
+  "key": "terms-conditions.link.ca0173f7",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "8. Returns and faulty items",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 455
+ },
+ {
+  "key": "terms-conditions.link.e52b19e2",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "CONTACT US",
+  "value": "%BASE%contact-new/",
+  "sort": 456
+ },
+ {
+  "key": "terms-conditions.image.e42ae55d",
+  "page": "Terms & Conditions",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 457
+ },
+ {
+  "key": "terms-conditions.text.0f6018be",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Terms & Conditions",
+  "value": "Terms & Conditions",
+  "sort": 458
+ },
+ {
+  "key": "terms-conditions.text.9231b46e",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Please read these terms and conditions carefully before usin",
+  "value": "Please read these terms and conditions carefully before using our website and services.",
+  "sort": 459
+ },
+ {
+  "key": "terms-conditions.text.830fcd24",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Happy To Help ♡",
+  "value": "Happy To Help ♡",
+  "sort": 460
+ },
+ {
+  "key": "terms-conditions.text.a050ba73",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Please read them carefully. By creating an account, subscrib",
+  "value": "Please read them carefully. By creating an account, subscribing to a membership, buying a product, or otherwise using the Site, you agree to these Terms. If you do not agree with them, please do not use the Site or the Services.",
+  "sort": 461
+ },
+ {
+  "key": "terms-conditions.text.623da8e5",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "You need to be 18 to buy a membership or place an order. You",
+  "value": "You need to be 18 to buy a membership or place an order. You can make an account from 13.",
+  "sort": 462
+ },
+ {
+  "key": "terms-conditions.text.2d35fb16",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Free Access is free for 5 days. Premium is £5.99 a month for",
+  "value": "Free Access is free for 5 days. Premium is £5.99 a month for every camera.",
+  "sort": 463
+ },
+ {
+  "key": "terms-conditions.text.ed2af2ae",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Premium renews automatically every month at £5.99 until you ",
+  "value": "Premium renews automatically every month at £5.99 until you cancel. You can cancel any time from your account page, and you keep access until the end of the month you have paid for.",
+  "sort": 464
+ },
+ {
+  "key": "terms-conditions.text.a5c9f1fa",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Access begins as soon as your order is placed, so the usual ",
+  "value": "Access begins as soon as your order is placed, so the usual 14-day change of mind doesn't apply to memberships.",
+  "sort": 465
+ },
+ {
+  "key": "terms-conditions.text.3969ee91",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Power cuts, bad weather and the hens' wellbeing come first. ",
+  "value": "Power cuts, bad weather and the hens' wellbeing come first. We'll always try, but we can't promise 24/7.",
+  "sort": 466
+ },
+ {
+  "key": "terms-conditions.text.6e1ab9de",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "No recording, re-streaming or sharing your login. It's for y",
+  "value": "No recording, re-streaming or sharing your login. It's for you and your household only.",
+  "sort": 467
+ },
+ {
+  "key": "terms-conditions.text.36db053b",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Our games are free with no purchases, but we'd still suggest",
+  "value": "Our games are free with no purchases, but we'd still suggest an adult keeps an eye on younger kids.",
+  "sort": 468
+ },
+ {
+  "key": "terms-conditions.text.857d0f1a",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Unused shop items can go back within 14 days. If something a",
+  "value": "Unused shop items can go back within 14 days. If something arrives faulty, we refund it.",
+  "sort": 469
+ },
+ {
+  "key": "terms-conditions.text.c3c15199",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Still have a question?",
+  "value": "Still have a question?",
+  "sort": 470
+ },
+ {
+  "key": "terms-conditions.text.5f9be089",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "We’re happy to help!",
+  "value": "We’re happy to help!",
+  "sort": 471
+ },
+ {
+  "key": "terms-conditions.text.6571d1a1",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "If you didn’t find what you’re looking for, feel free to rea",
+  "value": "If you didn’t find what you’re looking for, feel free to reach out. Our team will get back to you as soon as possible.",
+  "sort": 472
+ },
+ {
+  "key": "terms-conditions.text.354e7662",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "CONTACT US",
+  "value": "CONTACT US",
+  "sort": 473
+ },
+ {
+  "key": "watch-live.link.910f6d0c",
+  "page": "Watch Live",
+  "kind": "link",
+  "label": "Little Chick Nest",
+  "value": "%BASE%",
+  "sort": 474
+ },
+ {
+  "key": "watch-live.link.f603ccce",
+  "page": "Watch Live",
+  "kind": "link",
+  "label": "FREE CAMERA",
+  "value": "%BASE%free-access/",
+  "sort": 475
+ },
+ {
+  "key": "watch-live.link.70685ba8",
+  "page": "Watch Live",
+  "kind": "link",
+  "label": "SEE PAID ACCESS",
+  "value": "%BASE%membership-levels/",
+  "sort": 476
+ },
+ {
+  "key": "watch-live.link.2703c670",
+  "page": "Watch Live",
+  "kind": "link",
+  "label": "GET FREE ACCESS",
+  "value": "%BASE%membership-checkout/?pmpro_level=1",
+  "sort": 477
+ },
+ {
+  "key": "watch-live.link.dce941c9",
+  "page": "Watch Live",
+  "kind": "link",
+  "label": "GET PREMIUM ACCESS",
+  "value": "%BASE%membership-checkout/?pmpro_level=3",
+  "sort": 478
+ },
+ {
+  "key": "watch-live.image.fc5f721d",
+  "page": "Watch Live",
+  "kind": "image",
+  "label": "d4a83cf4042850.png",
+  "value": "%BASE%a/d4a83cf4042850.png",
+  "sort": 479
+ },
+ {
+  "key": "watch-live.image.cc26d85c",
+  "page": "Watch Live",
+  "kind": "image",
+  "label": "e705d66239d872.png",
+  "value": "%BASE%a/e705d66239d872.png",
+  "sort": 480
+ },
+ {
+  "key": "watch-live.image.e42ae55d",
+  "page": "Watch Live",
+  "kind": "image",
+  "label": "cac1f8e19ca6e5.png",
+  "value": "%BASE%a/cac1f8e19ca6e5.png",
+  "sort": 481
+ },
+ {
+  "key": "watch-live.video.b69e65db",
+  "page": "Watch Live",
+  "kind": "video",
+  "label": "Members Livestream (YouTube id)",
+  "value": "rC2i9RB6pPw",
+  "sort": 482
+ },
+ {
+  "key": "watch-live.text.6fa4528c",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Watch Live",
+  "value": "Watch Live",
+  "sort": 483
+ },
+ {
+  "key": "watch-live.text.4d8b8ed3",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "One free camera, then choose your nest access.",
+  "value": "One free camera, then choose your nest access.",
+  "sort": 484
+ },
+ {
+  "key": "watch-live.text.52a678b8",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Everyone can watch one free camera. Premium unlocks every ca",
+  "value": "Everyone can watch one free camera. Premium unlocks every camera we can offer for £5.99/month.",
+  "sort": 485
+ },
+ {
+  "key": "watch-live.text.c438a9cb",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "FREE CAMERA",
+  "value": "FREE CAMERA",
+  "sort": 486
+ },
+ {
+  "key": "watch-live.text.e1ba3b63",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "SEE PAID ACCESS",
+  "value": "SEE PAID ACCESS",
+  "sort": 487
+ },
+ {
+  "key": "watch-live.text.09d20d95",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Free Access",
+  "value": "Free Access",
+  "sort": 488
+ },
+ {
+  "key": "watch-live.text.632f24d3",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "One free public camera",
+  "value": "One free public camera",
+  "sort": 489
+ },
+ {
+  "key": "watch-live.text.cbb0c9fd",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Live YouTube stream",
+  "value": "Live YouTube stream",
+  "sort": 490
+ },
+ {
+  "key": "watch-live.text.43f4421e",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Free for 5 days",
+  "value": "Free for 5 days",
+  "sort": 491
+ },
+ {
+  "key": "watch-live.text.efa35699",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "GET FREE ACCESS",
+  "value": "GET FREE ACCESS",
+  "sort": 492
+ },
+ {
+  "key": "watch-live.text.419208be",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "ALL POSSIBLE CAMERAS",
+  "value": "ALL POSSIBLE CAMERAS",
+  "sort": 493
+ },
+ {
+  "key": "watch-live.text.2fe23d91",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "PREMIUM ACCESS",
+  "value": "PREMIUM ACCESS",
+  "sort": 494
+ },
+ {
+  "key": "watch-live.text.4fb1fd8f",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Everything in Free Access",
+  "value": "Everything in Free Access",
+  "sort": 495
+ },
+ {
+  "key": "watch-live.text.b1b255d2",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Free-Range Run, Hen Nest, Hen Coop",
+  "value": "Free-Range Run, Hen Nest, Hen Coop",
+  "sort": 496
+ },
+ {
+  "key": "watch-live.text.b8e625f2",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Small Run, Small Coop",
+  "value": "Small Run, Small Coop",
+  "sort": 497
+ },
+ {
+  "key": "watch-live.text.b7184eb4",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "Sunbathing and Backyard",
+  "value": "Sunbathing and Backyard",
+  "sort": 498
+ },
+ {
+  "key": "watch-live.text.e16e80b2",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "All possible cameras",
+  "value": "All possible cameras",
+  "sort": 499
+ },
+ {
+  "key": "watch-live.text.d4618b88",
+  "page": "Watch Live",
+  "kind": "text",
+  "label": "GET PREMIUM ACCESS",
+  "value": "GET PREMIUM ACCESS",
+  "sort": 500
+ }
+]

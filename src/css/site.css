@@ -1,0 +1,36 @@
+/* Site-wide additions on top of the captured Elementor CSS */
+.lcn-form-msg{margin-top:8px;font:500 14px Inter,system-ui,sans-serif}
+
+/* ---- member pages (login, account, cameras) ---- */
+:root{--lcn-green:#0f3b13;--lcn-orange:#fb5b12;--lcn-cream:#fff8ed;--lcn-line:#f0e2cc}
+.lcn-page{background:var(--lcn-cream)}
+.lcn-wrap{max-width:1100px;margin:0 auto;padding:56px 20px 80px;font-family:Inter,system-ui,sans-serif;color:#222}
+.lcn-wrap h1,.lcn-wrap h2,.lcn-wrap h3{font-family:"Libre Baskerville",Georgia,serif;color:var(--lcn-green);margin:0 0 .4em}
+.lcn-h1{font-size:40px;margin:0 0 24px!important}
+.lcn-card{background:#fff;border:1px solid var(--lcn-line);border-radius:18px;padding:32px;box-shadow:0 8px 30px rgba(15,59,19,.06);margin:0 auto 24px}
+.lcn-narrow{max-width:460px}
+.lcn-sub{color:#5b5b5b;margin:0 0 20px}
+.lcn-form{display:grid;gap:14px}
+.lcn-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.lcn-form input{font:inherit;padding:12px 14px;border:1px solid #d9cdb8;border-radius:10px;background:#fffdf9}
+.lcn-form input:focus{outline:2px solid var(--lcn-orange);outline-offset:1px}
+.lcn-btn{display:inline-block;background:var(--lcn-orange);color:#fff!important;border:0;border-radius:999px;padding:13px 26px;font:700 15px Poppins,Inter,sans-serif;cursor:pointer;text-decoration:none;text-align:center;box-shadow:0 6px 16px rgba(251,91,18,.28)}
+.lcn-btn:hover{background:var(--lcn-green);box-shadow:none}
+.lcn-btn.alt{background:var(--lcn-green);box-shadow:none}.lcn-btn.alt:hover{background:var(--lcn-orange)}
+.lcn-btn.ghost{background:transparent;color:var(--lcn-green)!important;border:1.5px solid var(--lcn-green);box-shadow:none}
+.lcn-btn[disabled]{opacity:.6;cursor:wait}
+.lcn-links{margin:18px 0 0;font-size:14px;text-align:center}.lcn-links a{color:var(--lcn-orange)}
+.lcn-msg{padding:10px 14px;border-radius:10px;font-size:14px;font-weight:500}
+.lcn-msg.ok{background:#e8f6ea;color:#0f3b13}.lcn-msg.err{background:#fde8e8;color:#9b1c1c}
+.lcn-dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0 0 24px}.lcn-dl dt{color:#777}.lcn-dl dd{margin:0}
+.lcn-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.lcn-gate{text-align:center}
+.lcn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.lcn-cam h3{font-size:17px;margin:10px 4px 0}
+.lcn-cam-box{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center}
+.lcn-cam-box img,.lcn-cam-box iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.lcn-cam-box button{position:relative;background:none;border:0;cursor:pointer;padding:0}
+.lcn-cam.locked .lcn-cam-box{background:linear-gradient(135deg,#f3e6d0,#fbd9bf);color:var(--lcn-green);flex-direction:column;gap:8px;font-weight:600}
+.lcn-member-page .elementor-location-footer{margin-top:0}
+.lcn-member-page,.lcn-member-page #content,.lcn-member-page .site-content{background:var(--lcn-cream)}
+@media (min-width:922px){.lcn-page{padding-left:250px}}
