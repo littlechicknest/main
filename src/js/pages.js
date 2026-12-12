@@ -10,7 +10,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const go = path => { location.href = path.startsWith('/') ? path : L.base + path; }; // safeBack() paths already include the base
 const params = new URLSearchParams(location.search);
 const PRICE = '£5.99';
-const SHOP = L.base === '/' ? '/shop/' : 'https://littlechicknest.github.io/littlechicknest/';
+const SHOP = L.base === '/' ? '/shop/' : 'https://littlechicknest.com/shop/';
 
 export const getUser = async () => (await sb.auth.getSession()).data.session?.user || null;
 export const getTier = async () => { const { data, error } = await sb.rpc('web_tier'); if (error) throw new Error('We could not check your membership. Please refresh the page.'); return data || 'none'; };
@@ -140,7 +140,7 @@ async function accountPage(root) {
       </section>`}
       <div class="lcn-acc-grid">
         <a class="lcn-tile" href="${L.base}live-cam"><b>Live cams</b><span>${premium ? 'All cameras' : 'Multi-camera stream'}</span></a>
-        <a class="lcn-tile" href="${SHOP}"><b>Shop</b><span>Your orders and merch, same log in</span></a>
+        <a class="lcn-tile" href="${SHOP}#/orders"><b>Shop orders</b><span>Your merch orders, same account</span></a>
         <a class="lcn-tile" href="${L.base}contact-new"><b>Help</b><span>Questions about your account</span></a>
       </div>
       <section class="lcn-card">

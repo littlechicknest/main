@@ -44,7 +44,7 @@ export function getApp() {
   const body = $('.app-m-body', m);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register(L.base + 'sw.js', { scope: L.base }).catch(() => {});
-  if (standalone) { document.documentElement.classList.add('lcn-app'); return; }
+  if (standalone) { document.documentElement.classList.add('lcn-standalone'); return; }
 
   const ua = navigator.userAgent;
   const iOS = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -72,7 +72,7 @@ export function getApp() {
   const done = () => { body.innerHTML = '<p class="app-ok">All set. Find Little Chick Nest on your home screen.</p>'; setTimeout(shut, 2200); };
 
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!m.hidden) render(); });
-  addEventListener('appinstalled', () => { deferred = null; done(); document.documentElement.classList.add('lcn-app'); });
+  addEventListener('appinstalled', () => { deferred = null; done(); document.documentElement.classList.add('lcn-standalone'); });
   m.addEventListener('click', e => { if (e.target.closest('[data-close]')) shut(); });
   addEventListener('keydown', e => { if (!m.hidden) { if (e.key === 'Escape') shut(); else if (e.key === 'Tab') trapTab(e, m); } });
   document.addEventListener('click', e => {

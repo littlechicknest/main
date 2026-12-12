@@ -72,7 +72,7 @@ html.lcn-in .side-join{display:none}
 .hdr-login{color:var(--p-ink)}.hdr-login:hover{background:rgba(15,59,19,.07)}
 .hdr-app{background:var(--p-egg);color:#fff!important}.hdr-app:hover{background:#e04a06}
 .hdr-act .i{width:18px;height:18px}
-html.lcn-app .hdr-app,html.lcn-app a[href$="#get-app"]{display:none!important}
+html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:none!important}
 .hdr .lcn-lang button,.side .lcn-lang button,.ftr .lcn-lang button{background:transparent!important;border:0!important;box-shadow:none!important}
 .hdr .lcn-lang button{color:var(--p-ink);height:40px;padding:0 10px;border-radius:999px}.hdr .lcn-lang button:hover{background:rgba(15,59,19,.07)!important}
 .hdr .lcn-lang i{font-style:normal;font-size:11px;opacity:.6}
