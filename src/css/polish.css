@@ -103,7 +103,8 @@ html.lcn-in li:has(> a[href*="pmpro_level=1"]),html.lcn-in a.elementor-button[hr
 .lcn-snaps{margin:36px 0 0}
 .lcn-snap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .lcn-snap-grid figure{margin:0}.lcn-snap-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#efe4d0}
-.lcn-snap-grid figcaption{font:600 14px var(--p-body);color:var(--p-ink);margin-top:6px}
+.lcn-snap-grid figure{position:relative;overflow:hidden;border-radius:14px}.lcn-snap-grid figure img{border-radius:0}
+.lcn-snap-grid figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 12px 10px;font:700 15px/1.2 var(--p-body);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));text-shadow:0 1px 2px rgba(0,0,0,.5)}
 @media (max-width:720px){.lcn-buy{grid-template-columns:1fr}}
 
 /* ---- log in ---- */

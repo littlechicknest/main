@@ -191,7 +191,7 @@ async function confirmPage(root) {
 
 /* ---------------- snapshots (premium teaser, refreshed every hour) ---------------- */
 async function snapshotsHtml() {
-  const { data } = await sb.from('web_snapshots').select('title,image_url,taken_at').order('cam_slug');
+  const { data } = await sb.from('web_snapshots').select('title,image_url,taken_at').order('sort').order('cam_slug');
   const list = (data || []).filter(s => s.image_url);
   if (!list.length) return '';
   const at = new Date(Math.max(...list.map(s => +new Date(s.taken_at))));
