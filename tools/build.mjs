@@ -17,7 +17,7 @@ fs.mkdirSync(path.join(DIST, 'js'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'css'), { recursive: true });
 
 // new header/footer on every page; no emojis anywhere
-const EMOJI = /(?![\u00a9\u00ae\u2122])[\p{Extended_Pictographic}\u2661\u2665\u2764\u{1F1E6}-\u{1F1FF}]\uFE0F?(\u200D[\p{Extended_Pictographic}]\uFE0F?)*/gu;
+const EMOJI = /(?![\u00a9\u00ae\u2122])[\p{Extended_Pictographic}\u2600-\u2604\u2606-\u2712\u2717-\u27BF\u2661\u2665\u2764\u{1F1E6}-\u{1F1FF}]\uFE0F?(\u200D[\p{Extended_Pictographic}]\uFE0F?)*/gu;
 function chrome(html) {
   html = html.replace(/padding:(\d+px) 0px (\d+px) 250px/g, 'padding:$1 0px $2 0px'); // old left sidebar gap
   const $ = cheerio.load(html, { decodeEntities: false });
