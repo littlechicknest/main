@@ -8,7 +8,7 @@ export const img = u => (!u ? '' : /^(https?:)?\/\//.test(u) || u.startsWith('da
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); // safe in text and attributes
 
 /* ---------- notice board (home) ---------- */
 export async function noticeBoard() {
@@ -118,7 +118,7 @@ export function forms() {
 /* "Chicks: N" in the top menu counts the chicks added in the admin (the item itself always stays) */
 async function chicksCount() {
   const { count } = await sb.from('web_chicks').select('id', { count: 'exact', head: true }).eq('published', true);
-  if (count) $$('[data-count=chicks]').forEach(s => (s.textContent = count));
+  if (count != null) $$('[data-count=chicks]').forEach(s => (s.textContent = count));
 }
 
 export async function loadContent() {

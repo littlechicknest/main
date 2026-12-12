@@ -13,7 +13,11 @@ function loadPixel() {
   window.fbq('init', PIXEL_ID); window.fbq('track', 'PageView');
 }
 
-function apply(level) { if (level.includes('targeting')) loadPixel(); }
+// consent withdrawn mid-visit: tell the loaded Pixel to stop sending; given again: resume
+function apply(level) {
+  if (level.includes('targeting')) { if (window.fbq) window.fbq('consent', 'grant'); else loadPixel(); }
+  else if (window.fbq) window.fbq('consent', 'revoke');
+}
 
 export function consent() {
   const c = getConsent();
@@ -25,8 +29,8 @@ export function consent() {
   const banner = () => `<div class="lcn-cc-box" role="dialog" aria-label="Cookie consent"><b>Cookie Consent</b><p>Hi, we use cookies to ensure the website's proper operation, to analyze traffic and performance, and to provide social media features. <button class="lcn-cc-link" data-a="settings">Cookie Settings</button></p><div><button class="lcn-cc-b p" data-a="all">Accept all</button><button class="lcn-cc-b" data-a="necessary">Accept necessary</button></div></div>`;
   const settings = () => `<div class="lcn-cc-modal"><div class="lcn-cc-panel" role="dialog" aria-label="Cookie preferences"><h3>Cookie preferences</h3>
     <label><input type="checkbox" checked disabled> <b>Strictly necessary</b><small>Keep you signed in and the site working. Always on.</small></label>
-    <label><input type="checkbox" id="cc-an" ${(c?.level || []).includes('analytics') ? 'checked' : ''}> <b>Performance &amp; analytics</b><small>Help us see which pages are used.</small></label>
-    <label><input type="checkbox" id="cc-tg" ${(c?.level || []).includes('targeting') ? 'checked' : ''}> <b>Targeting &amp; social media</b><small>Meta (Facebook) Pixel, used to measure our adverts.</small></label>
+    <label><input type="checkbox" id="cc-an" ${(getConsent()?.level || []).includes('analytics') ? 'checked' : ''}> <b>Performance &amp; analytics</b><small>Help us see which pages are used.</small></label>
+    <label><input type="checkbox" id="cc-tg" ${(getConsent()?.level || []).includes('targeting') ? 'checked' : ''}> <b>Targeting &amp; social media</b><small>Meta (Facebook) Pixel, used to measure our adverts.</small></label>
     <div><button class="lcn-cc-b p" data-a="save">Save settings</button><button class="lcn-cc-b" data-a="all">Accept all</button><button class="lcn-cc-b" data-a="necessary">Reject all</button></div></div></div>`;
   root.innerHTML = c ? btn() : banner();
   root.addEventListener('click', e => {
@@ -54,10 +58,11 @@ export function languages() {
   if (!slots.length) return;
   const cur = curLang();
   slots.forEach(s => {
-    s.innerHTML = `<div class="lcn-lang notranslate"><button type="button" aria-haspopup="listbox"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${cur}.svg" onerror="this.remove()"> <span class="t">${LANGS.find(l => l[0] === cur)?.[1] || 'English'}</span> <i>▾</i></button><ul role="listbox" hidden>${LANGS.map(([c, n]) => `<li role="option" data-l="${c}"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${c}.svg" onerror="this.remove()"> ${n}</li>`).join('')}</ul></div>`;
+    s.innerHTML = `<div class="lcn-lang notranslate"><button type="button" aria-haspopup="listbox"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${cur}.svg" onerror="this.remove()"> <span class="t">${LANGS.find(l => l[0] === cur)?.[1] || 'English'}</span> <i>▾</i></button><ul role="listbox" hidden>${LANGS.map(([c, n]) => `<li role="option" tabindex="0" data-l="${c}"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${c}.svg" onerror="this.remove()"> ${n}</li>`).join('')}</ul></div>`;
     const box = s.firstElementChild, b = $('button', box), ul = $('ul', box);
     b.onclick = e => { e.stopPropagation(); ul.hidden = !ul.hidden; };
-    ul.onclick = e => { const l = e.target.dataset.l; if (l) setLang(l); };
+    ul.onclick = e => { const l = e.target.closest('[data-l]')?.dataset.l; if (l) setLang(l); };
+    ul.onkeydown = e => { const l = e.target.closest('[data-l]')?.dataset.l; if (l && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setLang(l); } else if (e.key === 'Escape') { ul.hidden = true; b.focus(); } };
   });
   document.addEventListener('click', () => document.querySelectorAll('.lcn-lang ul').forEach(u => (u.hidden = true)));
   if (cur !== 'en') {

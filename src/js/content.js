@@ -47,7 +47,7 @@ export async function headerAuth() {
   if (!session) { localStorage.removeItem('lcn-tier'); return; }
   // Premium members never see "buy Premium" cards (cached so the page does not flash them)
   if (localStorage.getItem('lcn-tier') === 'premium') document.documentElement.classList.add('lcn-premium');
-  sb.rpc('web_tier').then(({ data }) => { if (!data) return; localStorage.setItem('lcn-tier', data); document.documentElement.classList.toggle('lcn-premium', data === 'premium'); });
+  sb.rpc('web_tier').then(({ data, error }) => { if (error || !data) { localStorage.removeItem('lcn-tier'); document.documentElement.classList.remove('lcn-premium'); return; } localStorage.setItem('lcn-tier', data); document.documentElement.classList.toggle('lcn-premium', data === 'premium'); });
   document.querySelectorAll('a[href$="/login"], a[href$="/login/"]').forEach(a => {
     if (a.closest('[data-app]')) return;
     a.href = L.base + 'membership-account';

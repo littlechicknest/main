@@ -129,3 +129,6 @@
 .hdr-act>.hdr-login,.hdr-act>.hdr-prem{}
 @media (max-width:1180px){.hdr-act>.hdr-login,.hdr-act>.hdr-prem{display:none}}
 html.lcn-lock .e-floating-buttons,html.lcn-lock [class*=floating]{display:none!important}
+
+/* single photo: arrows + thumbnail strip carry [hidden] */
+.lb [hidden]{display:none!important}

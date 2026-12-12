@@ -1,10 +1,11 @@
 // Hens + chicks: list pages, profile pages with a photo album, and a full-screen photo viewer.
 import { sb, img } from './data.js';
+import { trapTab } from './nav.js';
 
 const L = window.LCN || { base: '/' };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); // safe in text and attributes
 const clean = s => String(s ?? '').replace(/[\p{Extended_Pictographic}♡♢♤♧️]/gu, '').trim();
 const thumb = u => (/\/hens\/[^/]+\/\d+\.webp$/.test(u) ? u.replace(/\.webp$/, '-t.webp') : u);
 const ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
@@ -18,9 +19,9 @@ const KINDS = {
   chicks: { table: 'web_chicks', one: 'chick', title: 'Our chicks', eyebrow: 'New arrivals', listUrl: 'our-chicks', href: r => `${L.base}our-chicks/?c=${encodeURIComponent(r.slug)}`,
     intro: 'Every chick that hatches at Little Chick Nest gets its own page here, with photos as they grow.' },
 };
-const load = k => sb.from(KINDS[k].table).select('slug,name,title,tagline,image_url,hero_url,body_html,gallery').eq('published', true).order('sort').then(r => r.data || []);
+const load = k => sb.from(KINDS[k].table).select('slug,name,title,tagline,image_url,hero_url,body_html,gallery').eq('published', true).order('sort').then(r => { if (r.error) throw r.error; return r.data || []; });
 const photos = r => { const g = (r.gallery || []).filter(Boolean); return g.length ? g : [r.hero_url || r.image_url].filter(Boolean); };
-const sub = r => clean(r.title || '').replace(new RegExp(`^meet\\s+${r.name}\\s*[–—-]\\s*`, 'i'), '') || clean(r.tagline);
+const sub = r => clean(r.title || '').replace(new RegExp(`^meet\\s+${String(r.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[–—-]\\s*`, 'i'), '') || clean(r.tagline);
 const loading = root => { root.innerHTML = '<div class="fl-skel"><div></div><div></div><div></div></div>'; };
 
 /* ---------- list ---------- */
@@ -57,7 +58,7 @@ async function profilePage(root, k, slug) {
   if (!r) { root.innerHTML = `<section class="fl-empty"><h2>We couldn't find that ${K.one}</h2><p><a class="pbtn" href="${L.base}${K.listUrl}">See all ${k}</a></p></section>`; document.title = 'Not found – Little Chick Nest'; return; }
   const pics = photos(r); const cover = r.hero_url || pics[0];
   const body = clean(r.body_html).replace(new RegExp('^' + clean(r.title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*'), '');
-  const sentences = body.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [body];
+  const sentences = body.match(/[^.!?]+(?:[.!?]+["”’]?\s*|$)/g) || [body];
   const paras = []; for (let i = 0; i < sentences.length; i += 3) paras.push(sentences.slice(i, i + 3).join('').trim());
   const others = rows.filter(x => x !== r);
   document.title = `${r.name} – Little Chick Nest`;
@@ -86,6 +87,7 @@ async function profilePage(root, k, slug) {
 
 /* ---------- lightbox ---------- */
 export function lightbox(list, start = 0, name = '') {
+  if (!list?.length) return;
   let i = start; const prevFocus = document.activeElement;
   const el = document.createElement('div'); el.className = 'lb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `${name} photos`);
   el.innerHTML = `<div class="lb-top"><span class="lb-c"></span><button type="button" class="lb-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -101,7 +103,7 @@ export function lightbox(list, start = 0, name = '') {
   };
   im.onload = () => im.classList.add('in');
   const close = () => { el.classList.remove('on'); document.documentElement.classList.remove('lcn-lock'); removeEventListener('keydown', key); setTimeout(() => el.remove(), 200); prevFocus?.focus?.(); };
-  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); };
+  const key = e => { if (e.key === 'Tab') trapTab(e, el); else if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); };
   addEventListener('keydown', key);
   $('.lb-x', el).onclick = close; $('.lb-p', el).onclick = () => show(i - 1); $('.lb-nx', el).onclick = () => show(i + 1);
   ths.forEach(t => (t.onclick = () => show(+t.dataset.k)));
@@ -115,6 +117,6 @@ export function lightbox(list, start = 0, name = '') {
 
 export const FLOCK_APPS = {
   hens: r => listPage(r, 'hens'),
-  hen: r => { const m = location.pathname.match(/\/archives\/hens\/([^/]+)\/?$/); profilePage(r, 'hens', m ? decodeURIComponent(m[1]) : ''); },
-  chicks: r => { const c = new URLSearchParams(location.search).get('c'); c ? profilePage(r, 'chicks', c) : listPage(r, 'chicks'); },
+  hen: r => { const m = location.pathname.match(/\/archives\/hens\/([^/]+)\/?$/); return profilePage(r, 'hens', m ? decodeURIComponent(m[1]) : ''); },
+  chicks: r => { const c = new URLSearchParams(location.search).get('c'); return c ? profilePage(r, 'chicks', c) : listPage(r, 'chicks'); },
 };

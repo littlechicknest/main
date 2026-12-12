@@ -1,50 +1,8 @@
 insert into public.web_content (key,page,kind,label,default_value,sort) values
-('site.link.fdc37e10','Every page (header / menu / footer)','link','%BASE%','/',0),
-('site.link.08739527','Every page (header / menu / footer)','link','HOME','/',1),
-('site.link.aa1f58f6','Every page (header / menu / footer)','link','OUR HENS','/our-hens',2),
-('site.link.5e55a228','Every page (header / menu / footer)','link','LIVE CAM','/live-cam',3),
-('site.link.f9760eba','Every page (header / menu / footer)','link','KIDS CORNER','/kids-corner',4),
-('site.link.fe1a85ee','Every page (header / menu / footer)','link','PREMIUM','/premium',5),
-('site.link.8afcd50d','Every page (header / menu / footer)','link','SHOP','/shop/',6),
-('site.link.a1763409','Every page (header / menu / footer)','link','Men’s','/shop/#/shop?category=Men',7),
-('site.link.73815dc0','Every page (header / menu / footer)','link','Women’s','/shop/#/shop?category=Women',8),
-('site.link.123c224f','Every page (header / menu / footer)','link','Kid’s','/shop/#/shop?category=Kids',9),
-('site.link.14f5dde9','Every page (header / menu / footer)','link','Accessories','/shop/#/shop?category=Accessories',10),
-('site.link.598217fb','Every page (header / menu / footer)','link','CONTACT US','/contact-new',11),
-('site.link.daecd79a','Every page (header / menu / footer)','link','MEMBERSHIP','/membership',12),
-('site.link.fa2cfb5e','Every page (header / menu / footer)','link','Free Access','/free-access',13),
-('site.link.656b5b64','Every page (header / menu / footer)','link','Premium','/premium',14),
-('site.link.73c6dda6','Every page (header / menu / footer)','link','HELP & FAQ','/faq',15),
-('site.link.22a340f5','Every page (header / menu / footer)','link','JOIN NOW','/membership-levels/',16),
-('site.link.72de516f','Every page (header / menu / footer)','link','From our shop Signature Ceramic Mug£12Shop now','/shop/#/product/36f53d1e-e32a-42db-a8a5-fc1c08a85163?color=Ceramic%20Black',17),
-('site.link.db253ec5','Every page (header / menu / footer)','link','Home','/',18),
-('site.link.430576df','Every page (header / menu / footer)','link','Our Hens','/our-hens',19),
-('site.link.74bfcf55','Every page (header / menu / footer)','link','Watch Live','/watch-live',20),
-('site.link.8286adea','Every page (header / menu / footer)','link','Live Cam','/live-cam',21),
-('site.link.118b1ddc','Every page (header / menu / footer)','link','Kids Corner','/kids-corner',22),
-('site.link.a5b9e508','Every page (header / menu / footer)','link','Shop','/shop/',23),
-('site.link.eab0857e','Every page (header / menu / footer)','link','About Us','/about',24),
-('site.link.d9e6014a','Every page (header / menu / footer)','link','Contact US','/contact-new',25),
-('site.link.9183febb','Every page (header / menu / footer)','link','Membership','/membership',26),
-('site.link.62df8bad','Every page (header / menu / footer)','link','Log In','/login',27),
-('site.link.ae98f59a','Every page (header / menu / footer)','link','Try 5 Days Free','/membership-checkout/?pmpro_level=1',28),
-('site.link.e42e7966','Every page (header / menu / footer)','link','Help & FAQ','/faq',29),
-('site.link.910f6d0c','Every page (header / menu / footer)','link','Little Chick Nest','/',30),
 ('about.link.910f6d0c','About Us','link','Little Chick Nest','/',31),
 ('about.link.8b8f81d6','About Us','link','Contact page','/contact-new/',32),
 ('about.link.e52b19e2','About Us','link','CONTACT US','/contact-new/',33),
-('site.link.487ec47d','Every page (header / menu / footer)','link','Terms & Conditions','/terms-conditions',34),
-('site.link.569e91b3','Every page (header / menu / footer)','link','Privacy Policy','/privacy-policy',35),
-('site.link.2512254c','Every page (header / menu / footer)','link','Cookie Policy','/cookie-policy',36),
-('site.link.5fbf8d79','Every page (header / menu / footer)','link','Instagram','https://www.instagram.com/littlechicknest',37),
-('site.link.9e6d9119','Every page (header / menu / footer)','link','Tiktok','http://www.tiktok.com/@little.chicknest',38),
-('site.link.1aa6f2cb','Every page (header / menu / footer)','link','Youtube','https://www.youtube.com/@littlechicknest',39),
-('site.image.67e882b8','Every page (header / menu / footer)','image','e7cf27e4f9dc65.webp','/a/e7cf27e4f9dc65.webp',40),
-('site.image.528d4761','Every page (header / menu / footer)','image','Little Chick Nest ceramic mug','https://wsrv.nl/?url=https%3A%2F%2Fgroyltayfbxzsalzvsai.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fproduct-images%2Fmockups%2F36f53d1e-e32a-42db-a8a5-fc1c08a85163%2F5b57c9ea00652fb4de3ef01a.webp&w=420&output=webp',41),
 ('about.image.e42ae55d','About Us','image','cac1f8e19ca6e5.png','/a/cac1f8e19ca6e5.png',42),
-('site.text.071c0055','Every page (header / menu / footer)','text','JOIN NOW','JOIN NOW',43),
-('site.text.6222c500','Every page (header / menu / footer)','text','£12','£12',44),
-('site.text.e31e2db3','Every page (header / menu / footer)','text','Shop now','Shop now',45),
 ('about.text.3454ced6','About Us','text','About Us','About Us',46),
 ('about.text.2957a4a4','About Us','text','Meet the friendly flock behind our live farm cameras. Each h','Meet the friendly flock behind our live farm cameras. Each hen has her own story and her own personality.',47),
 ('about.text.ae7933c9','About Us','text','The Story Behind the Clucks ♡','The Story Behind the Clucks ♡',48),
@@ -65,10 +23,6 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('about.text.66b81203','About Us','text','Meet Our Chickens','Meet Our Chickens',63),
 ('about.text.60379790','About Us','text','Each of our chickens has a story. Visit their individual pag','Each of our chickens has a story. Visit their individual page to learn more about their personality, care, and what makes them special.',64),
 ('about.text.354e7662','About Us','text','CONTACT US','CONTACT US',65),
-('site.text.d64f067f','Every page (header / menu / footer)','text','© All Rights Reserved 2026 | Little Chick Nest','© All Rights Reserved 2026 | Little Chick Nest',66),
-('site.text.0f6018be','Every page (header / menu / footer)','text','Terms & Conditions','Terms & Conditions',67),
-('site.text.76d9da26','Every page (header / menu / footer)','text','Privacy Policy','Privacy Policy',68),
-('site.text.a7680ee0','Every page (header / menu / footer)','text','Cookie Policy','Cookie Policy',69),
 ('contact-new.link.910f6d0c','Contact Us','link','Little Chick Nest','/',70),
 ('contact-new.link.72ec93c3','Contact Us','link','Email Us','mailto:littlechicknest@gmail.com',71),
 ('contact-new.link.9bd01ca9','Contact Us','link','Call Us','tel:00000000',72),
@@ -148,10 +102,7 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('faq.text.dc87f5bf','Help & FAQ','text','I need help with my membership','I need help with my membership',146),
 ('faq.text.6a2e155d','Help & FAQ','text','Shop & Delivery','Shop & Delivery',147),
 ('faq.text.efcffab8','Help & FAQ','text','Our shop: how items are made and delivered.','Our shop: how items are made and delivered.',148),
-('faq.text.dd4ff4ff','Help & FAQ','text','What can I buy in the shop?','What can I buy in the shop?',149)
-on conflict (key) do update set page=excluded.page,kind=excluded.kind,label=excluded.label,default_value=excluded.default_value,sort=excluded.sort;
-
-insert into public.web_content (key,page,kind,label,default_value,sort) values
+('faq.text.dd4ff4ff','Help & FAQ','text','What can I buy in the shop?','What can I buy in the shop?',149),
 ('faq.text.3efab159','Help & FAQ','text','Little Chick Nest clothes, mugs and accessories. Every purch','Little Chick Nest clothes, mugs and accessories. Every purchase supports our flock.',150),
 ('faq.text.85ac55e8','Help & FAQ','text','How are shop items made?','How are shop items made?',151),
 ('faq.text.66c1f0f5','Help & FAQ','text','Each item is printed to order by our print partner and then ','Each item is printed to order by our print partner and then shipped to you.',152),
@@ -197,7 +148,10 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('home.video.81448ad2','Home','video','Incubator live (YouTube id)','mNg_NBOtyFE',192),
 ('home.text.e7f1f89a','Home','text','Watch our happy hens, live.','Watch our happy hens, live.',193),
 ('home.text.22615ba8','Home','text','Relax with our live cameras, 24/7.','Relax with our live cameras, 24/7.',194),
-('home.text.e31e2db3','Home','text','Shop now','Shop now',195),
+('home.text.e31e2db3','Home','text','Shop now','Shop now',195)
+on conflict (key) do update set page=excluded.page,kind=excluded.kind,label=excluded.label,default_value=excluded.default_value,sort=excluded.sort;
+
+insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('home.text.d819faa9','Home','text','Our chicks are on their way!','Our chicks are on their way!',196),
 ('home.text.741d8529','Home','text','12 December','12 December',197),
 ('home.text.4785dac0','Home','text','Premium Access','Premium Access',198),
@@ -301,10 +255,7 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('live-cam.text.b7184eb4','Live Cam','text','Sunbathing and Backyard','Sunbathing and Backyard',296),
 ('live-cam.text.e16e80b2','Live Cam','text','All possible cameras','All possible cameras',297),
 ('live-cam.text.d4618b88','Live Cam','text','GET PREMIUM ACCESS','GET PREMIUM ACCESS',298),
-('login.link.910f6d0c','login','link','Little Chick Nest','/',299)
-on conflict (key) do update set page=excluded.page,kind=excluded.kind,label=excluded.label,default_value=excluded.default_value,sort=excluded.sort;
-
-insert into public.web_content (key,page,kind,label,default_value,sort) values
+('login.link.910f6d0c','login','link','Little Chick Nest','/',299),
 ('login.image.e42ae55d','login','image','cac1f8e19ca6e5.png','/a/cac1f8e19ca6e5.png',300),
 ('membership-account--membership-billing.link.910f6d0c','membership-account--membership-billing','link','Little Chick Nest','/',301),
 ('membership-account--membership-billing.image.e42ae55d','membership-account--membership-billing','image','cac1f8e19ca6e5.png','/a/cac1f8e19ca6e5.png',302),
@@ -350,7 +301,10 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('membership.text.b1b255d2','Membership','text','Free-Range Run, Hen Nest, Hen Coop','Free-Range Run, Hen Nest, Hen Coop',342),
 ('membership.text.b8e625f2','Membership','text','Small Run, Small Coop','Small Run, Small Coop',343),
 ('membership.text.b7184eb4','Membership','text','Sunbathing and Backyard','Sunbathing and Backyard',344),
-('membership.text.e16e80b2','Membership','text','All possible cameras','All possible cameras',345),
+('membership.text.e16e80b2','Membership','text','All possible cameras','All possible cameras',345)
+on conflict (key) do update set page=excluded.page,kind=excluded.kind,label=excluded.label,default_value=excluded.default_value,sort=excluded.sort;
+
+insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('membership.text.d4618b88','Membership','text','GET PREMIUM ACCESS','GET PREMIUM ACCESS',346),
 ('our-hens.link.910f6d0c','Our Hens','link','Little Chick Nest','/',347),
 ('our-hens.link.23c785e5','Our Hens','link','Page2','/our-hens/2',348),
@@ -454,10 +408,7 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('terms-conditions.link.910f6d0c','Terms & Conditions','link','Little Chick Nest','/',446),
 ('terms-conditions.link.7ca5c839','Terms & Conditions','link','1. Buyers must be 18','mailto:littlechicknest@gmail.com',447),
 ('terms-conditions.link.0b0b2b78','Terms & Conditions','link','2. Two plans','mailto:littlechicknest@gmail.com',448),
-('terms-conditions.link.9efec76d','Terms & Conditions','link','3. Monthly renewal, cancel any time','mailto:littlechicknest@gmail.com',449)
-on conflict (key) do update set page=excluded.page,kind=excluded.kind,label=excluded.label,default_value=excluded.default_value,sort=excluded.sort;
-
-insert into public.web_content (key,page,kind,label,default_value,sort) values
+('terms-conditions.link.9efec76d','Terms & Conditions','link','3. Monthly renewal, cancel any time','mailto:littlechicknest@gmail.com',449),
 ('terms-conditions.link.c92986a7','Terms & Conditions','link','4. No refunds once you start watching','mailto:littlechicknest@gmail.com',450),
 ('terms-conditions.link.187670ae','Terms & Conditions','link','5. Cameras can go down ','mailto:littlechicknest@gmail.com',451),
 ('terms-conditions.link.857718a5','Terms & Conditions','link','5. Cameras can go down','mailto:littlechicknest@gmail.com',452),
@@ -503,7 +454,10 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('watch-live.text.efa35699','Watch Live','text','GET FREE ACCESS','GET FREE ACCESS',492),
 ('watch-live.text.419208be','Watch Live','text','ALL POSSIBLE CAMERAS','ALL POSSIBLE CAMERAS',493),
 ('watch-live.text.2fe23d91','Watch Live','text','PREMIUM ACCESS','PREMIUM ACCESS',494),
-('watch-live.text.4fb1fd8f','Watch Live','text','Everything in Free Access','Everything in Free Access',495),
+('watch-live.text.4fb1fd8f','Watch Live','text','Everything in Free Access','Everything in Free Access',495)
+on conflict (key) do update set page=excluded.page,kind=excluded.kind,label=excluded.label,default_value=excluded.default_value,sort=excluded.sort;
+
+insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('watch-live.text.b1b255d2','Watch Live','text','Free-Range Run, Hen Nest, Hen Coop','Free-Range Run, Hen Nest, Hen Coop',496),
 ('watch-live.text.b8e625f2','Watch Live','text','Small Run, Small Coop','Small Run, Small Coop',497),
 ('watch-live.text.b7184eb4','Watch Live','text','Sunbathing and Backyard','Sunbathing and Backyard',498),

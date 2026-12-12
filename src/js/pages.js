@@ -6,14 +6,14 @@ import { FLOCK_APPS } from './flock.js';
 
 const L = window.LCN || { base: '/', url: '', key: '' };
 const $ = (s, r = document) => r.querySelector(s);
-const esc = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
-const go = path => { location.href = L.base + path.replace(/^\//, ''); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); // safe in text and attributes
+const go = path => { location.href = path.startsWith('/') ? path : L.base + path; }; // safeBack() paths already include the base
 const params = new URLSearchParams(location.search);
 const PRICE = '£5.99';
 const SHOP = L.base === '/' ? '/shop/' : 'https://littlechicknest.github.io/littlechicknest/';
 
 export const getUser = async () => (await sb.auth.getSession()).data.session?.user || null;
-export const getTier = async () => (await sb.rpc('web_tier')).data || 'none';
+export const getTier = async () => { const { data, error } = await sb.rpc('web_tier'); if (error) throw new Error('We could not check your membership. Please refresh the page.'); return data || 'none'; };
 
 async function callFn(name, body) {
   const { data: { session } } = await sb.auth.getSession();
@@ -29,7 +29,7 @@ async function callFn(name, body) {
 
 const safeBack = () => {
   const to = params.get('redirect_to'); if (!to) return null;
-  try { const u = new URL(to, location.origin); if (u.origin === location.origin) return u.pathname + u.search; } catch {}
+  try { const u = new URL(to, location.origin); if (u.origin === location.origin && !u.pathname.startsWith('//')) return u.pathname + u.search; } catch {}
   return null;
 };
 const msg = (el, text, ok) => { el.textContent = text; el.className = 'lcn-msg ' + (ok ? 'ok' : 'err'); el.hidden = !text; };
@@ -110,7 +110,9 @@ async function accountPage(root) {
   if (!user) return go('login?redirect_to=' + encodeURIComponent(location.pathname));
   root.innerHTML = '<div class="lcn-card"><p class="lcn-sub">Loading your account…</p></div>';
   await sb.rpc('web_claim').then(() => {}, () => {}); // Premium bought on the old site or gifted by email
-  const [{ data: m }, tier] = await Promise.all([sb.rpc('web_my_membership'), getTier()]);
+  let m, tier;
+  try { const [r, t] = await Promise.all([sb.rpc('web_my_membership'), getTier()]); if (r.error) throw r.error; m = r.data; tier = t; }
+  catch { root.innerHTML = `<div class="lcn-card"><p class="lcn-sub">We could not load your account just now.</p><button class="lcn-btn" onclick="location.reload()">Try again</button></div>`; return; }
   const name = user.user_metadata?.full_name || user.user_metadata?.name || '';
   const first = (name || user.email).split(/[ @]/)[0];
   const premium = tier === 'premium';
@@ -157,8 +159,9 @@ async function accountPage(root) {
   $('#nm', root).addEventListener('submit', async e => {
     e.preventDefault(); const n = new FormData(e.target).get('name').trim();
     const { error } = await sb.auth.updateUser({ data: { full_name: n } });
-    if (!error) await sb.from('profiles').update({ full_name: n }).eq('id', user.id);
-    msg(out, error ? error.message : 'Name saved.', !error);
+    const p = error ? null : await sb.from('profiles').update({ full_name: n }).eq('id', user.id);
+    const err = error || p?.error;
+    msg(out, err ? err.message : 'Name saved.', !err);
   });
   $('#pw', root)?.addEventListener('submit', async e => {
     e.preventDefault();
@@ -175,7 +178,7 @@ async function checkoutPage(root) {
   if (level === '1') return go('live-cam');
   root.innerHTML = '<div class="lcn-card lcn-narrow"><h1>Taking you to secure payment…</h1><p class="lcn-sub">Payments are handled by Stripe.</p><div class="lcn-msg" hidden></div></div>';
   try {
-    if (await getTier() === 'premium' && !(await sb.rpc('web_is_admin').then(r => r.data, () => false))) return go('membership-account');
+    if (await getTier().catch(() => 'none') === 'premium' && !(await sb.rpc('web_is_admin').then(r => r.data, () => false))) return go('membership-account');
     location.href = (await callFn('web-checkout', { origin: location.origin + L.base })).url;
   } catch (err) { msg($('.lcn-msg', root), err.message, false); }
 }
@@ -183,7 +186,7 @@ async function checkoutPage(root) {
 async function confirmPage(root) {
   root.innerHTML = '<div class="lcn-card lcn-narrow"><h1>Thank you!</h1><p class="lcn-sub" id="st">Confirming your payment…</p></div>';
   for (let i = 0; i < 15; i++) {
-    if (await getTier() === 'premium') { $('#st', root).innerHTML = `You're Premium now. <a class="lcn-btn" href="${L.base}live-cam">Watch all cameras</a>`; document.documentElement.classList.add('lcn-premium'); return; }
+    if (await getTier().catch(() => 'none') === 'premium') { $('#st', root).innerHTML = `You're Premium now. <a class="lcn-btn" href="${L.base}live-cam">Watch all cameras</a>`; document.documentElement.classList.add('lcn-premium'); return; }
     await new Promise(r => setTimeout(r, 2000));
   }
   $('#st', root).innerHTML = `Payment received. It can take a minute to show, so check <a href="${L.base}membership-account">your account</a> shortly.`;
@@ -214,7 +217,9 @@ async function premiumPage(root) {
 
 /* ---------------- live cams ---------------- */
 async function livePage(root) {
-  const [user, tier, { data: cams }] = await Promise.all([getUser(), getTier(), sb.rpc('web_cams')]);
+  let user, tier, cams;
+  try { const [u, t, c] = await Promise.all([getUser(), getTier(), sb.rpc('web_cams')]); if (c.error) throw c.error; user = u; tier = t; cams = c.data; }
+  catch { root.innerHTML = `<div class="lcn-card"><p class="lcn-sub">We could not load the cameras just now.</p><button class="lcn-btn" onclick="location.reload()">Try again</button></div>`; return; }
   const open = (cams || []).filter(c => !c.locked && (c.youtube_id || c.embed_html));
   const premium = tier === 'premium';
   if (premium) {
@@ -259,5 +264,5 @@ const APPS = {
 
 export function memberPages() {
   const root = document.querySelector('[data-app]');
-  if (root) APPS[root.dataset.app]?.(root);
+  if (root) Promise.resolve(APPS[root.dataset.app]?.(root)).catch(() => { root.innerHTML = '<div class="lcn-card"><p class="lcn-sub">This page could not load just now.</p><button class="lcn-btn" onclick="location.reload()">Try again</button></div>'; });
 }

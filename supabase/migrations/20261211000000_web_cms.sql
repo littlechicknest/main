@@ -5,7 +5,7 @@
 create table if not exists public.web_content (
   key text primary key,
   page text not null default '',
-  kind text not null default 'text' check (kind in ('text','link','image','html','setting')),
+  kind text not null default 'text' check (kind in ('text','link','image','html','setting','video')),
   label text not null default '',
   value text not null default '',
   default_value text not null default '',

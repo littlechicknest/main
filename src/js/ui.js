@@ -59,10 +59,10 @@ export function carousels(root = document) {
   $$('.elementor-widget-loop-carousel, .elementor-widget-nested-carousel', root).forEach(w => {
     const el = $('.swiper', w); if (!el || el.swiper) return;
     const s = json(w.dataset.settings);
-    const gap = n => Number(s['image_spacing_custom' + n]?.size ?? 0) || 0;
+    const gap = n => { const v = s['image_spacing_custom' + n]?.size; return v === undefined || v === '' ? undefined : Number(v) || 0; }; // 0 is a real setting
     const per = n => Number(s['slides_to_show' + n]) || undefined;
     const d = per('') || 1, t = per('_tablet') || Math.min(d, 2), m = per('_mobile') || 1;
-    const sp = gap(''), spT = gap('_tablet') || sp, spM = gap('_mobile') || spT;
+    const sp = gap('') ?? 0, spT = gap('_tablet') ?? sp, spM = gap('_mobile') ?? spT;
     if (s.pagination === 'bullets' && !$('.swiper-pagination', w)) el.insertAdjacentHTML('afterend', '<div class="swiper-pagination"></div>');
     new Swiper(el, {
       modules: [Navigation, Pagination, Autoplay],

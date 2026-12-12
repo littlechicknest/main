@@ -10,6 +10,7 @@ export function header() {
   const norm = p => p.replace(/\/+$/, '') + '/';
   const here = norm(location.pathname);
   $$('.side-nav a, .hdr-nav a').forEach(a => {
+    if ((a.getAttribute('href') || '').startsWith('#')) return;
     const p = norm(new URL(a.href, location.href).pathname);
     const hit = p === here || (p !== norm(L.base) && here.startsWith(p)) || (p.endsWith('/our-hens/') && here.includes('/archives/hens/'));
     if (hit) { a.setAttribute('aria-current', 'page'); const g = a.closest('.sg'); if (g) { g.classList.add('open'); $('.sg-t', g).setAttribute('aria-expanded', 'true'); } }
@@ -65,16 +66,26 @@ export function getApp() {
     else if (android || samsung || firefox) body.innerHTML = steps([`Tap the browser menu ${DOTS}`, 'Tap <b>Install app</b> or <b>Add to Home screen</b>', 'Tap <b>Install</b>']);
     else body.innerHTML = steps([`Click the install icon at the right end of the address bar, or open the menu ${DOTS}`, 'Choose <b>Install Little Chick Nest</b> (in Edge: <b>Apps</b> then <b>Install this site as an app</b>)', 'Click <b>Install</b>']);
   };
-  const open = () => { render(); m.hidden = false; requestAnimationFrame(() => m.classList.add('on')); $('.app-go, .app-m-x', m)?.focus(); };
-  const shut = () => { m.classList.remove('on'); setTimeout(() => { if (!m.classList.contains('on')) m.hidden = true; }, 200); };
+  let opener = null;
+  const open = () => { opener = document.activeElement; render(); m.hidden = false; requestAnimationFrame(() => m.classList.add('on')); $('.app-go, .app-m-x', m)?.focus(); };
+  const shut = () => { m.classList.remove('on'); setTimeout(() => { if (!m.classList.contains('on')) m.hidden = true; }, 200); opener?.focus?.(); };
   const done = () => { body.innerHTML = '<p class="app-ok">All set. Find Little Chick Nest on your home screen.</p>'; setTimeout(shut, 2200); };
 
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!m.hidden) render(); });
   addEventListener('appinstalled', () => { deferred = null; done(); document.documentElement.classList.add('lcn-app'); });
   m.addEventListener('click', e => { if (e.target.closest('[data-close]')) shut(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) shut(); });
+  addEventListener('keydown', e => { if (!m.hidden) { if (e.key === 'Escape') shut(); else if (e.key === 'Tab') trapTab(e, m); } });
   document.addEventListener('click', e => {
     const a = e.target.closest?.('a[href$="#get-app"], .lcn-get-app'); if (!a) return;
     e.preventDefault(); open();
   });
+}
+
+/** Keeps Tab / Shift+Tab inside an open dialog. */
+export function trapTab(e, box) {
+  const f = [...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(n => n.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
 }

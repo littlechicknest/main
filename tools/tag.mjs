@@ -20,7 +20,8 @@ for (const f of fs.readdirSync('src/pages')) {
   const pageName = PAGE_NAMES[slug] || slug;
   const seen = new Map(); // dedupe identical items inside one page
   const add = (el, kind, area, label, value) => {
-    const chrome = area !== 'page';
+    if (area !== 'page') return; // header + footer come from tools/chrome.mjs, not the captured pages
+    const chrome = false;
     const id = chrome ? `site.${kind}.${h8(label + '|' + value)}` : `${slug}.${kind}.${h8(label + '|' + value)}`;
     let key = id, n = 1;
     // same key for identical items in the same area (e.g. menu repeated for mobile)

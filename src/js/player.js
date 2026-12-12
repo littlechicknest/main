@@ -70,7 +70,9 @@ export function mountPlayer(box, cam, { autoplay = true } = {}) {
       setTimeout(paint, 150);
     }
   });
-  document.addEventListener('fullscreenchange', paint); document.addEventListener('webkitfullscreenchange', paint);
+  // one pair of document listeners per player; they remove themselves once the player is gone
+  const onFs = () => { if (!box.isConnected) { document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('webkitfullscreenchange', onFs); return; } paint(); };
+  document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
   paint();
   return box;
 }
@@ -86,5 +88,5 @@ export function upgradeEmbeds() {
     const box = document.createElement('div'); box.className = 'lcn-player-fill'; f.replaceWith(box);
     mountPlayer(box, { youtube_id: id, title: f.title || '' });
   };
-  frames.forEach(f => { f.removeAttribute('src'); io.observe(f); });
+  frames.forEach(f => { if (!f.getAttribute('data-lcn-src')) f.setAttribute('data-lcn-src', f.src); f.removeAttribute('src'); io.observe(f); });
 }

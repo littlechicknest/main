@@ -56,3 +56,5 @@
 .lcn-lang li{padding:8px 12px;border-radius:8px;cursor:pointer;color:#222;white-space:nowrap}.lcn-lang li:hover{background:#fff1e6}
 .goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}
 .lcn-lang .fl{width:20px;height:14px;object-fit:cover;vertical-align:-2px;margin-right:4px}.lcn-lang li{display:flex;align-items:center}
+
+.lcn-cc-panel{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
