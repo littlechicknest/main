@@ -134,3 +134,14 @@ html.lcn-in li:has(> a[href*="pmpro_level=1"]),html.lcn-in a.elementor-button[hr
 .lcn-chick{border:1px solid var(--p-fence);border-radius:14px;background:var(--p-shell);padding:12px 14px 16px}
 .lcn-chick img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin:0 0 10px}
 .lcn-chick h2{font-size:20px!important;margin:0 0 2px!important}.lcn-chick p{margin:6px 0 0;font-size:14px}
+
+/* quote box on About: light text on green */
+#content .lcn-story .w p{color:#fff8ed!important}
+/* photo banners (About, FAQ, Contact): soft cream wash so the words stay readable on the stock photos */
+#content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4){position:relative;isolation:isolate;overflow:hidden;border-radius:24px}
+#content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4)::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,248,237,.97) 0%,rgba(255,248,237,.9) 42%,rgba(255,248,237,.25) 72%,rgba(255,248,237,0) 100%)}
+#content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4)>*{position:relative;z-index:1}
+#content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4) :is(h2,h3,p,.elementor-heading-title){color:var(--p-ink)!important;text-shadow:none!important}
+#content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4) p{color:var(--p-soil)!important}
+@media (max-width:767px){#content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4)::after{background:rgba(255,248,237,.88)}}
