@@ -4,35 +4,32 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 export function header() {
-  const hdr = $('#lcnHdr'); if (!hdr) return;
+  const side = $('#lcnSide'); if (!side) return;
+  const hdr = $('#lcnHdr'), bg = $('.side-bg'), burger = $('.hdr-burger');
   // active page
-  const here = location.pathname.replace(/\/+$/, '/');
-  $$('.hdr-nav a.nl, .drawer nav a').forEach(a => {
-    const p = new URL(a.href, location.href).pathname.replace(/\/+$/, '/');
-    if (p === here || (p !== L.base && here.startsWith(p)) || (p.endsWith('/our-hens/') && here.includes('/archives/hens/'))) a.setAttribute('aria-current', 'page');
+  const norm = p => p.replace(/\/+$/, '') + '/';
+  const here = norm(location.pathname);
+  $$('.side-nav a, .hdr-nav a').forEach(a => {
+    const p = norm(new URL(a.href, location.href).pathname);
+    const hit = p === here || (p !== norm(L.base) && here.startsWith(p)) || (p.endsWith('/our-hens/') && here.includes('/archives/hens/'));
+    if (hit) { a.setAttribute('aria-current', 'page'); const g = a.closest('.sg'); if (g) { g.classList.add('open'); $('.sg-t', g).setAttribute('aria-expanded', 'true'); } }
   });
-  // dropdowns: hover opens on desktop (CSS); click/keyboard toggles everywhere
-  const subs = $$('.has-sub', hdr);
-  const close = except => subs.forEach(li => { if (li !== except) { li.classList.remove('open'); $('button', li).setAttribute('aria-expanded', 'false'); } });
-  subs.forEach(li => {
-    const b = $('button', li);
-    b.addEventListener('click', e => { e.stopPropagation(); const o = !li.classList.contains('open'); close(li); li.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); });
-    li.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); b.focus(); } });
-  });
-  document.addEventListener('click', () => close());
-  // shadow once the page scrolls
-  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
+  // expandable groups (Shop, Membership): open inline, never overlap
+  $$('.sg-t', side).forEach(b => b.addEventListener('click', () => {
+    const g = b.closest('.sg'); const o = !g.classList.contains('open');
+    g.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o));
+  }));
+  const onScroll = () => hdr?.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  // mobile drawer
-  const dr = $('#lcnDrawer'), burger = $('.hdr-burger', hdr);
-  const setDr = open => {
-    if (open) { dr.hidden = false; requestAnimationFrame(() => dr.classList.add('on')); document.documentElement.classList.add('lcn-lock'); }
-    else { dr.classList.remove('on'); document.documentElement.classList.remove('lcn-lock'); setTimeout(() => { if (!dr.classList.contains('on')) dr.hidden = true; }, 250); }
-    burger.setAttribute('aria-expanded', String(open));
+  // phones/tablets: sidebar slides in
+  const setOpen = open => {
+    side.classList.toggle('on', open); bg.hidden = !open;
+    document.documentElement.classList.toggle('lcn-lock', open);
+    burger?.setAttribute('aria-expanded', String(open));
   };
-  burger?.addEventListener('click', () => setDr(true));
-  dr?.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.closest('a[href]')) setDr(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && dr && !dr.hidden) setDr(false); });
+  burger?.addEventListener('click', () => setOpen(true));
+  document.addEventListener('click', e => { if (side.classList.contains('on') && (e.target.closest('[data-close]') || e.target.closest('.side a[href]'))) setOpen(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('on')) setOpen(false); });
 }
 
 /* ---------- Get the app ---------- */

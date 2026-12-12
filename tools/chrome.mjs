@@ -10,56 +10,65 @@ const I = {
   ig: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
   tt: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg>',
   yt: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"/></svg>',
+  home: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
+  hen: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5c0-1.4 1.1-2.5 2.5-2.5S14 4.1 14 5.5V8c3.5.5 6 3.3 6 6.5 0 3.6-3.1 6.5-7 6.5s-7-2.9-7-6.5c0-1.5.5-2.8 1.4-3.9L5 9.5 8.5 8.6"/><circle cx="11.5" cy="6" r=".6" fill="currentColor"/></svg>',
+  kids: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/></svg>',
+  bag: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  mail: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  card: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>',
+  help: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+  cam: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10.5 6-3.5v10l-6-3.5"/></svg>',
 };
 export const icons = I;
 
-const SHOP = [['Men’s', 'shop/#/shop?category=Men'], ['Women’s', 'shop/#/shop?category=Women'], ['Kid’s', 'shop/#/shop?category=Kids'], ['Accessories', 'shop/#/shop?category=Accessories'], ['Everything', 'shop/']];
-const MORE = [['About us', 'about'], ['Membership plans', 'membership'], ['Contact us', 'contact-new'], ['Help & FAQ', 'faq']];
+const SHOP = [['Men’s', 'shop/#/shop?category=Men'], ['Women’s', 'shop/#/shop?category=Women'], ['Kid’s', 'shop/#/shop?category=Kids'], ['Accessories', 'shop/#/shop?category=Accessories']];
+const MEMBER = [['Free access', 'free-access'], ['Premium', 'premium']];
+const item = (h, label, icon, extra = '') => `<li><a class="sl" href="%BASE%${h}">${icon}<span>${label}</span>${extra}</a></li>`;
+const group = (h, label, icon, items) => `<li class="sg"><div class="sg-h"><a class="sl" href="%BASE%${h}">${icon}<span>${label}</span></a><button type="button" class="sg-t" aria-expanded="false" aria-label="Show ${label} links">${I.chev}</button></div><ul class="sg-l">${items.map(([t, u]) => `<li><a href="%BASE%${u}">${t}</a></li>`).join('')}</ul></li>`;
 
-const sub = (label, items, key) => `<li class="has-sub" data-k="${key}"><button type="button" class="nl" aria-expanded="false">${label}${I.chev}</button><ul class="sub">${items.map(([t, h]) => `<li><a href="%BASE%${h}">${t}</a></li>`).join('')}</ul></li>`;
-
-export const header = `<header class="hdr" id="lcnHdr">
+// Left sidebar (all menu items) + slim top bar. On phones the sidebar slides in from the left.
+export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
+  <div class="side-top">
+    <a class="side-logo" href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="130" height="80"></a>
+    <button type="button" class="side-x" data-close aria-label="Close menu">${I.x}</button>
+  </div>
+  <nav><ul class="side-nav">
+    ${item('', 'Home', I.home)}
+    ${item('our-hens', 'Our hens', I.hen)}
+    ${item('live-cam', 'Live cam', I.cam, '<span class="dot" aria-hidden="true"></span>')}
+    ${item('kids-corner', 'Kids corner', I.kids)}
+    <li><a class="sl prem" href="%BASE%premium">${I.star}<span>Premium</span></a></li>
+    ${group('shop/', 'Shop', I.bag, SHOP)}
+    ${item('contact-new', 'Contact us', I.mail)}
+    ${group('membership', 'Membership', I.card, MEMBER)}
+    ${item('faq', 'Help &amp; FAQ', I.help)}
+  </ul></nav>
+  <a class="pbtn side-join" href="%BASE%membership-checkout/?pmpro_level=1">Join free</a>
+  <a class="side-mug" href="%BASE%shop/#/product/36f53d1e-e32a-42db-a8a5-fc1c08a85163?color=Ceramic%20Black" aria-label="Signature Ceramic Mug, £12, shop now">
+    <span class="t">From our shop</span>
+    <img loading="lazy" src="https://wsrv.nl/?url=https%3A%2F%2Fgroyltayfbxzsalzvsai.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fproduct-images%2Fmockups%2F36f53d1e-e32a-42db-a8a5-fc1c08a85163%2F5b57c9ea00652fb4de3ef01a.webp&amp;w=420&amp;output=webp" alt="Little Chick Nest ceramic mug" width="182" height="118">
+    <span class="n">Signature Ceramic Mug</span><span class="r"><span class="p">£12</span><span class="b">Shop now</span></span>
+  </a>
+</aside>
+<div class="side-bg" data-close hidden></div>
+<header class="hdr" id="lcnHdr">
 <div class="hdr-in">
-  <a class="hdr-logo" href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="120" height="74"></a>
-  <nav class="hdr-nav" aria-label="Main"><ul>
-    <li><a class="nl" href="%BASE%">Home</a></li>
+  <button type="button" class="hdr-burger" aria-label="Open menu" aria-expanded="false" aria-controls="lcnSide">${I.menu}</button>
+  <a class="hdr-logo" href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="96" height="59"></a>
+  <span class="hdr-name">Little Chick Nest</span>
+  <nav class="hdr-nav" aria-label="Quick links"><ul>
+    <li><a class="nl" href="%BASE%watch-live">Watch live</a></li>
+    <li><a class="nl" href="%BASE%about">About us</a></li>
     <li><a class="nl" href="%BASE%our-hens">Hens <span class="cnt" data-count="hens">10</span></a></li>
     <li><a class="nl" href="%BASE%our-chicks">Chicks <span class="cnt" data-count="chicks">10</span></a></li>
-    <li><a class="nl" href="%BASE%live-cam">${I.live}Live cam</a></li>
-    <li><a class="nl" href="%BASE%kids-corner">Kids corner</a></li>
-    ${sub('Shop', SHOP, 'shop')}
-    ${sub('More', MORE, 'more')}
   </ul></nav>
   <div class="hdr-act">
     <div class="lcn-lang-slot"></div>
     <a class="hdr-login" href="%BASE%login">${I.user}<span>Log in</span></a>
-    <a class="hdr-prem" href="%BASE%premium">${I.star}<span>Premium</span></a>
     <a class="hdr-app" href="#get-app">${I.phone}<span>Get the app</span></a>
-    <button type="button" class="hdr-burger" aria-label="Open menu" aria-expanded="false" aria-controls="lcnDrawer">${I.menu}</button>
   </div>
 </div>
-</header>
-<div class="drawer" id="lcnDrawer" hidden>
-  <div class="drawer-bg" data-close></div>
-  <aside class="drawer-p" aria-label="Menu">
-    <div class="drawer-top"><img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="96" height="59"><button type="button" class="drawer-x" data-close aria-label="Close menu">${I.x}</button></div>
-    <nav><ul>
-      <li><a href="%BASE%">Home</a></li>
-      <li><a href="%BASE%our-hens">Our hens <span class="cnt" data-count="hens">10</span></a></li>
-      <li><a href="%BASE%our-chicks">Chicks <span class="cnt" data-count="chicks">10</span></a></li>
-      <li><a href="%BASE%live-cam">${I.live}Live cam</a></li>
-      <li><a href="%BASE%kids-corner">Kids corner</a></li>
-      <li><a href="%BASE%premium">Premium</a></li>
-      <li><details><summary>Shop ${I.chev}</summary><ul>${SHOP.map(([t, h]) => `<li><a href="%BASE%${h}">${t}</a></li>`).join('')}</ul></details></li>
-      ${MORE.map(([t, h]) => `<li><a href="%BASE%${h}">${t}</a></li>`).join('')}
-    </ul></nav>
-    <div class="drawer-cta">
-      <a class="pbtn" href="%BASE%login" data-auth="login">Log in</a>
-      <a class="pbtn ghost" href="#get-app">${I.phone} Get the app</a>
-      <div class="lcn-lang-slot"></div>
-    </div>
-  </aside>
-</div>`;
+</header>`;
 
 export const footer = `<footer class="ftr">
 <div class="ftr-in">

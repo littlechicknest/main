@@ -21,7 +21,7 @@ export function consent() {
   const root = document.createElement('div'); root.className = 'lcn-cc'; document.body.appendChild(root);
   const close = () => (root.innerHTML = btn());
   const save = level => { setConsent(level); apply(level); close(); };
-  const btn = () => '<button class="lcn-cc-fab" aria-label="Cookie settings" title="Cookie settings">🍪</button>';
+  const btn = () => '<button class="lcn-cc-fab" aria-label="Cookie settings" title="Cookie settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"/><circle cx="8.5" cy="10" r=".8" fill="currentColor"/><circle cx="9" cy="15" r=".8" fill="currentColor"/><circle cx="14" cy="15.5" r=".8" fill="currentColor"/></svg></button>';
   const banner = () => `<div class="lcn-cc-box" role="dialog" aria-label="Cookie consent"><b>Cookie Consent</b><p>Hi, we use cookies to ensure the website's proper operation, to analyze traffic and performance, and to provide social media features. <button class="lcn-cc-link" data-a="settings">Cookie Settings</button></p><div><button class="lcn-cc-b p" data-a="all">Accept all</button><button class="lcn-cc-b" data-a="necessary">Accept necessary</button></div></div>`;
   const settings = () => `<div class="lcn-cc-modal"><div class="lcn-cc-panel" role="dialog" aria-label="Cookie preferences"><h3>Cookie preferences</h3>
     <label><input type="checkbox" checked disabled> <b>Strictly necessary</b><small>Keep you signed in and the site working. Always on.</small></label>
