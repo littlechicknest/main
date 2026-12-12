@@ -64,7 +64,7 @@
 #content *,.elementor-location-header *{text-transform:none!important}
 
 /* ---- who sees what ---- */
-html.lcn-premium :is(.lcn-upsell,a[href*="pmpro_level=3"],[data-id="ff59808"]){display:none!important}
+html.lcn-premium :is(.lcn-upsell,a[href*="pmpro_level=3"],[data-id="b2859d9"]){display:none!important}
 html.lcn-in li:has(> a[href*="pmpro_level=1"]),html.lcn-in a.elementor-button[href*="pmpro_level=1"],html.lcn-in .lcn-free-btn{display:none!important}
 
 /* ---- video player ---- */
