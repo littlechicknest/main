@@ -147,3 +147,13 @@ html.lcn-app .hdr-app,html.lcn-app a[href$="#get-app"]{display:none!important}
 .lcn-cc-fab:hover{background:var(--p-straw)!important}
 @media (min-width:1101px){.lcn-cc-fab{left:calc(var(--side-w) + 14px)!important}}
 @media (min-width:1101px){.lcn-cc-box{left:calc(var(--side-w) + 16px)!important}}
+/* Elementor "stretched" sections get a JS width + negative left that slides them under the sidebar */
+#content .elementor-section-stretched{width:auto!important;left:0!important}
+/* phones/tablets: top-bar links live in the slide-in menu too */
+.side-more{display:none}
+@media (max-width:1100px){
+  .side-more{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--p-fence)}
+  .side-more .cnt{margin-left:auto}
+  .side-lang{margin:10px 6px 0}.side-lang .lcn-lang button{color:var(--p-ink);height:40px;padding:0 10px;border-radius:12px}
+  .side-legal{display:flex;gap:14px;margin:12px 12px 0;font-size:13px}.side-legal a{color:var(--p-soil)}
+}

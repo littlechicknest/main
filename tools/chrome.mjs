@@ -43,6 +43,18 @@ export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
     ${group('membership', 'Membership', I.card, MEMBER)}
     ${item('faq', 'Help &amp; FAQ', I.help)}
   </ul></nav>
+  <div class="side-more">
+    <ul class="side-nav">
+      ${item('watch-live', 'Watch live', I.cam)}
+      ${item('about', 'About us', I.hen)}
+      ${item('our-chicks', 'Our chicks', I.hen, '<span class="cnt" data-count="chicks">10</span>')}
+      ${item('games/', 'Games', I.kids)}
+      <li><a class="sl" href="%BASE%login">${I.user}<span>Log in</span></a></li>
+      <li><a class="sl" href="#get-app">${I.phone}<span>Get the app</span></a></li>
+    </ul>
+    <div class="lcn-lang-slot side-lang"></div>
+    <p class="side-legal"><a href="%BASE%privacy-policy">Privacy</a><a href="%BASE%cookie-policy">Cookies</a><a href="%BASE%terms-conditions">Terms</a></p>
+  </div>
   <a class="pbtn side-join" href="%BASE%membership-checkout/?pmpro_level=1">Join free</a>
   <a class="side-mug" href="%BASE%shop/#/product/36f53d1e-e32a-42db-a8a5-fc1c08a85163?color=Ceramic%20Black" aria-label="Signature Ceramic Mug, £12, shop now">
     <span class="t">From our shop</span>

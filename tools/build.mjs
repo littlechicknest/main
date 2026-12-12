@@ -56,9 +56,9 @@ for (const f of fs.readdirSync('src/pages')) {
   const slug = f.replace(/\.html$/, '');
   if (skip.has(slug) || slug.startsWith('story-')) continue;
   let h = fs.readFileSync(path.join('src/pages', f), 'utf8').replaceAll('%BASE%', BASE);
+  h = chrome(h);
   // preview address (not the real domain yet): shop links go to the live shop, and search engines are told to stay away
   if (BASE !== '/') h = h.replaceAll(BASE + 'shop/', 'https://littlechicknest.github.io/littlechicknest/').replace('</head>', '<meta name="robots" content="noindex"></head>');
-  h = chrome(h);
   h = h.replace('</head>', injectHead + '</head>').replace('</body>', injectBody + '</body>');
   const dir = path.join(DIST, urlOf(slug));
   fs.mkdirSync(dir, { recursive: true });
