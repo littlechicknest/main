@@ -114,6 +114,12 @@ export function forms() {
   });
 }
 
+/* "Chicks: N" in the top menu counts the chicks added in the admin (the item itself always stays) */
+async function chicksCount() {
+  const { count } = await sb.from('web_chicks').select('id', { count: 'exact', head: true }).eq('published', true);
+  if (count) $$('a.elementor-item').forEach(a => { if (/Chicks:\s*\d+/.test(a.textContent)) a.innerHTML = a.innerHTML.replace(/Chicks:\s*\d+/, 'Chicks: ' + count); });
+}
+
 export async function loadContent() {
-  noticeBoard(); hensLists().then(henPage); forms();
+  noticeBoard(); hensLists().then(henPage); forms(); chicksCount();
 }

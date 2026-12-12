@@ -88,12 +88,12 @@ export function youtubeLazy() {
 
 export function countdown() {
   const el = document.getElementById('lcnCd'); if (!el) return;
-  const to = new Date(el.dataset.to).getTime();
   (function t() {
+    const to = new Date(el.dataset.to).getTime(); // re-read each second: the admin setting can change it after load
     const s = Math.max(0, Math.floor((to - Date.now()) / 1000));
-    if (!s) { el.hidden = true; if (el.nextElementSibling) el.nextElementSibling.hidden = false; return; }
+    el.hidden = !s; if (el.nextElementSibling) el.nextElementSibling.hidden = !!s;
     const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-    $$('b', el).forEach(b => b.textContent = v[b.dataset.u]);
+    if (s) $$('b', el).forEach(b => b.textContent = v[b.dataset.u]);
     setTimeout(t, 1000);
   })();
 }
@@ -130,5 +130,5 @@ export function installPrompt() {
 }
 
 export function initUI() {
-  breakpointClass(); stretchSections(); menus(); carousels(); youtubeLazy(); countdown(); installPrompt();
+  breakpointClass(); stretchSections(); menus(); carousels(); countdown(); installPrompt();
 }

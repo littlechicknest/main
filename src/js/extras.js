@@ -71,5 +71,5 @@ export function languages() {
 export function freeButton() {
   if (!/\/membership\/?$/.test(location.pathname)) return;
   const box = document.querySelector('[data-id="ac5ffdc"]'); if (!box || box.querySelector('.lcn-free-btn')) return;
-  const a = document.createElement('a'); a.className = 'lcn-free-btn'; a.href = (window.LCN || { base: '/' }).base + 'membership-checkout/?pmpro_level=1'; a.textContent = 'Get free access'; box.appendChild(a);
+  const a = document.createElement('a'); a.className = 'lcn-free-btn'; a.href = (window.LCN || { base: '/' }).base + 'membership-checkout/?pmpro_level=1'; a.textContent = 'Join free'; box.appendChild(a);
 }

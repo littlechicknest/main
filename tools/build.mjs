@@ -23,10 +23,11 @@ export function urlOf(slug) {
 }
 
 await esbuild.build({ entryPoints: ['src/js/main.js'], bundle: true, minify: true, format: 'iife', outfile: path.join(DIST, 'js/site.js'), target: 'es2019', logLevel: 'warning' });
-fs.copyFileSync('src/css/site.css', path.join(DIST, 'css/site.css'));
+fs.writeFileSync(path.join(DIST, 'css/site.css'), ['site.css', 'polish.css'].map(f => fs.readFileSync('src/css/' + f, 'utf8')).join('\n'));
+fs.copyFileSync('node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2', path.join(DIST, 'css/fraunces.woff2'));
 
 const cfg = JSON.stringify({ base: BASE, url: SUPABASE_URL, key: SUPABASE_KEY });
-const injectHead = `<link rel="stylesheet" href="${BASE}js/site.css"><link rel="stylesheet" href="${BASE}css/site.css">`;
+const injectHead = `<link rel="preload" href="${BASE}css/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}js/site.css"><link rel="stylesheet" href="${BASE}css/site.css">`;
 const injectBody = `<script>window.LCN=${cfg}</script><script src="${BASE}js/site.js" defer></script>`;
 
 const skip = new Set(['site-under-maintenance', 'standard']);

@@ -19,18 +19,35 @@ function apply(rows) {
   }
 }
 
+// countdown + incubator texts set in the admin (web_content keys setting.countdown_*)
+function countdownSettings(rows) {
+  const v = k => rows.find(r => r.key === k)?.value;
+  const cd = document.getElementById('lcnCd'); if (!cd) return;
+  const to = v('setting.countdown_to'), title = v('setting.countdown_title'), done = v('setting.countdown_done');
+  if (to && !isNaN(new Date(to))) {
+    cd.dataset.to = new Date(to).toISOString();
+    const day = cd.parentElement.querySelector('[data-k="home.text.741d8529"]');
+    if (day) day.textContent = new Date(to).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  }
+  if (title) { const h = cd.parentElement.querySelector('h2'); if (h) h.textContent = title; }
+  if (done) { const d = cd.parentElement.querySelector('.lcn-cd-done'); if (d) d.textContent = done; }
+}
+
 export async function overrides() {
-  try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c) apply(c); } catch {}
+  try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c) { apply(c); countdownSettings(c); } } catch {}
   const { data, error } = await sb.from('web_content').select('key,value').neq('value', '');
   if (error || !data) return;
-  apply(data);
+  apply(data); countdownSettings(data);
   try { localStorage.setItem(CACHE, JSON.stringify(data)); } catch {}
 }
 
 export async function headerAuth() {
   const { data: { session } } = await sb.auth.getSession();
   document.documentElement.classList.toggle('lcn-in', !!session);
-  if (!session) return;
+  if (!session) { localStorage.removeItem('lcn-tier'); return; }
+  // Premium members never see "buy Premium" cards (cached so the page does not flash them)
+  if (localStorage.getItem('lcn-tier') === 'premium') document.documentElement.classList.add('lcn-premium');
+  sb.rpc('web_tier').then(({ data }) => { if (!data) return; localStorage.setItem('lcn-tier', data); document.documentElement.classList.toggle('lcn-premium', data === 'premium'); });
   document.querySelectorAll('a[href$="/login"], a[href$="/login/"]').forEach(a => {
     if (a.closest('[data-app]')) return;
     a.href = L.base + 'membership-account';
