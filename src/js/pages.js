@@ -28,7 +28,7 @@ async function callFn(name, body) {
 }
 
 const safeBack = () => {
-  const to = params.get('redirect_to');
+  const to = params.get('redirect_to'); if (!to) return null;
   try { const u = new URL(to, location.origin); if (u.origin === location.origin) return u.pathname + u.search; } catch {}
   return null;
 };
