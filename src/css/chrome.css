@@ -143,7 +143,7 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
 #content [data-elementor-type=wp-page]:not(.lcn-page),#content [data-elementor-type=single-post]:not(.lcn-page){max-width:1240px;margin-inline:auto!important;padding-inline:28px;box-sizing:border-box}
 @media (max-width:767px){#content [data-elementor-type=wp-page]:not(.lcn-page){padding-inline:12px}}
 #content{padding-top:12px}
-.lcn-cc-fab{width:40px!important;height:40px!important;background:#fff!important;color:var(--p-ink)!important;border:1px solid var(--p-fence)!important;display:grid!important;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)!important}
+.lcn-cc-fab{width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;border-radius:50%!important;line-height:0!important;background:#fff!important;color:var(--p-ink)!important;border:1px solid var(--p-fence)!important;display:grid!important;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)!important}
 .lcn-cc-fab:hover{background:var(--p-straw)!important}
 @media (min-width:1101px){.lcn-cc-fab{left:calc(var(--side-w) + 14px)!important}}
 @media (min-width:1101px){.lcn-cc-box{left:calc(var(--side-w) + 16px)!important}}
@@ -161,3 +161,4 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
 
 /* closed slide-in menu is out of the Tab order */
 @media (max-width:1100px){.side{visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}.side.on{visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}}
+.ftr-bot{padding-left:72px!important;padding-bottom:30px!important} /* room for the cookie-settings button */

@@ -48,7 +48,6 @@ export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
       ${item('watch-live', 'Watch live', I.cam)}
       ${item('about', 'About us', I.hen)}
       ${item('our-chicks', 'Our chicks', I.hen, '<span class="cnt" data-count="chicks">10</span>')}
-      ${item('games/', 'Games', I.kids)}
       <li><a class="sl" href="%BASE%login">${I.user}<span>Log in</span></a></li>
       <li><a class="sl" href="#get-app">${I.phone}<span>Get the app</span></a></li>
     </ul>
