@@ -50,11 +50,11 @@ function setLang(code) {
   location.reload();
 }
 export function languages() {
-  const slots = [...document.querySelectorAll('.elementor-widget-shortcode .elementor-shortcode')].filter(s => !s.textContent.trim() && !s.children.length);
+  const slots = [...document.querySelectorAll('.lcn-lang-slot, .elementor-widget-shortcode .elementor-shortcode')].filter(s => !s.textContent.trim() && !s.children.length);
   if (!slots.length) return;
   const cur = curLang();
   slots.forEach(s => {
-    s.innerHTML = `<div class="lcn-lang notranslate"><button type="button" aria-haspopup="listbox"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${cur}.svg" onerror="this.remove()"> ${LANGS.find(l => l[0] === cur)?.[1] || 'English'} <i>▾</i></button><ul role="listbox" hidden>${LANGS.map(([c, n]) => `<li role="option" data-l="${c}"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${c}.svg" onerror="this.remove()"> ${n}</li>`).join('')}</ul></div>`;
+    s.innerHTML = `<div class="lcn-lang notranslate"><button type="button" aria-haspopup="listbox"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${cur}.svg" onerror="this.remove()"> <span class="t">${LANGS.find(l => l[0] === cur)?.[1] || 'English'}</span> <i>▾</i></button><ul role="listbox" hidden>${LANGS.map(([c, n]) => `<li role="option" data-l="${c}"><img class="fl" alt="" src="${(window.LCN||{base:'/'}).base}a/flags/${c}.svg" onerror="this.remove()"> ${n}</li>`).join('')}</ul></div>`;
     const box = s.firstElementChild, b = $('button', box), ul = $('ul', box);
     b.onclick = e => { e.stopPropagation(); ul.hidden = !ul.hidden; };
     ul.onclick = e => { const l = e.target.dataset.l; if (l) setLang(l); };

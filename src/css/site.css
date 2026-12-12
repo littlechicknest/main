@@ -33,7 +33,7 @@
 .lcn-cam.locked .lcn-cam-box{background:linear-gradient(135deg,#f3e6d0,#fbd9bf);color:var(--lcn-green);flex-direction:column;gap:8px;font-weight:600}
 .lcn-member-page .elementor-location-footer{margin-top:0}
 .lcn-member-page,.lcn-member-page #content,.lcn-member-page .site-content{background:var(--lcn-cream)}
-@media (min-width:922px){.lcn-page{padding-left:250px}}
+
 
 /* ---- cookie consent ---- */
 .lcn-cc{font-family:Inter,system-ui,sans-serif}

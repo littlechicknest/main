@@ -2,6 +2,7 @@
 // Two plans only: Free (any signed-in account) and Premium (£5.99/month).
 import { sb, img } from './data.js';
 import { mountPlayer } from './player.js';
+import { FLOCK_APPS } from './flock.js';
 
 const L = window.LCN || { base: '/', url: '', key: '' };
 const $ = (s, r = document) => r.querySelector(s);
@@ -250,7 +251,7 @@ async function chicksPage(root) {
 }
 
 const APPS = {
-  chicks: chicksPage,
+  ...FLOCK_APPS,
   login: loginPage, account: accountPage, checkout: checkoutPage, confirm: confirmPage,
   premium: premiumPage, live: livePage, free: livePage,
   signup: r => { location.hash = '#signup'; loginPage(r); },

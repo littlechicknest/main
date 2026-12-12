@@ -42,7 +42,7 @@ function fillCard(tpl, h) {
 export async function hensLists() {
   const hens = await loadHens(); if (!hens.length) return;
   // "Hens: 10" in the top menu
-  $$('a.elementor-item').forEach(a => { if (/Hens:\s*\d+/.test(a.textContent)) a.innerHTML = a.innerHTML.replace(/Hens:\s*\d+/, 'Hens: ' + hens.length); });
+  $$('[data-count=hens]').forEach(s => (s.textContent = hens.length));
   // home slider
   $$('.elementor-widget-loop-carousel').forEach(w => {
     const wrap = $('.swiper-wrapper', w); const tpl = $('.swiper-slide', wrap); if (!tpl) return;
@@ -65,6 +65,7 @@ export async function hensLists() {
 /* hen profile: /archives/hens/<slug> (also the 404 fallback for hens added later) */
 const notFound = () => { const c = $('#content'); if (c) c.innerHTML = '<div style="padding:90px 20px;text-align:center;font-family:Georgia,serif"><h1>Page not found</h1><p><a href="' + L.base + '">Back to the home page</a></p></div>'; document.title = 'Page not found – Little Chick Nest'; };
 export async function henPage() {
+  if ($('[data-app]')) return;
   const is404 = !!$('meta[name=lcn-404]');
   const m = location.pathname.match(/\/archives\/hens\/([^/]+)\/?$/);
   if (!m) return is404 && notFound();
@@ -117,7 +118,7 @@ export function forms() {
 /* "Chicks: N" in the top menu counts the chicks added in the admin (the item itself always stays) */
 async function chicksCount() {
   const { count } = await sb.from('web_chicks').select('id', { count: 'exact', head: true }).eq('published', true);
-  if (count) $$('a.elementor-item').forEach(a => { if (/Chicks:\s*\d+/.test(a.textContent)) a.innerHTML = a.innerHTML.replace(/Chicks:\s*\d+/, 'Chicks: ' + count); });
+  if (count) $$('[data-count=chicks]').forEach(s => (s.textContent = count));
 }
 
 export async function loadContent() {

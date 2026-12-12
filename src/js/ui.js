@@ -130,5 +130,5 @@ export function installPrompt() {
 }
 
 export function initUI() {
-  breakpointClass(); stretchSections(); menus(); carousels(); countdown(); installPrompt();
+  breakpointClass(); stretchSections(); menus(); carousels(); countdown();
 }
