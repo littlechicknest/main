@@ -86,6 +86,7 @@ export const footer = `<footer class="ftr">
   <div class="ftr-brand">
     <img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="120" height="74" loading="lazy">
     <p>A small flock of happy hens, filmed live every day. Pull up a chair and say hello.</p>
+    <address class="ftr-contact"><a href="tel:+447894643136">+44 7894 643136</a><a href="mailto:littlechicknest@gmail.com">littlechicknest@gmail.com</a><span>71 Kenmare Road, Bristol, BS4 1PF</span></address>
     <div class="ftr-soc">
       <a href="https://www.instagram.com/littlechicknest" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>
       <a href="https://www.tiktok.com/@little.chicknest" target="_blank" rel="noopener" aria-label="TikTok">${I.tt}</a>

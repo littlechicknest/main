@@ -212,7 +212,7 @@
   "page": "Contact Us",
   "kind": "link",
   "label": "Call Us",
-  "value": "tel:00000000",
+  "value": "tel:+447894643136",
   "sort": 72
  },
  {
@@ -299,8 +299,8 @@
   "key": "contact-new.text.e29c4257",
   "page": "Contact Us",
   "kind": "text",
-  "label": "london eye (We’re a small family-run nest!)",
-  "value": "london eye (We’re a small family-run nest!)",
+  "label": "71 Kenmare Road, Bristol, BS4 1PF",
+  "value": "71 Kenmare Road, Bristol, BS4 1PF",
   "sort": 83
  },
  {

@@ -162,3 +162,4 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
 /* closed slide-in menu is out of the Tab order */
 @media (max-width:1100px){.side{visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}.side.on{visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}}
 .ftr-bot{padding-left:72px!important;padding-bottom:30px!important} /* room for the cookie-settings button */
+.ftr-contact{display:grid;gap:6px;margin:0 0 20px;font-style:normal;font-size:14.5px;color:#c9d8c4}.ftr-contact a{color:#fff8ed!important}.ftr-contact a:hover{color:var(--p-yolk)!important}
