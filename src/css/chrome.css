@@ -120,3 +120,4 @@ html.lcn-app .hdr-app,html.lcn-app a[href$="#get-app"]{display:none!important}
 @media (max-width:767px){#content [data-elementor-type=wp-page]:not(.lcn-page){padding-inline:12px}}
 #content{padding-top:12px}
 #lcn-app-fab{display:none!important}
+.app-m[hidden],.drawer[hidden],.lb[hidden]{display:none!important}
