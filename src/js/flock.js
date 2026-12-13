@@ -120,3 +120,18 @@ export const FLOCK_APPS = {
   hen: r => { const m = location.pathname.match(/\/archives\/hens\/([^/]+)\/?$/); return profilePage(r, 'hens', m ? decodeURIComponent(m[1]) : ''); },
   chicks: r => { const c = new URLSearchParams(location.search).get('c'); return c ? profilePage(r, 'chicks', c) : listPage(r, 'chicks'); },
 };
+
+/* ---------- kids corner: chick photo gallery (photos added in the website admin) ---------- */
+export async function kidsGallery() {
+  if (!/\/kids-corner\/?$/.test(location.pathname)) return;
+  const page = $('[data-elementor-type="wp-page"]'); if (!page || $('.kg')) return;
+  const { data, error } = await sb.from('web_gallery').select('image_url,caption').eq('published', true).order('sort').order('created_at');
+  if (error) return;
+  const list = (data || []).filter(p => p.image_url);
+  const sec = document.createElement('section'); sec.className = 'kg'; sec.setAttribute('aria-labelledby', 'kgT');
+  sec.innerHTML = `<h2 id="kgT">Chick photo gallery</h2>` + (list.length
+    ? `<p class="kg-sub">Tap a picture to see it big.</p><div class="kg-grid">${list.map((p, i) => `<button type="button" class="kg-item" data-i="${i}" aria-label="${esc(p.caption || `Chick photo ${i + 1}`)}"><img src="${esc(img(p.image_url))}" alt="${esc(p.caption)}" loading="lazy" decoding="async">${p.caption ? `<span>${esc(p.caption)}</span>` : ''}</button>`).join('')}</div>`
+    : '<p class="kg-sub">Coming soon: pictures of our chicks as they hatch and grow.</p>');
+  page.after(sec);
+  sec.addEventListener('click', e => { const b = e.target.closest('.kg-item'); if (b) lightbox(list.map(p => img(p.image_url)), +b.dataset.i, 'Chick'); });
+}

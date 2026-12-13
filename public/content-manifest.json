@@ -208,22 +208,6 @@
   "sort": 71
  },
  {
-  "key": "contact-new.link.9bd01ca9",
-  "page": "Contact Us",
-  "kind": "link",
-  "label": "Call Us",
-  "value": "tel:+447894643136",
-  "sort": 72
- },
- {
-  "key": "contact-new.link.d2c1df06",
-  "page": "Contact Us",
-  "kind": "link",
-  "label": "Our Location",
-  "value": "mailto:littlechicknest@gmail.com",
-  "sort": 73
- },
- {
   "key": "contact-new.link.5fbf8d79",
   "page": "Contact Us",
   "kind": "link",
@@ -294,14 +278,6 @@
   "label": "You can reach us through any of the following channels.",
   "value": "You can reach us through any of the following channels.",
   "sort": 82
- },
- {
-  "key": "contact-new.text.e29c4257",
-  "page": "Contact Us",
-  "kind": "text",
-  "label": "71 Kenmare Road, Bristol, BS4 1PF",
-  "value": "71 Kenmare Road, Bristol, BS4 1PF",
-  "sort": 83
  },
  {
   "key": "contact-new.text.21eb5269",
@@ -1939,8 +1915,8 @@
   "key": "live-cam.text.cbb0c9fd",
   "page": "Live Cam",
   "kind": "text",
-  "label": "Live YouTube stream",
-  "value": "Live YouTube stream",
+  "label": "No sign-up needed",
+  "value": "No sign-up needed",
   "sort": 288
  },
  {
@@ -2267,7 +2243,7 @@
   "key": "membership.link.6a0ddbc2",
   "page": "Membership",
   "kind": "link",
-  "label": "Free Access£0 .cls-1 { fill: none; } One free public camera .cls-1 { fill: none; } Live YouTube stream .cls-1 ",
+  "label": "Free Access£0 .cls-1 { fill: none; } One free public camera .cls-1 { fill: none; } No sign-up needed .cls-1 ",
   "value": "%BASE%membership-checkout/?pmpro_level=1",
   "sort": 329
  },
@@ -2323,8 +2299,8 @@
   "key": "membership.text.cbb0c9fd",
   "page": "Membership",
   "kind": "text",
-  "label": "Live YouTube stream",
-  "value": "Live YouTube stream",
+  "label": "No sign-up needed",
+  "value": "No sign-up needed",
   "sort": 336
  },
  {
@@ -3555,8 +3531,8 @@
   "key": "watch-live.text.cbb0c9fd",
   "page": "Watch Live",
   "kind": "text",
-  "label": "Live YouTube stream",
-  "value": "Live YouTube stream",
+  "label": "No sign-up needed",
+  "value": "No sign-up needed",
   "sort": 490
  },
  {

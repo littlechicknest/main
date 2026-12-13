@@ -29,7 +29,7 @@ const group = (h, label, icon, items) => `<li class="sg"><div class="sg-h"><a cl
 // Left sidebar (all menu items) + slim top bar. On phones the sidebar slides in from the left.
 export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
   <div class="side-top">
-    <a class="side-logo" href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="130" height="80"></a>
+    <a class="side-logo" href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/logo-mug.webp" alt="Little Chick Nest" width="640" height="520"></a>
     <button type="button" class="side-x" data-close aria-label="Close menu">${I.x}</button>
   </div>
   <nav><ul class="side-nav">
@@ -54,7 +54,7 @@ export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
     <div class="lcn-lang-slot side-lang"></div>
     <p class="side-legal"><a href="%BASE%privacy-policy">Privacy</a><a href="%BASE%cookie-policy">Cookies</a><a href="%BASE%terms-conditions">Terms</a></p>
   </div>
-  <a class="pbtn side-join" href="%BASE%membership-checkout/?pmpro_level=1">Join free</a>
+  <a class="pbtn side-join" href="%BASE%live-cam">Watch free</a>
   <a class="side-mug" href="%BASE%shop/#/product/36f53d1e-e32a-42db-a8a5-fc1c08a85163?color=Ceramic%20Black" aria-label="Signature Ceramic Mug, £12, shop now">
     <span class="t">From our shop</span>
     <img loading="lazy" src="https://wsrv.nl/?url=https%3A%2F%2Fgroyltayfbxzsalzvsai.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fproduct-images%2Fmockups%2F36f53d1e-e32a-42db-a8a5-fc1c08a85163%2F5b57c9ea00652fb4de3ef01a.webp&amp;w=420&amp;output=webp" alt="Little Chick Nest ceramic mug" width="182" height="118">
@@ -65,8 +65,7 @@ export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
 <header class="hdr" id="lcnHdr">
 <div class="hdr-in">
   <button type="button" class="hdr-burger" aria-label="Open menu" aria-expanded="false" aria-controls="lcnSide">${I.menu}</button>
-  <a class="hdr-logo" href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="96" height="59"></a>
-  <span class="hdr-name">Little Chick Nest</span>
+  <a class="hdr-logo" href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/logo-mug.webp" alt="Little Chick Nest" width="640" height="520"></a>
   <nav class="hdr-nav" aria-label="Quick links"><ul>
     <li><a class="nl" href="%BASE%watch-live">Watch live</a></li>
     <li><a class="nl" href="%BASE%about">About us</a></li>
@@ -84,9 +83,9 @@ export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
 export const footer = `<footer class="ftr">
 <div class="ftr-in">
   <div class="ftr-brand">
-    <img src="%BASE%a/e7cf27e4f9dc65.webp" alt="Little Chick Nest" width="120" height="74" loading="lazy">
+    <a href="%BASE%" aria-label="Little Chick Nest home"><img src="%BASE%a/logo-mug.webp" alt="Little Chick Nest" width="640" height="520" loading="lazy"></a>
     <p>A small flock of happy hens, filmed live every day. Pull up a chair and say hello.</p>
-    <address class="ftr-contact"><a href="tel:+447894643136">+44 7894 643136</a><a href="mailto:littlechicknest@gmail.com">littlechicknest@gmail.com</a><span>71 Kenmare Road, Bristol, BS4 1PF</span></address>
+    <address class="ftr-contact"><a href="mailto:littlechicknest@gmail.com">littlechicknest@gmail.com</a></address>
     <div class="ftr-soc">
       <a href="https://www.instagram.com/littlechicknest" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>
       <a href="https://www.tiktok.com/@little.chicknest" target="_blank" rel="noopener" aria-label="TikTok">${I.tt}</a>

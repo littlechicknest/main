@@ -11,7 +11,8 @@ html.lcn-lock{overflow:hidden}
 .side{position:fixed;top:0;left:0;bottom:0;width:var(--side-w);z-index:1001;background:var(--p-straw);border-right:1px solid var(--p-fence);
   display:flex;flex-direction:column;padding:18px 16px 20px;overflow-y:auto;scrollbar-width:thin;box-sizing:border-box}
 .side-top{display:flex;align-items:center;justify-content:space-between;padding:0 6px 14px}
-.side-logo img{height:68px;width:auto;display:block}
+.side-logo{display:block;margin:0 auto;line-height:0}
+.side-logo img{height:150px;width:auto;max-width:100%;display:block;object-fit:contain}
 .side-x{display:none;width:42px;height:42px;border-radius:12px;background:#fff!important;border:1px solid var(--p-fence)!important;color:var(--p-ink);place-items:center;cursor:pointer;padding:0}
 .side-nav{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .side-nav li{list-style:none;margin:0}
@@ -55,7 +56,6 @@ html.lcn-in .side-join{display:none}
 .hdr.scrolled{border-bottom-color:var(--p-fence);box-shadow:0 6px 24px -18px rgba(15,59,19,.5)}
 .hdr-in{height:72px;padding:0 28px;display:flex;align-items:center;gap:16px}
 .hdr-logo,.hdr-burger{display:none}
-.hdr-name{font:600 19px/1 var(--p-display);color:var(--p-ink);white-space:nowrap}
 .hdr-nav{flex:1;display:flex;justify-content:center;min-width:0}
 .hdr-nav ul{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
 .hdr-nav li{list-style:none}
@@ -76,7 +76,7 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
 .hdr .lcn-lang button,.side .lcn-lang button,.ftr .lcn-lang button{background:transparent!important;border:0!important;box-shadow:none!important}
 .hdr .lcn-lang button{color:var(--p-ink);height:40px;padding:0 10px;border-radius:999px}.hdr .lcn-lang button:hover{background:rgba(15,59,19,.07)!important}
 .hdr .lcn-lang i{font-style:normal;font-size:11px;opacity:.6}
-@media (max-width:1360px){.hdr-name{display:none}.hdr .nl{padding:0 11px}.hdr .lcn-lang .t{display:none}}
+@media (max-width:1360px){.hdr .nl{padding:0 11px}.hdr .lcn-lang .t{display:none}}
 
 /* tablets + phones: sidebar becomes a slide-in menu */
 @media (max-width:1100px){
@@ -85,7 +85,8 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
   .side-x{display:grid}
   .hdr-in{height:64px;padding:0 14px;gap:10px}
   .hdr-burger{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff!important;border:1px solid var(--p-fence)!important;color:var(--p-ink);cursor:pointer;padding:0}
-  .hdr-logo{display:block;line-height:0}.hdr-logo img{height:42px;width:auto}
+  .hdr-logo{display:block;line-height:0}.hdr-logo img{height:54px;width:auto}
+  .side-logo{margin:0}.side-logo img{height:110px}
   .hdr-nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.hdr-nav::-webkit-scrollbar{display:none}
   .hdr .lcn-lang-slot{display:none}
 }
@@ -105,7 +106,7 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
 /* ---- footer ---- */
 .ftr{background:var(--p-ink);color:#e7efe3;border-radius:28px 28px 0 0}
 .ftr-in{max-width:1240px;margin:0 auto;padding:64px 28px 40px;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
-.ftr-brand img{height:56px;width:auto;background:#fff8ed;border-radius:14px;padding:6px 10px;box-sizing:content-box}
+.ftr-brand img{height:110px;width:auto;background:#fff8ed;border-radius:14px;padding:6px 10px;box-sizing:content-box}
 .ftr-brand p{margin:18px 0 20px;max-width:300px;color:#c9d8c4!important;font-size:15px;line-height:1.6}
 .ftr-soc{display:flex;gap:10px}
 .ftr-soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:#fff;transition:background-color .15s,border-color .15s}
@@ -163,3 +164,7 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
 @media (max-width:1100px){.side{visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}.side.on{visibility:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}}
 .ftr-bot{padding-left:72px!important;padding-bottom:30px!important} /* room for the cookie-settings button */
 .ftr-contact{display:grid;gap:6px;margin:0 0 20px;font-style:normal;font-size:14.5px;color:#c9d8c4}.ftr-contact a{color:#fff8ed!important}.ftr-contact a:hover{color:var(--p-yolk)!important}
+
+/* home hero: the main "Shop now" button is big and easy to tap (client request) */
+#content a.elementor-button[data-k="home.link.82dd5f8f"]{font-size:19px!important;padding:18px 44px!important;min-height:60px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:760px){#content a.elementor-button[data-k="home.link.82dd5f8f"]{font-size:18px!important;padding:17px 40px!important;min-width:220px}}

@@ -49,7 +49,7 @@ function loginPage(root) {
   const draw = () => {
     const T = {
       signin: ['Log in', 'One account for the live cams and the shop.'],
-      signup: ['Create your free account', 'Free members watch the multi-camera stream. Same account works in the shop.'],
+      signup: ['Create your free account', 'Only needed for Premium. The free camera needs no account. Same account works in the shop.'],
       forgot: ['Reset your password', 'We will email you a link to choose a new one.'],
       reset: ['Choose a new password', 'At least 8 characters.'],
     }[mode];
@@ -173,9 +173,9 @@ async function accountPage(root) {
 /* ---------------- checkout (old links: ?pmpro_level=1 free, 3 premium) ---------------- */
 async function checkoutPage(root) {
   const level = params.get('pmpro_level') || params.get('level') || '3';
+  if (level === '1') return go('live-cam'); // free watching needs no account
   const user = await getUser();
-  if (!user) return go('login?redirect_to=' + encodeURIComponent(location.pathname + location.search) + (level === '1' ? '#signup' : ''));
-  if (level === '1') return go('live-cam');
+  if (!user) return go('login?redirect_to=' + encodeURIComponent(location.pathname + location.search));
   root.innerHTML = '<div class="lcn-card lcn-narrow"><h1>Taking you to secure payment…</h1><p class="lcn-sub">Payments are handled by Stripe.</p><div class="lcn-msg" hidden></div></div>';
   try {
     if (await getTier().catch(() => 'none') === 'premium' && !(await sb.rpc('web_is_admin').then(r => r.data, () => false))) return go('membership-account');
@@ -233,18 +233,13 @@ async function livePage(root) {
     }));
     return;
   }
+  // the free camera is open to everyone: no account, no email (client request)
   const free = open.filter(c => c.tier !== 'premium');
   const teaser = await snapshotsHtml();
-  if (user) {
-    root.innerHTML = `<h1 class="lcn-h1">Live cams</h1><div class="lcn-stage"></div>
-      <p class="lcn-sub">You're watching the free multi-camera stream.</p>${buyCard(user)}${teaser}`;
-    if (free[0]) mountPlayer($('.lcn-stage', root).appendChild(document.createElement('div')), free[0]);
-  } else {
-    root.innerHTML = `<h1 class="lcn-h1">Live cams</h1>
-      <div class="lcn-card lcn-gate"><h2>Watch free with an account</h2><p>Create a free account to watch the multi-camera stream. It takes one tap with Google.</p>
-      <div class="lcn-gate-go">${googleBtn('Continue with Google')}<a class="lcn-btn alt" href="${loginUrl()}#signup">Use my email</a></div><div class="lcn-msg" hidden></div></div>${buyCard(null)}${teaser}`;
-    wireGoogle(root, $('.lcn-msg', root), location.pathname);
-  }
+  root.innerHTML = `<h1 class="lcn-h1">Live cams</h1><div class="lcn-stage"></div>
+    <p class="lcn-sub">${free[0] ? 'You are watching the free multi-camera stream. No sign-up needed.' : 'The free camera is resting just now. Please check back soon.'}</p>${buyCard(user)}${teaser}`;
+  if (free[0]) mountPlayer($('.lcn-stage', root).appendChild(document.createElement('div')), free[0]);
+  else $('.lcn-stage', root).remove();
 }
 
 /* ---------------- our chicks (added in the admin) ---------------- */
