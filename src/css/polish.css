@@ -92,6 +92,10 @@ html.lcn-in li:has(> a[href*="pmpro_level=1"]),html.lcn-in a.elementor-button[hr
 .lcn-cam-pick{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--p-fence);background:var(--p-shell);border-radius:999px;padding:9px 16px;font:600 14px var(--p-body);color:var(--p-ink);cursor:pointer}
 .lcn-cam-pick.on{background:var(--p-ink);border-color:var(--p-ink);color:#fff}
 .lcn-cam-pick:focus-visible{outline:3px solid var(--p-yolk);outline-offset:2px}
+.lcn-stage{overflow-anchor:none}.lcn-stage .lcn-player{min-height:0}
+.lcn-cam-pick .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* phones: every camera button fits under the video in two short columns, so nothing has to scroll */
+@media (max-width:760px){.lcn-cam-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 24px}.lcn-cam-pick{padding:9px 10px;font-size:13.5px;min-height:44px;justify-content:flex-start;min-width:0}}
 .lcn-gate{text-align:left;max-width:640px;margin:0 0 24px}
 .lcn-gate-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
@@ -146,3 +150,6 @@ html.lcn-in li:has(> a[href*="pmpro_level=1"]),html.lcn-in a.elementor-button[hr
 #content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4,.elementor-element-b4718cb,.elementor-element-b67f84a,.elementor-element-3270d25,.elementor-element-c5d9c9e) :is(h2,h3,p,.elementor-heading-title){color:var(--p-ink)!important;text-shadow:none!important}
 #content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4,.elementor-element-b4718cb,.elementor-element-b67f84a,.elementor-element-3270d25,.elementor-element-c5d9c9e) p{color:var(--p-soil)!important}
 @media (max-width:767px){#content :is(.elementor-element-5356343,.elementor-element-5ffa7be,.elementor-element-1a3eda4,.elementor-element-b4718cb,.elementor-element-b67f84a,.elementor-element-3270d25,.elementor-element-c5d9c9e)::after{background:rgba(255,248,237,.88)}}
+
+/* phones: less empty space above member-page titles, so the video sits higher */
+@media (max-width:760px){.lcn-wrap{padding-top:24px}.lcn-h1{font-size:34px;margin:0 0 16px!important}}

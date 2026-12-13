@@ -224,12 +224,15 @@ async function livePage(root) {
   const premium = tier === 'premium';
   if (premium) {
     root.innerHTML = `<h1 class="lcn-h1">Live cams</h1><div class="lcn-stage"></div>
-      <div class="lcn-cam-list">${open.map((c, i) => `<button type="button" class="lcn-cam-pick${i ? '' : ' on'}" data-i="${i}"><span class="lcn-live-dot"></span>${esc(c.title)}</button>`).join('')}</div>`;
+      <div class="lcn-cam-list" role="group" aria-label="Choose a camera">${open.map((c, i) => `<button type="button" class="lcn-cam-pick${i ? '' : ' on'}" data-i="${i}" aria-pressed="${!i}"><span class="lcn-live-dot"></span><span class="t">${esc(c.title)}</span></button>`).join('')}</div>`;
     const stage = $('.lcn-stage', root);
     const show = c => { stage.innerHTML = ''; mountPlayer(stage.appendChild(document.createElement('div')), c); };
     if (open[0]) show(open[0]);
+    // switching camera keeps the page where it is (no jump): the player box keeps its size while the new camera loads
     root.querySelectorAll('.lcn-cam-pick').forEach(b => b.addEventListener('click', () => {
-      root.querySelectorAll('.lcn-cam-pick').forEach(x => x.classList.toggle('on', x === b)); show(open[+b.dataset.i]); stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (b.classList.contains('on')) return;
+      root.querySelectorAll('.lcn-cam-pick').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      const y = scrollY; show(open[+b.dataset.i]); if (scrollY !== y) scrollTo(0, y);
     }));
     return;
   }

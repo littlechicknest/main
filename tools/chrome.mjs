@@ -11,7 +11,9 @@ const I = {
   tt: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg>',
   yt: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"/></svg>',
   home: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
-  hen: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5c0-1.4 1.1-2.5 2.5-2.5S14 4.1 14 5.5V8c3.5.5 6 3.3 6 6.5 0 3.6-3.1 6.5-7 6.5s-7-2.9-7-6.5c0-1.5.5-2.8 1.4-3.9L5 9.5 8.5 8.6"/><circle cx="11.5" cy="6" r=".6" fill="currentColor"/></svg>',
+  hen: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.2c.2-1.1 1.4-1.6 2.2-.9.7-.6 1.9-.1 1.8 1"/><path d="M8 6.2 5.8 7.3l2.4.5"/><path d="M8.4 9.2c-.1.9.4 1.5 1 1.4"/><path d="M8.1 7.6A3 3 0 1 1 13.4 6.9c.4 1.8 1.6 3.1 3.6 3.1l3-3.4c.9 3.2.8 5.7-.4 7.6A6.5 6.5 0 0 1 14 17.5h-2.5A5.5 5.5 0 0 1 6 12c0-1.7.8-3.2 2.1-4.4z"/><path d="M10.5 13.2c1.6 1.4 3.9 1.4 5.4-.2"/><path d="M11 17.5V21m3-3.5V21m-4 0h2m1 0h2"/><circle cx="10.4" cy="6.3" r=".6" fill="currentColor" stroke="none"/></svg>',
+  chick: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 6.6 5.8 7.6l2.5.6"/><path d="M8.4 8.6A3.3 3.3 0 1 1 14.6 7.6c2.6.5 4.9 2.7 4.9 5.9a5.5 5.5 0 0 1-5.5 5.5h-3.5A4.5 4.5 0 0 1 6 14.5c0-2.4 1-4.4 2.4-5.9z"/><path d="M12.5 13c1 1.4 3 1.6 4.4.4"/><path d="M11 19v2.2m3.2-2.2v2.2"/><circle cx="11" cy="6.8" r=".6" fill="currentColor" stroke="none"/><path d="M11.8 3.6c.3-.8 1-1.1 1.6-.9"/></svg>',
+  info: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor" stroke="none"/></svg>',
   kids: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/></svg>',
   bag: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   mail: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
@@ -46,8 +48,8 @@ export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
   <div class="side-more">
     <ul class="side-nav">
       ${item('watch-live', 'Watch live', I.cam)}
-      ${item('about', 'About us', I.hen)}
-      ${item('our-chicks', 'Our chicks', I.hen, '<span class="cnt" data-count="chicks">10</span>')}
+      ${item('about', 'About us', I.info)}
+      ${item('our-chicks', 'Our chicks', I.chick, '<span class="cnt" data-count="chicks">10</span>')}
       <li><a class="sl" href="%BASE%login">${I.user}<span>Log in</span></a></li>
       <li><a class="sl" href="#get-app">${I.phone}<span>Get the app</span></a></li>
     </ul>
@@ -57,7 +59,7 @@ export const header = `<aside class="side" id="lcnSide" aria-label="Main menu">
   <a class="pbtn side-join" href="%BASE%live-cam">Watch free</a>
   <a class="side-mug" href="%BASE%shop/#/product/36f53d1e-e32a-42db-a8a5-fc1c08a85163?color=Ceramic%20Black" aria-label="Signature Ceramic Mug, £12, shop now">
     <span class="t">From our shop</span>
-    <img loading="lazy" src="https://wsrv.nl/?url=https%3A%2F%2Fgroyltayfbxzsalzvsai.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fproduct-images%2Fmockups%2F36f53d1e-e32a-42db-a8a5-fc1c08a85163%2F5b57c9ea00652fb4de3ef01a.webp&amp;w=420&amp;output=webp" alt="Little Chick Nest ceramic mug" width="182" height="118">
+    <img loading="lazy" src="https://wsrv.nl/?url=https%3A%2F%2Fgroyltayfbxzsalzvsai.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fproduct-images%2Fmockups%2F36f53d1e-e32a-42db-a8a5-fc1c08a85163%2F5b57c9ea00652fb4de3ef01a.webp&amp;w=640&amp;output=webp" alt="Little Chick Nest ceramic mug" width="182" height="118" decoding="async">
     <span class="n">Signature Ceramic Mug</span><span class="r"><span class="p">£12</span><span class="b">Shop now</span></span>
   </a>
 </aside>

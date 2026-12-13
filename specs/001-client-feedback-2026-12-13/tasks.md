@@ -37,4 +37,13 @@
 - [x] T015 DB checks: anon sees free cam unlocked and premium locked; anon insert into `web_gallery` denied; non-admin insert denied by RLS
 - [x] T016 Shop: build, 41 tests, lint (only existing warnings); logo href checked in preview
 - [x] T017 Admin: build + mocked admin session test of the gallery and cameras pages
-- [ ] T018 After deploy: re-check the live GitHub Pages sites
+- [x] T018 After deploy: re-check the live GitHub Pages sites
+
+## Phase 8: Follow-up (same day)
+
+- [x] T019 Premium cams: switching camera no longer scrolls the page (PC + phone); phone list is a 2-column grid under the video
+- [x] T020 "Small video in the corner" on phones: reproduced only in Chrome's phone emulation (out-of-process YouTube frame gets the wrong pixel scale); the same page fills the player with process isolation off, as on a real phone
+- [x] T021 Side menu: redrawn hen icon, new chick + info icons, sharper shop mug picture
+- [x] T022 Crawl of all 36 pages at 1440px and 390px: no JS errors, failed requests, broken links or sideways scrolling
+- [x] T023 Supabase advisors: one read policy per role on web_hens/web_chicks/web_stories/web_gallery (migration 20261213010000), access re-tested as visitor, user and admin
+- [x] T024 Website edge functions refuse anonymous calls (401/403, webhook 400 bad signature)
