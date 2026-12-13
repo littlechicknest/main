@@ -20,11 +20,11 @@ insert into public.web_stories (title,text,image_url,story_date) values
 insert into public.web_cams (slug,title,youtube_id,tier,sort) values
 ('multi','Multi camera','rC2i9RB6pPw','public',10),
 ('zmulti','zMulti for you','jQ8zkFAqlFU','free',20),
-('incubator','Incubator','mNg_NBOtyFE','premium',30),
-('hens-coop','Hens Coop','wx7-cSDmXRg','premium',40),
-('chick-side','1 Chick Side','4l2G4rUUX6M','premium',50),
-('chicks-top','1 Chicks Top','fDX9Kxfl_xo','premium',60),
-('hens-outdoor','Hens Outdoor','EOl7tUkBy8s','premium',70),
-('chicks-low','Chicks Low Level','Vopmjhmqh7Q','premium',80),
-('small-run','Small Run','iqLukTySq1Q','premium',90)
-on conflict (slug) do update set title=excluded.title,youtube_id=excluded.youtube_id,tier=excluded.tier,sort=excluded.sort;
+('incubator','Incubator','','premium',30),
+('hens-coop','Hens Coop','','premium',40),
+('chick-side','1 Chick Side','','premium',50),
+('chicks-top','1 Chicks Top','','premium',60),
+('hens-outdoor','Hens Outdoor','','premium',70),
+('chicks-low','Chicks Low Level','','premium',80),
+('small-run','Small Run','','premium',90)
+on conflict (slug) do nothing;
