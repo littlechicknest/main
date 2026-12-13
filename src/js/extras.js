@@ -78,3 +78,21 @@ export function freeButton() {
   const box = document.querySelector('[data-id="ac5ffdc"]'); if (!box || box.querySelector('.lcn-free-btn')) return;
   const a = document.createElement('a'); a.className = 'lcn-free-btn'; a.href = (window.LCN || { base: '/' }).base + 'live-cam'; a.textContent = 'Watch free'; box.appendChild(a);
 }
+
+/* ---- client request: no right-click menu and no "inspect" / "view source" shortcuts anywhere on the website ----
+   Typing fields keep their menu (paste etc.). This stops casual copying of the video links; it cannot stop someone
+   who opens the browser's developer tools from the browser's own menu. */
+export function noInspect() {
+  const typing = t => t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]');
+  document.addEventListener('contextmenu', e => { if (!typing(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
+    const devtools = k === 'f12'
+      || (ctrl && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k))   // Windows / Linux / Firefox
+      || (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(k)) // Mac
+      || (ctrl && !e.shiftKey && !e.altKey && k === 'u');            // view source
+    if (devtools) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  // pictures and videos can't be dragged out to a new tab
+  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('img, video, iframe, .lcn-player')) e.preventDefault(); }, true);
+}
