@@ -1,7 +1,7 @@
 // Website Premium subscription checkout (£5.99/month). Separate from the shop's functions.
 // POST {origin}              -> {url}: where to send the visitor to pay
 // POST {origin, check: true} -> {premium}: asks Stripe directly whether they have paid (used if the webhook is slow)
-import { admin, json, PAID, preflight, premiumPrice, rpc, saveSubscription, siteOf, st, StripeError, stripeKey, ticket } from '../_shared/web.ts';
+import { admin, json, NO_REFUNDS, PAID, preflight, premiumPrice, rpc, saveSubscription, siteOf, st, StripeError, stripeKey, ticket } from '../_shared/web.ts';
 
 /** Customers are remembered; if one was deleted in Stripe, a new one is made instead of failing for ever. */
 async function customerOf(user: { id: string; email?: string }, saved?: string | null): Promise<string> {
@@ -11,9 +11,6 @@ async function customerOf(user: { id: string; email?: string }, saved?: string |
   }
   return (await st('customers', { email: user.email!, 'metadata[user_id]': user.id })).id;
 }
-
-/** Shown right above Stripe's pay button. */
-const NO_REFUNDS = 'Premium renews every month until you cancel. Subscription payments are not refunded. By subscribing you ask us to open the cameras straight away and accept that you lose the 14-day right to change your mind. Your legal rights if something is faulty are not affected.';
 
 type Sub = { status: string; metadata?: { user_id?: string }; latest_invoice?: { status?: string; hosted_invoice_url?: string } };
 type Page = { id: string; url?: string; mode: string; success_url?: string; expires_at: number; metadata?: { user_id?: string; price?: string } };

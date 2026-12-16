@@ -48,6 +48,9 @@ export async function premiumPrice() {
   return st('prices', { product: prod.id, unit_amount: '599', currency: 'gbp', 'recurring[interval]': 'month', lookup_key: LOOKUP, nickname: 'Premium monthly' });
 }
 
+/** Shown right above Stripe's pay button. */
+export const NO_REFUNDS = 'Premium renews every month until you cancel. Subscription payments are not refunded. By subscribing you ask us to open the cameras straight away and accept that you lose the 14-day right to change your mind. Your legal rights if something is faulty are not affected.';
+
 export const PAID = ['active', 'trialing'];
 const iso = (s?: number | null) => (s ? new Date(s * 1000).toISOString() : null);
 

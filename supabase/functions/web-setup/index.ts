@@ -1,7 +1,7 @@
 // Admin only: connects Stripe to the website, re-reads subscriptions, and tests the whole payment chain without charging anyone.
 // POST {action: 'status' | 'init' | 'sync' | 'test'}   ('test' may carry user_id: an account without Premium to switch on and off)
 // deno-lint-ignore-file no-explicit-any
-import { admin, isOurs, json, LOOKUP, PAID, PORTAL_KEY, portalConfig, preflight, premiumPrice, saveSubscription, st, StripeError, stripeKey, ticket, UUID } from '../_shared/web.ts';
+import { admin, isOurs, json, LOOKUP, NO_REFUNDS, PAID, PORTAL_KEY, portalConfig, preflight, premiumPrice, saveSubscription, st, StripeError, stripeKey, ticket, UUID } from '../_shared/web.ts';
 
 const EVENTS = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed', 'charge.refunded', 'charge.dispute.created'];
 const SHOP_EVENTS = ['checkout.session.completed', 'checkout.session.expired', 'charge.refunded'];
@@ -127,7 +127,7 @@ Deno.serve(async (req) => {
       const a = await st('account', undefined, 'GET');
       return `taking payments: ${a.charges_enabled ? 'OK' : 'NO, finish the account setup in Stripe'}; payouts to your bank: ${a.payouts_enabled ? 'OK' : 'NOT SWITCHED ON'}`;
     });
-    await step('Premium payment page', async () => payPage({ mode: 'subscription', 'line_items[0][price]': (await premiumPrice()).id }));
+    await step('Premium payment page', async () => payPage({ mode: 'subscription', 'line_items[0][price]': (await premiumPrice()).id, 'custom_text[submit][message]': NO_REFUNDS }));
     for (const currency of ['gbp', 'eur', 'usd']) {
       await step(`Shop payment page in ${currency.toUpperCase()}`, () => payPage({
         mode: 'payment', 'line_items[0][price_data][currency]': currency, 'line_items[0][price_data][unit_amount]': '500', 'line_items[0][price_data][product_data][name]': 'Payment test',
