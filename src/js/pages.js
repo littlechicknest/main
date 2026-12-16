@@ -120,6 +120,7 @@ async function accountPage(root) {
   const renew = !premium ? '' : m?.current_period_end
     ? (m.cancel_at_period_end || !m.has_stripe ? `Premium until ${fmt(m.current_period_end)}` : `Renews on ${fmt(m.current_period_end)}`)
     : 'Premium, no end date';
+  const owes = !premium && ['past_due', 'unpaid'].includes(m?.status);
   root.innerHTML = `
     <div class="lcn-acc">
       <header class="lcn-acc-head">
@@ -134,9 +135,9 @@ async function accountPage(root) {
         <div class="lcn-actions"><a class="lcn-btn" href="${L.base}live-cam">Watch all cameras</a>${m?.has_stripe ? '<button class="lcn-btn alt" id="bill">Payments, receipts and cancelling</button>' : ''}</div>
       </section>` : `
       <section class="lcn-card lcn-acc-plan lcn-upsell">
-        <h2>You're on the free plan</h2>
-        <p>You can watch the multi-camera stream. Premium unlocks every camera on its own, in full screen, for ${PRICE} a month. Cancel any time.</p>
-        <div class="lcn-actions"><button class="lcn-btn" id="up">Get Premium · ${PRICE}/month</button><a class="lcn-btn alt" href="${L.base}live-cam">Watch the free stream</a></div>
+        <h2>${owes ? 'Your last payment did not go through' : "You're on the free plan"}</h2>
+        <p>${owes ? 'Your card was declined, so Premium is paused. Pay now and every camera opens again.' : `You can watch the multi-camera stream. Premium unlocks every camera on its own, in full screen, for ${PRICE} a month. Cancel any time.`}</p>
+        <div class="lcn-actions"><button class="lcn-btn" id="up">${owes ? `Pay ${PRICE} now` : `Get Premium · ${PRICE}/month`}</button>${owes ? '<button class="lcn-btn alt" id="bill">Change card or cancel</button>' : ''}<a class="lcn-btn alt" href="${L.base}live-cam">Watch the free stream</a></div>
       </section>`}
       <div class="lcn-acc-grid">
         <a class="lcn-tile" href="${L.base}live-cam"><b>Live cams</b><span>${premium ? 'All cameras' : 'Multi-camera stream'}</span></a>
@@ -187,6 +188,7 @@ async function confirmPage(root) {
   root.innerHTML = '<div class="lcn-card lcn-narrow"><h1>Thank you!</h1><p class="lcn-sub" id="st">Confirming your payment…</p></div>';
   for (let i = 0; i < 15; i++) {
     if (await getTier().catch(() => 'none') === 'premium') { $('#st', root).innerHTML = `You're Premium now. <a class="lcn-btn" href="${L.base}live-cam">Watch all cameras</a>`; document.documentElement.classList.add('lcn-premium'); return; }
+    if (i % 5 === 2) await callFn('web-checkout', { check: true }).catch(() => {}); // Stripe's message is slow: ask Stripe directly
     await new Promise(r => setTimeout(r, 2000));
   }
   $('#st', root).innerHTML = `Payment received. It can take a minute to show, so check <a href="${L.base}membership-account">your account</a> shortly.`;

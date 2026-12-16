@@ -86,18 +86,6 @@ export function youtubeLazy() {
   addEventListener('resize', go, { passive: true });
 }
 
-export function countdown() {
-  const el = document.getElementById('lcnCd'); if (!el) return;
-  (function t() {
-    const to = new Date(el.dataset.to).getTime(); // re-read each second: the admin setting can change it after load
-    const s = Math.max(0, Math.floor((to - Date.now()) / 1000));
-    el.hidden = !s; if (el.nextElementSibling) el.nextElementSibling.hidden = !!s;
-    const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-    if (s) $$('b', el).forEach(b => b.textContent = v[b.dataset.u]);
-    setTimeout(t, 1000);
-  })();
-}
-
 export function installPrompt() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const box = document.getElementById('lcn-install'), go = document.getElementById('lcn-install-go'), msg = document.getElementById('lcn-install-msg');
@@ -130,5 +118,5 @@ export function installPrompt() {
 }
 
 export function initUI() {
-  breakpointClass(); stretchSections(); menus(); carousels(); countdown();
+  breakpointClass(); stretchSections(); menus(); carousels();
 }

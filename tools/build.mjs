@@ -46,9 +46,10 @@ await esbuild.build({ entryPoints: ['src/js/main.js'], bundle: true, minify: tru
 fs.writeFileSync(path.join(DIST, 'css/site.css'), ['site.css', 'polish.css', 'chrome.css', 'flock.css'].map(f => fs.readFileSync('src/css/' + f, 'utf8')).join('\n'));
 fs.copyFileSync('node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2', path.join(DIST, 'css/fraunces.woff2'));
 
+const maintenance = (await esbuild.build({ entryPoints: ['src/js/maintenance.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2019', logLevel: 'warning' })).outputFiles[0].text.trim();
 const cfg = JSON.stringify({ base: BASE, url: SUPABASE_URL, key: SUPABASE_KEY });
-const injectHead = `<link rel="manifest" href="${BASE}manifest.webmanifest"><meta name="theme-color" content="#fff8ed"><link rel="apple-touch-icon" href="${BASE}icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Little Chick Nest"><link rel="preload" href="${BASE}css/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}js/site.css"><link rel="stylesheet" href="${BASE}css/site.css">`;
-const injectBody = `<script>window.LCN=${cfg}</script><script src="${BASE}js/site.js" defer></script>`;
+const injectHead = `<script>window.LCN=${cfg};${maintenance}</script><link rel="manifest" href="${BASE}manifest.webmanifest"><meta name="theme-color" content="#fff8ed"><link rel="apple-touch-icon" href="${BASE}icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Little Chick Nest"><link rel="preload" href="${BASE}css/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${BASE}js/site.css"><link rel="stylesheet" href="${BASE}css/site.css">`;
+const injectBody = `<script src="${BASE}js/site.js" defer></script>`;
 
 const skip = new Set(['site-under-maintenance', 'standard']);
 let n = 0;
@@ -59,7 +60,7 @@ for (const f of fs.readdirSync('src/pages')) {
   h = chrome(h);
   // preview address (not the real domain yet): shop links go to the live shop, and search engines are told to stay away
   if (BASE !== '/') h = h.replaceAll(BASE + 'shop/', 'https://littlechicknest.com/shop/').replace('</head>', '<meta name="robots" content="noindex"></head>');
-  h = h.replace('</head>', injectHead + '</head>').replace('</body>', injectBody + '</body>');
+  h = h.replace('</head>', () => injectHead + '</head>').replace('</body>', () => injectBody + '</body>');
   const dir = path.join(DIST, urlOf(slug));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), h);

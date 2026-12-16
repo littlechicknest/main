@@ -1,5 +1,6 @@
 // Applies admin-panel overrides (web_content table) to the tagged elements, and switches Log In -> My Account.
 import { sb, img } from './data.js';
+import { homeCard } from './card.js';
 
 const L = window.LCN || { base: '/' };
 const CACHE = 'lcn-overrides-v1';
@@ -19,25 +20,11 @@ function apply(rows) {
   }
 }
 
-// countdown + incubator texts set in the admin (web_content keys setting.countdown_*)
-function countdownSettings(rows) {
-  const v = k => rows.find(r => r.key === k)?.value;
-  const cd = document.getElementById('lcnCd'); if (!cd) return;
-  const to = v('setting.countdown_to'), title = v('setting.countdown_title'), done = v('setting.countdown_done');
-  if (to && !isNaN(new Date(to))) {
-    cd.dataset.to = new Date(to).toISOString();
-    const day = cd.parentElement.querySelector('[data-k="home.text.741d8529"]');
-    if (day) day.textContent = new Date(to).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
-  }
-  if (title) { const h = cd.parentElement.querySelector('h2'); if (h) h.textContent = title; }
-  if (done) { const d = cd.parentElement.querySelector('.lcn-cd-done'); if (d) d.textContent = done; }
-}
-
 export async function overrides() {
-  try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c) { apply(c); countdownSettings(c); } } catch {}
+  try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c) { apply(c); homeCard(c); } } catch {}
   const { data, error } = await sb.from('web_content').select('key,value').neq('value', '');
   if (error || !data) return;
-  apply(data); countdownSettings(data);
+  apply(data); homeCard(data);
   try { localStorage.setItem(CACHE, JSON.stringify(data)); } catch {}
 }
 
