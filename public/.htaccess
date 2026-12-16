@@ -1,0 +1,32 @@
+# littlechicknest.com on Apache hosting (GitHub Pages ignores this file)
+
+# Pages of hens and chicks added in the admin are drawn by the 404 page, so it must be ours
+ErrorDocument 404 /404.html
+
+<IfModule mod_dir.c>
+  DirectoryIndex index.html index.php
+</IfModule>
+
+# One address for everyone: https, without www (log in and basket are kept per address)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.littlechicknest\.com$ [NC]
+  RewriteRule ^ https://littlechicknest.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} ^littlechicknest\.com$ [NC]
+  RewriteRule ^ https://littlechicknest.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+</IfModule>
+
+# After an upload everyone gets the new version straight away
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|json|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
