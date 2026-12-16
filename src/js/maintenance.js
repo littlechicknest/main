@@ -2,7 +2,7 @@
 // Built into the <head> of every page, so it decides before the page is drawn. If the database cannot be reached the site stays as it was.
 const L = window.LCN, KEY = 'lcn-maintenance-v1', root = document.documentElement;
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
-const write = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch { /* storage blocked */ } };
+const write = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch { try { localStorage.removeItem(KEY); } catch { /* storage blocked */ } } }; // never leave an old "on" behind: the page would reload for ever
 
 const css = document.createElement('style');
 css.textContent = `html.lcn-off,html.lcn-off body{margin:0;background:#0f3b13;overflow:hidden}html.lcn-off body>*:not(#lcnOff){display:none!important}
@@ -32,13 +32,15 @@ function cover(m) {
   else if (!cover.waiting) { cover.waiting = true; document.addEventListener('DOMContentLoaded', () => draw(JSON.parse(shown))); }
 }
 
+let asked = 0;
 async function check() {
-  let m;
+  const mine = ++asked; let m;
   try {
     const r = await fetch(`${L.url}/rest/v1/web_content?key=eq.setting.maintenance&select=value`, { headers: { apikey: L.key }, cache: 'no-store' });
     if (!r.ok) return;
     m = JSON.parse((await r.json())[0]?.value || '{}');
   } catch { return; }
+  if (mine !== asked) return; // a newer question is on its way: this answer may be out of date
   write(m);
   if (m.on) cover(m); else if (L.off) location.reload();
 }
