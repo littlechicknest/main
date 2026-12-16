@@ -3,7 +3,7 @@
 // deno-lint-ignore-file no-explicit-any
 import { admin, isOurs, json, LOOKUP, PAID, PORTAL_KEY, portalConfig, preflight, premiumPrice, saveSubscription, st, StripeError, stripeKey, ticket, UUID } from '../_shared/web.ts';
 
-const EVENTS = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed'];
+const EVENTS = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed', 'charge.refunded', 'charge.dispute.created'];
 const SHOP_EVENTS = ['checkout.session.completed', 'checkout.session.expired', 'charge.refunded'];
 const FUNCTIONS = `${Deno.env.get('SUPABASE_URL')}/functions/v1/`;
 
@@ -134,6 +134,7 @@ Deno.serve(async (req) => {
       }));
     }
     await step('Cancelling and the billing page', memberTools);
+    await step('Affiliate checks (cards and refunds)', async () => Array.isArray((await st('charges', { limit: '1' }, 'GET')).data) ? 'OK' : 'FAILED');
     if (UUID.test(user_id ?? '')) await step('Premium switches on and off', () => roundTrip(user_id));
   }
   return json(out);

@@ -3,6 +3,7 @@
 import { sb, img } from './data.js';
 import { mountPlayer } from './player.js';
 import { FLOCK_APPS } from './flock.js';
+import { affiliatePanel, claimInvite, inviteCode } from './affiliate.js';
 
 const L = window.LCN || { base: '/', url: '', key: '' };
 const $ = (s, r = document) => r.querySelector(s);
@@ -45,6 +46,8 @@ const wireGoogle = (root, out, back) => root.querySelectorAll('[data-google]').f
 
 /* ---------------- log in / sign up / forgot / reset ---------------- */
 function loginPage(root) {
+  // WordPress (kept for the shop's printing) sends its admins here: pass them on to WordPress's own log in
+  if (L.base === '/' && /^\/wp-admin(\/|$)/.test(safeBack() || '')) return location.replace('/wp-login.php?redirect_to=' + encodeURIComponent(location.origin + safeBack()));
   let mode = location.hash === '#signup' ? 'signup' : 'signin';
   const draw = () => {
     const T = {
@@ -81,7 +84,7 @@ function loginPage(root) {
           if (error) throw error;
           go(safeBack() || 'membership-account');
         } else if (mode === 'signup') {
-          const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.password, options: { data: { full_name: f.name?.trim() }, emailRedirectTo: location.origin + L.base + 'membership-account' } });
+          const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.password, options: { data: { full_name: f.name?.trim(), ref: inviteCode() || undefined }, emailRedirectTo: location.origin + L.base + 'membership-account' } });
           if (error) throw error;
           if (data.session) go(safeBack() || 'live-cam');
           else msg(out, 'Check your inbox and tap the link to confirm your email. Then log in.', true);
@@ -109,6 +112,7 @@ async function accountPage(root) {
   const user = await getUser();
   if (!user) return go('login?redirect_to=' + encodeURIComponent(location.pathname));
   root.innerHTML = '<div class="lcn-card"><p class="lcn-sub">Loading your account…</p></div>';
+  await claimInvite().catch(() => {}); // before they can pay
   await sb.rpc('web_claim').then(() => {}, () => {}); // Premium bought on the old site or gifted by email
   let m, tier;
   try { const [r, t] = await Promise.all([sb.rpc('web_my_membership'), getTier()]); if (r.error) throw r.error; m = r.data; tier = t; }
@@ -128,6 +132,8 @@ async function accountPage(root) {
         <div><h1>Hello, ${esc(first)}</h1><p class="lcn-sub">${esc(user.email)}</p></div>
         <span class="lcn-plan ${premium ? 'p' : ''}">${premium ? 'Premium' : 'Free'}</span>
       </header>
+      <nav class="lcn-tabs" aria-label="My account"><a href="#">Account</a><a href="#affiliate">Affiliate</a></nav>
+      <div id="tabAff" hidden></div><div id="tabAcc">
       ${premium ? `
       <section class="lcn-card lcn-acc-plan">
         <h2>Your Premium membership</h2>
@@ -136,7 +142,7 @@ async function accountPage(root) {
       </section>` : `
       <section class="lcn-card lcn-acc-plan lcn-upsell">
         <h2>${owes ? 'Your last payment did not go through' : "You're on the free plan"}</h2>
-        <p>${owes ? 'Your card was declined, so Premium is paused. Pay now and every camera opens again.' : `You can watch the multi-camera stream. Premium unlocks every camera on its own, in full screen, for ${PRICE} a month. Cancel any time.`}</p>
+        <p>${owes ? 'Your card was declined, so Premium is paused. Pay now and every camera opens again.' : `You can watch the multi-camera stream. Premium unlocks every camera on its own, in full screen, for ${PRICE} a month. Cancel any time. Payments are not refunded.`}</p>
         <div class="lcn-actions"><button class="lcn-btn" id="up">${owes ? `Pay ${PRICE} now` : `Get Premium · ${PRICE}/month`}</button>${owes ? '<button class="lcn-btn alt" id="bill">Change card or cancel</button>' : ''}<a class="lcn-btn alt" href="${L.base}live-cam">Watch the free stream</a></div>
       </section>`}
       <div class="lcn-acc-grid">
@@ -150,8 +156,15 @@ async function accountPage(root) {
         ${usesPassword ? '<form class="lcn-form lcn-row" id="pw"><label>New password<input type="password" name="password" minlength="8" autocomplete="new-password" required></label><button class="lcn-btn alt" type="submit">Change password</button></form>' : '<p class="lcn-sub">You log in with Google, so there is no password to manage here.</p>'}
         <div class="lcn-msg" hidden></div>
         <p><button class="lcn-btn ghost" id="out">Log out</button></p>
-      </section>
+      </section></div>
     </div>`;
+  const tab = () => {
+    const aff = location.hash === '#affiliate';
+    $('#tabAff', root).hidden = !aff; $('#tabAcc', root).hidden = aff;
+    root.querySelectorAll('.lcn-tabs a').forEach(a => a.toggleAttribute('aria-current', (a.hash === '#affiliate') === aff));
+    if (aff) affiliatePanel($('#tabAff', root));
+  };
+  tab(); addEventListener('hashchange', tab);
   const out = $('.lcn-msg', root);
   const run = (id, fn) => $(id, root)?.addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; try { await fn(); } catch (err) { msg(out, err.message, false); b.scrollIntoView({ block: 'center' }); } b.disabled = false; });
   run('#up', async () => { location.href = (await callFn('web-checkout', { origin: location.origin + L.base })).url; });
@@ -205,7 +218,7 @@ async function snapshotsHtml() {
 }
 const buyCard = user => `<section class="lcn-card lcn-buy lcn-upsell"><div><h2>Premium</h2><p class="lcn-price"><b>${PRICE}</b> a month</p>
   <ul><li>Every camera, live, on its own screen</li><li>Full screen on phone, tablet and computer</li><li>Cancel any time from your account</li></ul></div>
-  <div class="lcn-buy-go"><a class="lcn-btn" href="${L.base}membership-checkout/?pmpro_level=3">Get Premium · ${PRICE}/month</a><small>Secure payment by Stripe${user ? '' : '. You will log in or create an account first'}.</small></div></section>`;
+  <div class="lcn-buy-go"><a class="lcn-btn" href="${L.base}membership-checkout/?pmpro_level=3">Get Premium · ${PRICE}/month</a><small>Secure payment by Stripe${user ? '' : '. You will log in or create an account first'}. Renews monthly until you cancel. <a href="${L.base}terms-conditions">Subscription payments are not refunded</a>.</small></div></section>`;
 
 /* ---------------- premium page ---------------- */
 async function premiumPage(root) {

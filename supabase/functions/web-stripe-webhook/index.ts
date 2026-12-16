@@ -1,7 +1,7 @@
 // Stripe -> website memberships + their history. Only handles Premium subscriptions; the shop's own webhook is separate.
 // Events can arrive late, twice or out of order, so the current subscription is always read back from Stripe.
 // deno-lint-ignore-file no-explicit-any
-import { admin, saveSubscription, st, ticket } from '../_shared/web.ts';
+import { admin, rpc, saveSubscription, st, StripeError, ticket } from '../_shared/web.ts';
 
 const enc = new TextEncoder();
 async function verify(payload: string, header: string, secret: string) {
@@ -34,8 +34,25 @@ function story(type: string, o: any, prev: any): { kind: string; amount?: number
   return null;
 }
 
+/** Stripe's anonymous name for the card that paid, so one card can not collect rewards for many accounts. Null = not a card, or the key may not read it. */
+async function cardOf(customer: string): Promise<string | null> {
+  try {
+    const paid = (await st('charges', { customer, limit: '10' }, 'GET')).data.find((c: any) => c.paid);
+    return paid?.payment_method_details?.card?.fingerprint ?? null;
+  } catch (e) {
+    if (e instanceof StripeError && e.status < 500 && e.status !== 429) { console.error('card not read', e.message); return null; } // the admin is asked to look at it
+    throw e;
+  }
+}
+
 async function handle(ev: any): Promise<string> {
   const o = ev.data.object;
+  if (ev.type === 'charge.refunded' || ev.type === 'charge.dispute.created') { // only matters when that payment earned an affiliate £1
+    const charge = ev.type === 'charge.refunded' ? o : await st('charges/' + (typeof o.charge === 'string' ? o.charge : o.charge.id), undefined, 'GET');
+    if (!charge.customer) return 'skipped';
+    const n = await rpc<number>('web_affiliate_refunded', { p_customer: typeof charge.customer === 'string' ? charge.customer : charge.customer.id, p_charged_at: new Date(charge.created * 1000).toISOString(), p_why: ev.type === 'charge.refunded' ? 'Payment refunded' : 'Payment disputed' });
+    return n ? 'affiliate reward taken back' : 'no affiliate reward';
+  }
   const ref = ev.type.startsWith('customer.subscription.') ? o.id
     : ev.type === 'checkout.session.completed' ? (o.mode === 'subscription' ? o.subscription : null)
     : ev.type.startsWith('invoice.') ? o.subscription ?? o.parent?.subscription_details?.subscription : null; // moved in newer Stripe versions
@@ -50,6 +67,11 @@ async function handle(ev: any): Promise<string> {
     const { error } = await admin.from('web_subscription_events')
       .upsert({ id: ev.id, ...who, ...s, stripe_subscription: sub.id, at: new Date(ev.created * 1000).toISOString() }, { onConflict: 'id', ignoreDuplicates: true });
     if (error) throw error;
+  }
+  // last, so Premium and the history are already saved. Safe to repeat: each invited person counts once.
+  if (paid) {
+    const customer = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
+    console.log('affiliate', await rpc('web_affiliate_paid', { p_user: who.user_id, p_tx: o.id, p_customer: customer, p_paid_at: new Date(paid.at * 1000).toISOString(), p_amount: paid.amount, p_card: await cardOf(customer) }));
   }
   return s?.kind ?? 'saved';
 }

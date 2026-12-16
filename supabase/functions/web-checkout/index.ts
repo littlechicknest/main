@@ -12,6 +12,9 @@ async function customerOf(user: { id: string; email?: string }, saved?: string |
   return (await st('customers', { email: user.email!, 'metadata[user_id]': user.id })).id;
 }
 
+/** Shown right above Stripe's pay button. */
+const NO_REFUNDS = 'Premium renews every month until you cancel. Subscription payments are not refunded. By subscribing you ask us to open the cameras straight away and accept that you lose the 14-day right to change your mind. Your legal rights if something is faulty are not affected.';
+
 type Sub = { status: string; metadata?: { user_id?: string }; latest_invoice?: { status?: string; hosted_invoice_url?: string } };
 type Page = { id: string; url?: string; mode: string; success_url?: string; expires_at: number; metadata?: { user_id?: string; price?: string } };
 
@@ -58,6 +61,7 @@ async function payUrl(user: { id: string; email?: string }, site: string): Promi
     mode: 'subscription', customer, 'line_items[0][price]': price.id, 'line_items[0][quantity]': '1',
     success_url: `${site}/membership-checkout/membership-confirmation?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${site}/membership`,
     client_reference_id: user.id, 'metadata[user_id]': user.id, 'metadata[price]': price.id, 'subscription_data[metadata][user_id]': user.id, allow_promotion_codes: 'true',
+    'custom_text[submit][message]': NO_REFUNDS,
   });
   return s.url;
 }

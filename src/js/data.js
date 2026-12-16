@@ -29,14 +29,39 @@ export const loadHens = () => hensCache ||= sb.from('web_hens').select('*').eq('
 
 const henHref = h => L.base + 'archives/hens/' + h.slug;
 
-function fillCard(tpl, h) {
+const chickHref = c => `${L.base}our-chicks/?c=${encodeURIComponent(c.slug)}`;
+
+function fillCard(tpl, h, href = henHref) {
   const el = tpl.cloneNode(true);
   el.className = el.className.replace(/\be-loop-item-\d+\b/g, '').replace(/\bpost-\d+\b/g, '');
-  $$('a', el).forEach(a => { if (a.getAttribute('href')?.includes('archives/hens')) a.href = henHref(h); });
+  $$('a', el).forEach(a => { if (a.getAttribute('href')?.includes('archives/hens')) a.href = href(h); });
   const im = $('img', el); if (im) { im.src = img(h.image_url || h.hero_url); im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.alt = h.name; }
   const t = $('h2', el); if (t) { const a = $('a', t); (a || t).textContent = h.name; }
   const p = $('p', el); if (p) p.textContent = h.title;
   return el;
+}
+
+function fillSlider(w, rows, href) {
+  const wrap = $('.swiper-wrapper', w); const tpl = $('.swiper-slide', wrap); if (!tpl) return;
+  const keep = $$(':scope > style', wrap), cards = rows.map(r => fillCard(tpl, r, href));
+  wrap.replaceChildren(...keep, ...cards);
+  const sw = $('.swiper', w); if (sw?.swiper) sw.swiper.destroy(true, true);
+  carousels(w.parentElement);
+}
+
+/** "Our chicks" under "Our hens" on the home page: the same section, filled with the chicks from the admin. No chicks, no section. */
+async function chicksSlider() {
+  const hens = document.getElementById('our-hens'); if (!hens || !$('.elementor-widget-loop-carousel', hens)) return;
+  const { data } = await sb.from('web_chicks').select('slug,name,title,image_url,hero_url').eq('published', true).order('sort');
+  if (!data?.length) return;
+  const sec = hens.cloneNode(true); sec.id = 'our-chicks';
+  $$('[data-k]', sec).forEach(e => e.removeAttribute('data-k')); // changes to the hens' words must not land here
+  $('h2', sec).textContent = 'Our chicks';
+  const line = $('h2', sec).closest('.elementor-widget').parentElement.querySelector(':scope > p'); if (line) (line.firstElementChild || line).textContent = 'Meet our newest little ones and watch them grow.';
+  $$('a', sec).forEach(a => { if (/our-hens\/?$/.test(a.getAttribute('href') || '')) a.href = L.base + 'our-chicks'; });
+  $$('.swiper-notification, .swiper-pagination > *', sec).forEach(n => n.remove());
+  hens.after(sec);
+  fillSlider($('.elementor-widget-loop-carousel', sec), data, chickHref);
 }
 
 export async function hensLists() {
@@ -44,14 +69,7 @@ export async function hensLists() {
   // "Hens: 10" in the top menu
   $$('[data-count=hens]').forEach(s => (s.textContent = hens.length));
   // home slider
-  $$('.elementor-widget-loop-carousel').forEach(w => {
-    const wrap = $('.swiper-wrapper', w); const tpl = $('.swiper-slide', wrap); if (!tpl) return;
-    const keep = $$(':scope > style', wrap);
-    wrap.innerHTML = ''; keep.forEach(k => wrap.appendChild(k));
-    hens.forEach(h => wrap.appendChild(fillCard(tpl, h)));
-    const sw = $('.swiper', w); if (sw?.swiper) sw.swiper.destroy(true, true);
-    carousels(w.parentElement);
-  });
+  $$('.elementor-widget-loop-carousel').forEach(w => fillSlider(w, hens));
   // our-hens grid (all hens on one page, no paging)
   $$('.elementor-widget-loop-grid').forEach(w => {
     const box = $('.elementor-loop-container', w); const tpl = $('[data-elementor-type=loop-item]', box); if (!box || !tpl) return;
@@ -122,5 +140,5 @@ async function chicksCount() {
 }
 
 export async function loadContent() {
-  noticeBoard(); hensLists().then(henPage); forms(); chicksCount();
+  noticeBoard(); hensLists().then(() => { henPage(); chicksSlider(); }); forms(); chicksCount();
 }
