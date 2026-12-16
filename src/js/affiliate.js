@@ -87,7 +87,7 @@ function draw(root, a) {
   form.method.onchange = () => { $('#afL', box).textContent = form.elements.method.value === 'paypal' ? 'Your PayPal email' : 'Your Stripe email or account ID (acct_…)'; };
   form.onsubmit = async e => {
     e.preventDefault(); const b = $('[type=submit]', form); b.disabled = true;
-    const { data, error } = await sb.rpc('web_affiliate_withdraw', { p_method: form.elements.method.value, p_destination: form.elements.to.value });
+    const { data, error } = await sb.rpc('web_affiliate_withdraw', { p_method: form.elements.method.value, p_destination: form.elements.to.value, p_amount: a.available });
     if (error) { say($('.lcn-msg', form), error.message, false); b.disabled = false; return; }
     box.close(); draw(root, data);
   };

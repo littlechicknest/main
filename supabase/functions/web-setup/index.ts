@@ -134,7 +134,12 @@ Deno.serve(async (req) => {
       }));
     }
     await step('Cancelling and the billing page', memberTools);
-    await step('Affiliate checks (cards and refunds)', async () => Array.isArray((await st('charges', { limit: '1' }, 'GET')).data) ? 'OK' : 'FAILED');
+    await step('Affiliate checks (cards and refunds)', async () => {
+      await st('charges', { limit: '1' }, 'GET');
+      const last = (await st('invoices', { limit: '1' }, 'GET')).data[0];
+      if (!last || !('payment_intent' in last)) await st('invoice_payments', { limit: '1' }, 'GET'); // where newer Stripe versions keep it
+      return 'OK';
+    });
     if (UUID.test(user_id ?? '')) await step('Premium switches on and off', () => roundTrip(user_id));
   }
   return json(out);

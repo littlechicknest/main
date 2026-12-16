@@ -55,6 +55,7 @@ async function chicksSlider() {
   const { data } = await sb.from('web_chicks').select('slug,name,title,image_url,hero_url').eq('published', true).order('sort');
   if (!data?.length) return;
   const sec = hens.cloneNode(true); sec.id = 'our-chicks';
+  $('.swiper-wrapper', sec).removeAttribute('style'); // the hens may have moved on already
   $$('[data-k]', sec).forEach(e => e.removeAttribute('data-k')); // changes to the hens' words must not land here
   $('h2', sec).textContent = 'Our chicks';
   const line = $('h2', sec).closest('.elementor-widget').parentElement.querySelector(':scope > p'); if (line) (line.firstElementChild || line).textContent = 'Meet our newest little ones and watch them grow.';

@@ -18,23 +18,22 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   const { data: secret } = await admin.rpc('internal_secret', { p_name: 'cron_secret' });
   if (!secret || req.headers.get('Authorization') !== `Bearer ${secret}`) return json({ error: 'Not allowed' }, 403);
-  const { id } = await req.json().catch(() => ({}));
+  const { id, status } = await req.json().catch(() => ({}));
   if (!UUID.test(id ?? '')) return json({ error: 'Which payout?' }, 400);
   const { data: p, error } = await admin.from('web_affiliate_payouts').select('email,amount_gbp,method,destination,status,admin_note').eq('id', id).maybeSingle();
   if (error || !p) return json({ error: 'Payout not found' }, 404);
 
   const money = `£${Number(p.amount_gbp).toFixed(2)}`, via = p.method === 'paypal' ? 'PayPal' : 'Stripe';
   const jobs: Record<string, Promise<string>> = {};
-  if (p.status === 'pending') {
+  const now = status ?? p.status; // what happened when the message was asked for
+  if (now === 'pending') {
     const text = `Affiliate payout request: ${p.email} asked for ${money} by ${via}.\n\nCheck it and pay: https://littlechicknest.com/panel-admin/#/affiliates`;
     jobs.email = email(env('ADMIN_EMAIL') || 'littlechicknest@gmail.com', `Affiliate payout request: ${money}`, text);
     jobs.telegram = telegram(text);
-  } else if (p.status === 'paid') {
+  } else if (now === 'paid') {
     jobs.email = email(p.email, `We have sent your ${money}`, `Hello,\n\nWe have sent your affiliate payout of ${money} by ${via} to ${p.destination}.${p.admin_note ? `\nReference: ${p.admin_note}` : ''}\n\nThank you for telling people about our hens!\nLittle Chick Nest`);
   } else {
     jobs.email = email(p.email, 'About your affiliate payout', `Hello,\n\nWe could not send your affiliate payout of ${money}.${p.admin_note ? `\nReason: ${p.admin_note}` : ''}\nThe money is back in your affiliate balance. Please reply to littlechicknest@gmail.com if you have a question.\n\nLittle Chick Nest`);
   }
-  const out: Record<string, string> = {};
-  for (const [k, job] of Object.entries(jobs)) out[k] = await job.catch((e) => { console.error('payout message', k, e.message); return 'failed'; });
-  return json(out);
+  return json(Object.fromEntries(await Promise.all(Object.entries(jobs).map(async ([k, job]) => [k, await job.catch((e) => { console.error('payout message', k, e.message); return 'failed'; })]))));
 });

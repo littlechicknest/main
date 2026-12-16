@@ -34,13 +34,16 @@ function story(type: string, o: any, prev: any): { kind: string; amount?: number
   return null;
 }
 
-/** Stripe's anonymous name for the card that paid, so one card can not collect rewards for many accounts. Null = not a card, or the key may not read it. */
-async function cardOf(customer: string): Promise<string | null> {
+/** The exact payment behind an invoice, with Stripe's anonymous name for its card, so one card can not collect rewards for many accounts. Null = the key may not read it: the admin is asked to look. */
+async function chargeOf(invoice: any): Promise<any> {
+  const id = (x: any) => (typeof x === 'string' ? x : x?.id);
   try {
-    const paid = (await st('charges', { customer, limit: '10' }, 'GET')).data.find((c: any) => c.paid);
-    return paid?.payment_method_details?.card?.fingerprint ?? null;
+    if (invoice.charge) return await st('charges/' + id(invoice.charge), undefined, 'GET');
+    const pi = id(invoice.payment_intent) ?? // newer Stripe versions keep it in a list of its own
+      id((await st('invoice_payments', { invoice: invoice.id, limit: '20' }, 'GET')).data.find((p: any) => p.status === 'paid')?.payment?.payment_intent);
+    return pi ? (await st('charges', { payment_intent: pi, limit: '20' }, 'GET')).data.find((c: any) => c.paid) ?? null : null;
   } catch (e) {
-    if (e instanceof StripeError && e.status < 500 && e.status !== 429) { console.error('card not read', e.message); return null; } // the admin is asked to look at it
+    if (e instanceof StripeError && e.status < 500 && e.status !== 429) { console.error('payment not read', e.message); return null; }
     throw e;
   }
 }
@@ -48,20 +51,26 @@ async function cardOf(customer: string): Promise<string | null> {
 async function handle(ev: any): Promise<string> {
   const o = ev.data.object;
   if (ev.type === 'charge.refunded' || ev.type === 'charge.dispute.created') { // only matters when that payment earned an affiliate £1
-    const charge = ev.type === 'charge.refunded' ? o : await st('charges/' + (typeof o.charge === 'string' ? o.charge : o.charge.id), undefined, 'GET');
-    if (!charge.customer) return 'skipped';
-    const n = await rpc<number>('web_affiliate_refunded', { p_customer: typeof charge.customer === 'string' ? charge.customer : charge.customer.id, p_charged_at: new Date(charge.created * 1000).toISOString(), p_why: ev.type === 'charge.refunded' ? 'Payment refunded' : 'Payment disputed' });
+    const n = await rpc<number>('web_affiliate_refunded', ev.type === 'charge.refunded' ? { p_charge: o.id, p_why: 'Payment refunded' } : { p_charge: typeof o.charge === 'string' ? o.charge : o.charge.id, p_why: 'Payment disputed' });
     return n ? 'affiliate reward taken back' : 'no affiliate reward';
   }
   const ref = ev.type.startsWith('customer.subscription.') ? o.id
     : ev.type === 'checkout.session.completed' ? (o.mode === 'subscription' ? o.subscription : null)
     : ev.type.startsWith('invoice.') ? o.subscription ?? o.parent?.subscription_details?.subscription : null; // moved in newer Stripe versions
   if (!ref) return 'skipped';
-  const t = await ticket();
-  const sub = await st(`subscriptions/${typeof ref === 'string' ? ref : ref.id}`, undefined, 'GET');
   const paid = ev.type === 'invoice.paid' && o.amount_paid > 0 ? { at: o.status_transitions?.paid_at ?? ev.created, amount: o.amount_paid / 100 } : undefined;
-  const who = await saveSubscription(sub, t, paid);
-  if (!who) return 'not ours';
+  let sub: any, who: Awaited<ReturnType<typeof saveSubscription>> = null;
+  for (let i = 0; ; i++) {
+    const t = await ticket();
+    sub = await st(`subscriptions/${typeof ref === 'string' ? ref : ref.id}`, undefined, 'GET');
+    who = await saveSubscription(sub, t, paid);
+    if (!who) return 'not ours';
+    // somebody with a higher ticket was faster and may have seen an older answer: read it once more
+    const { data: m, error } = await admin.from('web_memberships').select('stripe_subscription,stripe_ticket').eq('user_id', who.user_id).maybeSingle();
+    if (error) throw error;
+    if (!m || m.stripe_subscription !== sub.id || m.stripe_ticket <= t) break;
+    if (i === 4) throw new Error('others keep saving this subscription'); // Stripe sends it again later
+  }
   const s = story(ev.type, o, ev.data.previous_attributes);
   if (s) {
     const { error } = await admin.from('web_subscription_events')
@@ -70,8 +79,9 @@ async function handle(ev: any): Promise<string> {
   }
   // last, so Premium and the history are already saved. Safe to repeat: each invited person counts once.
   if (paid) {
-    const customer = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
-    console.log('affiliate', await rpc('web_affiliate_paid', { p_user: who.user_id, p_tx: o.id, p_customer: customer, p_paid_at: new Date(paid.at * 1000).toISOString(), p_amount: paid.amount, p_card: await cardOf(customer) }));
+    const charge = await chargeOf(o);
+    console.log('affiliate', await rpc('web_affiliate_paid', { p_user: who.user_id, p_tx: o.id, p_paid_at: new Date(paid.at * 1000).toISOString(), p_amount: paid.amount, p_charge: charge?.id ?? null, p_card: charge?.payment_method_details?.card?.fingerprint ?? null }));
+    if (charge?.amount_refunded > 0 || charge?.disputed) await rpc('web_affiliate_refunded', { p_charge: charge.id, p_why: 'Payment refunded or disputed' });
   }
   return s?.kind ?? 'saved';
 }
