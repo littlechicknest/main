@@ -122,7 +122,10 @@
 .lcn-app p.fl-eye{color:var(--p-egg)!important}.lcn-app p.fl-lead,.lcn-app .fl-story p,.lcn-app .fl-empty p{color:var(--p-soil)!important}
 .lcn-app p.fl-tag{color:var(--p-egg)!important}.lcn-app .fl-cta p{color:#c9d8c4!important}
 @media (min-width:1201px){.fl-grid{grid-template-columns:repeat(5,1fr);gap:18px}.fl-card-img{aspect-ratio:4/5}.fl-card-n{font-size:23px}.fl-card-b{padding:16px 16px 18px}.fl-card-s{font-size:14px}}
-.lcn-cd[hidden],.lcn-cd-done[hidden]{display:none!important}
+.lcn-inc [hidden]{display:none!important}
+.lcn-inc.wait{visibility:hidden}.lcn-inc.solo{grid-template-columns:1fr!important}
+.lcn-inc-p{white-space:pre-line}.lcn-inc h2,.lcn-inc p{overflow-wrap:anywhere}
+.lcn-inc-vid>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lb .lb-x,.lb .lb-n{background:rgba(255,255,255,.1)!important;border:0!important;box-shadow:none!important;color:#fff!important;padding:0!important}
 .lb .lb-x:hover,.lb .lb-n:hover{background:rgba(255,255,255,.22)!important}
 .lb .lb-th button{padding:0!important;background:#222!important}

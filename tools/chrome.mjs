@@ -8,6 +8,7 @@ const I = {
   star: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   live: '<span class="dot" aria-hidden="true"></span>',
   ig: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+  fb: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7.5h2.7l.5-3.2H14V8.4c0-1 .4-1.8 1.8-1.8h1.5V3.8c-.4-.1-1.2-.2-2.1-.2-2.6 0-4.2 1.5-4.2 4.3v2.4H8.2v3.2H11V21"/></svg>',
   tt: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg>',
   yt: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"/></svg>',
   home: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
@@ -89,6 +90,7 @@ export const footer = `<footer class="ftr">
     <p>A small flock of happy hens, filmed live every day. Pull up a chair and say hello.</p>
     <address class="ftr-contact"><a href="mailto:littlechicknest@gmail.com">littlechicknest@gmail.com</a></address>
     <div class="ftr-soc">
+      <a href="https://www.facebook.com/profile.php?id=61597530832028" target="_blank" rel="noopener" aria-label="Facebook">${I.fb}</a>
       <a href="https://www.instagram.com/littlechicknest" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a>
       <a href="https://www.tiktok.com/@little.chicknest" target="_blank" rel="noopener" aria-label="TikTok">${I.tt}</a>
       <a href="https://www.youtube.com/@littlechicknest" target="_blank" rel="noopener" aria-label="YouTube">${I.yt}</a>
