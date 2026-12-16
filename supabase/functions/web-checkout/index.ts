@@ -41,7 +41,10 @@ async function payUrl(user: { id: string; email?: string }, site: string): Promi
   const open = ((await st('checkout/sessions', { customer, status: 'open', limit: '20' }, 'GET')).data as Page[]).filter((p) => p.mode === 'subscription' && p.metadata?.user_id === user.id);
   const same = open.find((p) => p.url && p.success_url?.startsWith(site + '/') && p.metadata?.price === price.id && p.expires_at > Date.now() / 1000 + 900);
   for (const p of open) {
-    if (p !== same) await st(`checkout/sessions/${p.id}/expire`, {}).catch((e) => { if (!(e instanceof StripeError) || e.status >= 500) throw e; }); // refused = it was just paid or closed
+    if (p === same) continue;
+    await st(`checkout/sessions/${p.id}/expire`, {}).catch(async (e) => { // fine if it was just paid or closed, but never leave two pages open
+      if (!(e instanceof StripeError) || (await st('checkout/sessions/' + p.id, undefined, 'GET')).status === 'open') throw e;
+    });
   }
 
   const { mine, paid } = await subscriptions(user.id, customer);

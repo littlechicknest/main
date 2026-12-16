@@ -2,7 +2,7 @@
 import { img } from './data.js';
 
 const card = () => document.getElementById('lcnCard');
-const YT = /^(?:https?:\/\/)?(?:[\w-]+\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be)\/(?:.*?(?:[?&]v=|embed\/|live\/|shorts\/))?([\w-]{11})(?![\w-])/i;
+const YT = /^(?:(?:https?:)?\/\/)?(?:[\w-]+\.)?(?:youtube(?:-nocookie)?\.com|youtu\.be)\/(?:.*?(?:[?&]v=|embed\/|live\/|shorts\/))?([\w-]{11})(?![\w-])/i;
 
 /** A YouTube link or id, or any other https video link that may be shown in a frame. */
 export function videoSrc(v) {

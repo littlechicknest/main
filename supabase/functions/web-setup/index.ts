@@ -1,7 +1,7 @@
 // Admin only: connects Stripe to the website, re-reads subscriptions, and tests the whole payment chain without charging anyone.
 // POST {action: 'status' | 'init' | 'sync' | 'test'}   ('test' may carry user_id: an account without Premium to switch on and off)
 // deno-lint-ignore-file no-explicit-any
-import { admin, isOurs, json, LOOKUP, PAID, PORTAL_KEY, portalConfig, preflight, premiumPrice, saveSubscription, st, stripeKey, ticket, UUID } from '../_shared/web.ts';
+import { admin, isOurs, json, LOOKUP, PAID, PORTAL_KEY, portalConfig, preflight, premiumPrice, saveSubscription, st, StripeError, stripeKey, ticket, UUID } from '../_shared/web.ts';
 
 const EVENTS = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed'];
 const SHOP_EVENTS = ['checkout.session.completed', 'checkout.session.expired', 'charge.refunded'];
@@ -24,7 +24,7 @@ async function connect(create: boolean): Promise<string> {
   const mine = await endpoint('web-stripe-webhook');
   const { data: kept } = await admin.from('web_private').select('key,value').in('key', ['stripe_webhook_secret', 'stripe_webhook_endpoint']);
   const have = (key: string) => kept?.find((k) => k.key === key)?.value;
-  const bad = problem(mine, EVENTS) || (!have('stripe_webhook_secret') ? 'secret not stored' : (have('stripe_webhook_endpoint') ?? mine.id) !== mine.id ? 'not connected: the stored secret belongs to an older connection' : '');
+  const bad = problem(mine, EVENTS) || (!have('stripe_webhook_secret') ? 'secret not stored' : have('stripe_webhook_endpoint') !== mine.id ? 'not connected: press "Connect Stripe again"' : ''); // the stored secret must be this connection's own
   if (!bad) return 'connected';
   if (!create) return bad;
   const body = new URLSearchParams({ url: FUNCTIONS + 'web-stripe-webhook', description: 'Little Chick Nest website memberships' });
@@ -56,7 +56,11 @@ async function roundTrip(userId: string): Promise<string> {
   const row = async () => (await admin.from('web_memberships').select('status,stripe_customer').eq('user_id', userId).maybeSingle()).data;
   const status = async () => (await row())?.status as string | undefined;
   const before = await row();
-  if (before?.stripe_customer || PAID.includes(before?.status ?? '')) return 'skipped: that account has real billing details or Premium';
+  if (PAID.includes(before?.status ?? '')) return 'skipped: that account has Premium';
+  if (before?.stripe_customer) { // a customer left over from an earlier test was deleted in Stripe; a real one still exists
+    const old = await st('customers/' + before.stripe_customer, undefined, 'GET').catch((e) => { if (e instanceof StripeError && e.code === 'resource_missing') return { deleted: true }; throw e; });
+    if (!old.deleted) return 'skipped: that account has real billing details';
+  }
   const until = async (want: string) => {
     for (let i = 0; i < 25; i++) {
       if (await status() === want) return true;
