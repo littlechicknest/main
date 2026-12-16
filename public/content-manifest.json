@@ -228,7 +228,15 @@
   "page": "Contact Us",
   "kind": "link",
   "label": "Tiktok",
-  "value": "http://www.tiktok.com/@little.chicknest",
+  "value": "https://www.tiktok.com/@little.chicknest",
+  "sort": 76
+ },
+ {
+  "key": "contact-new.link.facebook",
+  "page": "Contact Us",
+  "kind": "link",
+  "label": "Facebook",
+  "value": "https://www.facebook.com/profile.php?id=61597530832028",
   "sort": 76
  },
  {
@@ -1144,14 +1152,6 @@
   "sort": 191
  },
  {
-  "key": "home.video.81448ad2",
-  "page": "Home",
-  "kind": "video",
-  "label": "Incubator live (YouTube id)",
-  "value": "mNg_NBOtyFE",
-  "sort": 192
- },
- {
   "key": "home.text.e7f1f89a",
   "page": "Home",
   "kind": "text",
@@ -1174,22 +1174,6 @@
   "label": "Shop now",
   "value": "Shop now",
   "sort": 195
- },
- {
-  "key": "home.text.d819faa9",
-  "page": "Home",
-  "kind": "text",
-  "label": "Our chicks are on their way!",
-  "value": "Our chicks are on their way!",
-  "sort": 196
- },
- {
-  "key": "home.text.741d8529",
-  "page": "Home",
-  "kind": "text",
-  "label": "12 December",
-  "value": "12 December",
-  "sort": 197
  },
  {
   "key": "home.text.4785dac0",
@@ -3028,7 +3012,7 @@
   "page": "standard",
   "kind": "link",
   "label": "Tiktok",
-  "value": "http://www.tiktok.com/@little.chicknest",
+  "value": "https://www.tiktok.com/@little.chicknest",
   "sort": 427
  },
  {

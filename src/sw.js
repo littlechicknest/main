@@ -5,7 +5,7 @@ self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.o
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request; const u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith(BASE)) return; // Supabase, YouTube, Stripe: never touched
+  if (r.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith(BASE) || /^\/(shop|panel-admin)(\/|$)/.test(u.pathname)) return; // Supabase, YouTube, Stripe: never touched
   if (r.mode === 'navigate') {
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); return res; }).catch(() => caches.match(r).then(m => m || caches.match(BASE))));
     return;

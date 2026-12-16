@@ -27,7 +27,7 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('contact-new.link.72ec93c3','Contact Us','link','Email Us','mailto:littlechicknest@gmail.com',71),
 ('contact-new.link.5fbf8d79','Contact Us','link','Instagram','https://www.instagram.com/littlechicknest',74),
 ('contact-new.link.1aa6f2cb','Contact Us','link','Youtube','https://www.youtube.com/@littlechicknest',75),
-('contact-new.link.9e6d9119','Contact Us','link','Tiktok','http://www.tiktok.com/@little.chicknest',76),
+('contact-new.link.9e6d9119','Contact Us','link','Tiktok','https://www.tiktok.com/@little.chicknest',76),
 ('contact-new.link.e7015c32','Contact Us','link','Need Help','/faq',77),
 ('contact-new.image.e42ae55d','Contact Us','image','cac1f8e19ca6e5.png','/a/cac1f8e19ca6e5.png',78),
 ('contact-new.text.997bc03e','Contact Us','text','We’d Love to Hear From You!','We’d Love to Hear From You!',79),
@@ -142,15 +142,12 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('home.image.9952f93b','Home','image','fe20a8780314f1.png','/a/fe20a8780314f1.png',189),
 ('home.image.e42ae55d','Home','image','cac1f8e19ca6e5.png','/a/cac1f8e19ca6e5.png',190),
 ('home.video.b69e65db','Home','video','Members Livestream (YouTube id)','rC2i9RB6pPw',191),
-('home.video.81448ad2','Home','video','Incubator live (YouTube id)','mNg_NBOtyFE',192),
 ('home.text.e7f1f89a','Home','text','Watch our happy hens, live.','Watch our happy hens, live.',193),
 ('home.text.22615ba8','Home','text','Relax with our live cameras, 24/7.','Relax with our live cameras, 24/7.',194),
 ('home.text.e31e2db3','Home','text','Shop now','Shop now',195)
 on conflict (key) do update set page=excluded.page,kind=excluded.kind,label=excluded.label,default_value=excluded.default_value,sort=excluded.sort;
 
 insert into public.web_content (key,page,kind,label,default_value,sort) values
-('home.text.d819faa9','Home','text','Our chicks are on their way!','Our chicks are on their way!',196),
-('home.text.741d8529','Home','text','12 December','12 December',197),
 ('home.text.4785dac0','Home','text','Premium Access','Premium Access',198),
 ('home.text.bbb5d19a','Home','text','MOST POPULAR','MOST POPULAR',199),
 ('home.text.731bf58c','Home','text','BEST VALUE','BEST VALUE',200),
@@ -383,7 +380,7 @@ insert into public.web_content (key,page,kind,label,default_value,sort) values
 ('standard.link.569e91b3','standard','link','Privacy Policy','/privacy-policy',424),
 ('standard.link.2512254c','standard','link','Cookie Policy','/cookie-policy',425),
 ('standard.link.5fbf8d79','standard','link','Instagram','https://www.instagram.com/littlechicknest',426),
-('standard.link.9e6d9119','standard','link','Tiktok','http://www.tiktok.com/@little.chicknest',427),
+('standard.link.9e6d9119','standard','link','Tiktok','https://www.tiktok.com/@little.chicknest',427),
 ('standard.link.1aa6f2cb','standard','link','Youtube','https://www.youtube.com/@littlechicknest',428),
 ('standard.image.67e882b8','standard','image','e7cf27e4f9dc65.webp','/a/e7cf27e4f9dc65.webp',429),
 ('standard.image.9952f93b','standard','image','fe20a8780314f1.png','/a/fe20a8780314f1.png',430),

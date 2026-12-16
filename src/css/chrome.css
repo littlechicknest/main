@@ -138,7 +138,6 @@ html.lcn-standalone .hdr-app,html.lcn-standalone a[href$="#get-app"]{display:non
 .app-steps .i{display:inline;vertical-align:-4px;color:#1a73e8}
 
 #lcn-install,#lcn-app-fab{display:none!important}
-.lcn-cd[hidden],.lcn-cd-done[hidden]{display:none!important}
 
 /* one page container with even side gutters */
 #content [data-elementor-type=wp-page]:not(.lcn-page),#content [data-elementor-type=single-post]:not(.lcn-page){max-width:1240px;margin-inline:auto!important;padding-inline:28px;box-sizing:border-box}
