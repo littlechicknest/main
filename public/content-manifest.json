@@ -476,7 +476,7 @@
   "page": "Cookie Policy",
   "kind": "text",
   "label": "They keep you logged in, hold your basket and help payment g",
-  "value": "They keep you logged in, hold your basket and help payment go through.",
+  "value": "They keep you logged in, hold your basket and help payment go through. If you open a friend's invite link, we also remember its code for 30 days so your friend gets the credit.",
   "sort": 107
  },
  {
@@ -780,7 +780,7 @@
   "page": "Help & FAQ",
   "kind": "text",
   "label": "Yes. Premium is £5.99 a month and renews automatically, so y",
-  "value": "Yes. Premium is £5.99 a month and renews automatically, so you never miss a moment. You can cancel any time from your account page, and you keep access until the end of the month you have paid for.",
+  "value": "Yes. Premium is £5.99 a month and renews automatically, so you never miss a moment. You can cancel any time from your account page, and you keep access until the end of the month you have paid for. Payments already made are not refunded.",
   "sort": 145
  },
  {
@@ -835,8 +835,8 @@
   "key": "faq.text.66c1f0f5",
   "page": "Help & FAQ",
   "kind": "text",
-  "label": "Each item is printed to order by our print partner and then ",
-  "value": "Each item is printed to order by our print partner and then shipped to you.",
+  "label": "Each item is made to order just for you and then shipped to ",
+  "value": "Each item is made to order just for you and then shipped to your door.",
   "sort": 152
  },
  {
@@ -2644,7 +2644,7 @@
   "page": "Privacy Policy",
   "kind": "text",
   "label": "Run your account, send orders (our print partner gets your d",
-  "value": "Run your account, send orders (our print partner gets your delivery address for shop orders), answer your emails, and keep things secure.",
+  "value": "Run your account, send orders (our print partner gets your delivery address for shop orders), answer your emails, and keep things secure. If you join through an invite link we note who invited you, and we compare sign-in and card details (never your card number) to stop cheating.",
   "sort": 381
  },
  {
@@ -3195,7 +3195,7 @@
   "key": "terms-conditions.link.c92986a7",
   "page": "Terms & Conditions",
   "kind": "link",
-  "label": "4. No refunds once you start watching",
+  "label": "4. No refunds for subscriptions",
   "value": "mailto:littlechicknest@gmail.com",
   "sort": 450
  },
@@ -3315,8 +3315,8 @@
   "key": "terms-conditions.text.a5c9f1fa",
   "page": "Terms & Conditions",
   "kind": "text",
-  "label": "Access begins as soon as your order is placed, so the usual ",
-  "value": "Access begins as soon as your order is placed, so the usual 14-day change of mind doesn't apply to memberships.",
+  "label": "Premium payments are not refunded, and part-used months are ",
+  "value": "Premium payments are not refunded, and part-used months are not either. You can cancel any time from your account page, and you keep access until the end of the month you have paid for. By subscribing you ask us to open the cameras straight away and accept that you lose the usual 14-day right to change your mind. Your legal rights if something is faulty are not affected.",
   "sort": 465
  },
  {
@@ -3349,6 +3349,38 @@
   "kind": "text",
   "label": "Unused shop items can go back within 14 days. If something a",
   "value": "Unused shop items can go back within 14 days. If something arrives faulty, we refund it.",
+  "sort": 469
+ },
+ {
+  "key": "terms-conditions.link.aff0link1",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "9. Inviting friends (affiliates)",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 454
+ },
+ {
+  "key": "terms-conditions.text.aff0text1",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Share your own link and earn £1.00 when a new person signs u",
+  "value": "Share your own link and earn £1.00 when a new person signs up with it and pays for Premium. Each £1.00 is held for 14 days and taken back if that payment is refunded or disputed. Payouts start at £5.00, in pounds, by PayPal or Stripe. You need to be 18 to be paid.",
+  "sort": 468
+ },
+ {
+  "key": "terms-conditions.link.aff0link2",
+  "page": "Terms & Conditions",
+  "kind": "link",
+  "label": "10. Fair play for affiliates",
+  "value": "mailto:littlechicknest@gmail.com",
+  "sort": 455
+ },
+ {
+  "key": "terms-conditions.text.aff0text2",
+  "page": "Terms & Conditions",
+  "kind": "text",
+  "label": "Inviting yourself, making up accounts, sharing one card betw",
+  "value": "Inviting yourself, making up accounts, sharing one card between accounts or sending spam earns nothing. We check every payout, and we can pause an account or change or end the programme. Rewards you have fairly earned are still paid.",
   "sort": 469
  },
  {

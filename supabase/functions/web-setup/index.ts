@@ -1,9 +1,9 @@
 // Admin only: connects Stripe to the website, re-reads subscriptions, and tests the whole payment chain without charging anyone.
 // POST {action: 'status' | 'init' | 'sync' | 'test'}   ('test' may carry user_id: an account without Premium to switch on and off)
 // deno-lint-ignore-file no-explicit-any
-import { admin, isOurs, json, LOOKUP, PAID, preflight, premiumPrice, saveSubscription, st, stripeKey, UUID } from '../_shared/web.ts';
+import { admin, isOurs, json, LOOKUP, NO_REFUNDS, PAID, PORTAL_KEY, portalConfig, preflight, premiumPrice, saveSubscription, st, StripeError, stripeKey, ticket, UUID } from '../_shared/web.ts';
 
-const EVENTS = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed'];
+const EVENTS = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted', 'invoice.paid', 'invoice.payment_failed', 'charge.refunded', 'charge.dispute.created'];
 const SHOP_EVENTS = ['checkout.session.completed', 'checkout.session.expired', 'charge.refunded'];
 const FUNCTIONS = `${Deno.env.get('SUPABASE_URL')}/functions/v1/`;
 
@@ -22,20 +22,22 @@ const problem = (e: any, need: string[]) => !e ? 'not connected' : e.status !== 
 
 async function connect(create: boolean): Promise<string> {
   const mine = await endpoint('web-stripe-webhook');
-  const { data: have } = await admin.from('web_private').select('key').eq('key', 'stripe_webhook_secret').maybeSingle();
-  const bad = problem(mine, EVENTS) || (have ? '' : 'secret not stored');
+  const { data: kept } = await admin.from('web_private').select('key,value').in('key', ['stripe_webhook_secret', 'stripe_webhook_endpoint']);
+  const have = (key: string) => kept?.find((k) => k.key === key)?.value;
+  const bad = problem(mine, EVENTS) || (!have('stripe_webhook_secret') ? 'secret not stored' : have('stripe_webhook_endpoint') !== mine.id ? 'not connected: press "Connect Stripe again"' : ''); // the stored secret must be this connection's own
   if (!bad) return 'connected';
   if (!create) return bad;
   const body = new URLSearchParams({ url: FUNCTIONS + 'web-stripe-webhook', description: 'Little Chick Nest website memberships' });
   EVENTS.forEach((e, i) => body.append(`enabled_events[${i}]`, e));
   const ep = await st('webhook_endpoints', body); // Stripe shows the secret only once, so a broken connection is replaced
-  const { error } = await admin.from('web_private').upsert({ key: 'stripe_webhook_secret', value: ep.secret });
+  const { error } = await admin.from('web_private').upsert([{ key: 'stripe_webhook_secret', value: ep.secret }, { key: 'stripe_webhook_endpoint', value: ep.id }]);
   if (error) throw error;
   if (mine) await st('webhook_endpoints/' + mine.id, undefined, 'DELETE');
   return 'connected';
 }
 
 async function sync(): Promise<string> {
+  const t = await ticket(); // one ticket for the whole list: anything Stripe tells us meanwhile is newer
   const price = await premiumPrice();
   const all: any[] = [];
   for (let after = '', more = true; more;) {
@@ -45,14 +47,20 @@ async function sync(): Promise<string> {
     more = r.has_more && !!after;
   }
   let n = 0;
-  for (const s of all.reverse()) if (isOurs(s) && await saveSubscription(s)) n++; // oldest first: a person's newest one wins
+  for (const s of all.reverse()) if (isOurs(s) && await saveSubscription(s, t)) n++;
   return `${n} checked`;
 }
 
 /** A free trial with no card goes through the real Stripe webhook and is cancelled again. Nobody is charged. */
 async function roundTrip(userId: string): Promise<string> {
-  const status = async () => (await admin.from('web_memberships').select('status').eq('user_id', userId).maybeSingle()).data?.status as string | undefined;
-  if (PAID.includes(await status() ?? '')) return 'skipped: that account already has Premium';
+  const row = async () => (await admin.from('web_memberships').select('status,stripe_customer').eq('user_id', userId).maybeSingle()).data;
+  const status = async () => (await row())?.status as string | undefined;
+  const before = await row();
+  if (PAID.includes(before?.status ?? '')) return 'skipped: that account has Premium';
+  if (before?.stripe_customer) { // a customer left over from an earlier test was deleted in Stripe; a real one still exists
+    const old = await st('customers/' + before.stripe_customer, undefined, 'GET').catch((e) => { if (e instanceof StripeError && e.code === 'resource_missing') return { deleted: true }; throw e; });
+    if (!old.deleted) return 'skipped: that account has real billing details';
+  }
   const until = async (want: string) => {
     for (let i = 0; i < 25; i++) {
       if (await status() === want) return true;
@@ -69,6 +77,22 @@ async function roundTrip(userId: string): Promise<string> {
     await st('subscriptions/' + sub.id, undefined, 'DELETE');
     const off = await until('canceled');
     return on && off ? 'OK' : `FAILED: Premium ${on ? 'switched on' : 'did not switch on'}, ${off ? 'switched off' : 'did not switch off'}`;
+  } finally {
+    await st('customers/' + c.id, undefined, 'DELETE').catch((e) => console.error('test customer', e.message)); // also ends its subscription
+  }
+}
+
+/** What members do later (stop Premium, open their bills), on a customer made for this test: no account of ours is touched and nobody is charged. */
+async function memberTools(): Promise<string> {
+  const c = await st('customers', { description: 'Payment test (safe to delete)' });
+  try {
+    const sub = await st('subscriptions', { customer: c.id, 'items[0][price]': (await premiumPrice()).id, trial_period_days: '1' });
+    const stop = await st('subscriptions/' + sub.id, { cancel_at_period_end: 'true' });
+    const undo = await st('subscriptions/' + sub.id, { cancel_at_period_end: 'false' });
+    const { data: cfg } = await admin.from('web_private').select('value').eq('key', PORTAL_KEY).maybeSingle();
+    const portal = await st('billing_portal/sessions', { customer: c.id, return_url: 'https://littlechicknest.com/', configuration: cfg?.value ?? await portalConfig() });
+    const end = await st('subscriptions/' + sub.id, undefined, 'DELETE');
+    return stop.cancel_at_period_end && !undo.cancel_at_period_end && portal.url && end.status === 'canceled' ? 'OK' : 'FAILED';
   } finally {
     await st('customers/' + c.id, undefined, 'DELETE').catch((e) => console.error('test customer', e.message)); // also ends its subscription
   }
@@ -103,12 +127,19 @@ Deno.serve(async (req) => {
       const a = await st('account', undefined, 'GET');
       return `taking payments: ${a.charges_enabled ? 'OK' : 'NO, finish the account setup in Stripe'}; payouts to your bank: ${a.payouts_enabled ? 'OK' : 'NOT SWITCHED ON'}`;
     });
-    await step('Premium payment page', async () => payPage({ mode: 'subscription', 'line_items[0][price]': (await premiumPrice()).id }));
+    await step('Premium payment page', async () => payPage({ mode: 'subscription', 'line_items[0][price]': (await premiumPrice()).id, 'custom_text[submit][message]': NO_REFUNDS }));
     for (const currency of ['gbp', 'eur', 'usd']) {
       await step(`Shop payment page in ${currency.toUpperCase()}`, () => payPage({
         mode: 'payment', 'line_items[0][price_data][currency]': currency, 'line_items[0][price_data][unit_amount]': '500', 'line_items[0][price_data][product_data][name]': 'Payment test',
       }));
     }
+    await step('Cancelling and the billing page', memberTools);
+    await step('Affiliate checks (cards and refunds)', async () => {
+      await st('charges', { limit: '1' }, 'GET');
+      const last = (await st('invoices', { limit: '1' }, 'GET')).data[0];
+      if (!last || !('payment_intent' in last)) await st('invoice_payments', { limit: '1' }, 'GET'); // where newer Stripe versions keep it
+      return 'OK';
+    });
     if (UUID.test(user_id ?? '')) await step('Premium switches on and off', () => roundTrip(user_id));
   }
   return json(out);

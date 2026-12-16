@@ -153,3 +153,20 @@ html.lcn-in li:has(> a[href*="pmpro_level=1"]),html.lcn-in a.elementor-button[hr
 
 /* phones: less empty space above member-page titles, so the video sits higher */
 @media (max-width:760px){.lcn-wrap{padding-top:24px}.lcn-h1{font-size:34px;margin:0 0 16px!important}}
+
+/* ---------- my account: tabs + affiliate ---------- */
+.lcn-tabs{display:flex;gap:8px;margin:0 0 18px;border-bottom:1px solid var(--p-fence)}
+.lcn-tabs a{padding:10px 16px;font:600 16px var(--p-body);color:var(--p-soil)!important;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.lcn-tabs a[aria-current]{color:var(--p-ink)!important;border-color:#fb5b12}
+.af-link{display:flex;gap:10px;flex-wrap:wrap}.af-link input{flex:1 1 260px;min-width:0;font:500 15px var(--p-body);padding:12px 14px;border:1px solid #d9cdb8;border-radius:10px;background:#fffdf9;color:var(--p-ink)}
+.af-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:0 0 24px}
+.af-stats div{display:grid;gap:4px;padding:16px;border:1px solid var(--p-fence);border-radius:14px;background:var(--p-shell)}
+.af-stats b{font:600 24px var(--p-display);color:var(--p-ink)}.af-stats span{font-size:13px;color:var(--p-soil)}
+.af-rules{margin:0 0 18px;padding-left:20px;display:grid;gap:8px}.af-rules li{line-height:1.5}
+#content #afOut[disabled]{background:#c9c4ba!important;border-color:#c9c4ba!important;color:#55524b!important;opacity:1;cursor:not-allowed}
+.af-pay{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}.af-s{margin-left:8px;border-radius:99px;padding:3px 10px;font-size:13px;background:#fff1cf;color:#6b4a00}.af-s.paid{background:#e8f6ea;color:#0f3b13}.af-s.rejected{background:#eee;color:#444}
+.af-box{border:0;border-radius:18px;padding:28px;width:min(440px,calc(100vw - 32px));color:var(--p-ink)}.af-box::backdrop{background:rgba(15,40,18,.55)}
+.af-box h2{margin:0 0 4px;font-size:24px}.af-box select{font:inherit;padding:12px 14px;border:1px solid #d9cdb8;border-radius:10px;background:#fffdf9}
+@media (max-width:640px){.af-link .lcn-btn{flex:1}}
+.af-box select.af-sel{height:auto;min-height:46px;line-height:1.3;color:var(--p-ink)}
+.elementor-swiper-button.swiper-button-lock{display:none!important}
