@@ -1,22 +1,5 @@
 // Stripe billing portal (receipts, change card, cancel) for website subscribers.
-import { admin, json, preflight, siteOf, st, StripeError, stripeKey } from '../_shared/web.ts';
-
-const KEY = 'stripe_portal_config';
-
-/** Our own portal settings, made once: the account's default belongs to the other business and may not allow cancelling. */
-async function portalConfig(fresh = false): Promise<string> {
-  if (!fresh) {
-    const { data } = await admin.from('web_private').select('value').eq('key', KEY).maybeSingle();
-    if (data?.value) return data.value;
-  }
-  const c = await st('billing_portal/configurations', {
-    'business_profile[headline]': 'Little Chick Nest membership',
-    'features[invoice_history][enabled]': 'true', 'features[payment_method_update][enabled]': 'true',
-    'features[subscription_cancel][enabled]': 'true', 'features[subscription_cancel][mode]': 'at_period_end',
-  });
-  await admin.from('web_private').upsert({ key: KEY, value: c.id });
-  return c.id;
-}
+import { admin, json, portalConfig, preflight, siteOf, st, StripeError, stripeKey } from '../_shared/web.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return preflight();

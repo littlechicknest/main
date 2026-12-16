@@ -1,7 +1,7 @@
 // Stripe -> website memberships + their history. Only handles Premium subscriptions; the shop's own webhook is separate.
 // Events can arrive late, twice or out of order, so the current subscription is always read back from Stripe.
 // deno-lint-ignore-file no-explicit-any
-import { admin, saveSubscription, st } from '../_shared/web.ts';
+import { admin, saveSubscription, st, ticket } from '../_shared/web.ts';
 
 const enc = new TextEncoder();
 async function verify(payload: string, header: string, secret: string) {
@@ -40,9 +40,10 @@ async function handle(ev: any): Promise<string> {
     : ev.type === 'checkout.session.completed' ? (o.mode === 'subscription' ? o.subscription : null)
     : ev.type.startsWith('invoice.') ? o.subscription ?? o.parent?.subscription_details?.subscription : null; // moved in newer Stripe versions
   if (!ref) return 'skipped';
+  const t = await ticket();
   const sub = await st(`subscriptions/${typeof ref === 'string' ? ref : ref.id}`, undefined, 'GET');
   const paid = ev.type === 'invoice.paid' && o.amount_paid > 0 ? { at: o.status_transitions?.paid_at ?? ev.created, amount: o.amount_paid / 100 } : undefined;
-  const who = await saveSubscription(sub, paid);
+  const who = await saveSubscription(sub, t, paid);
   if (!who) return 'not ours';
   const s = story(ev.type, o, ev.data.previous_attributes);
   if (s) {
