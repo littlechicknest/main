@@ -170,3 +170,4 @@ html.lcn-in li:has(> a[href*="pmpro_level=1"]),html.lcn-in a.elementor-button[hr
 @media (max-width:640px){.af-link .lcn-btn{flex:1}}
 .af-box select.af-sel{height:auto;min-height:46px;line-height:1.3;color:var(--p-ink)}
 .elementor-swiper-button.swiper-button-lock{display:none!important}
+.af-amt{display:flex;gap:8px;align-items:stretch}.af-amt input{flex:1 1 auto;min-width:0}.af-amt .lcn-btn{white-space:nowrap;padding-inline:14px}

@@ -1,4 +1,4 @@
-// The announcement card on the home page (Admin > Home card): label, title, text, countdown, and a picture or a live video.
+// The announcement card on the home page (Admin > Home card): label, title, text, countdown, and pictures (a slideshow) or a live video.
 import { img } from './data.js';
 
 const card = () => document.getElementById('lcnCard');
@@ -12,13 +12,34 @@ export function videoSrc(v) {
   return /^https:\/\//.test(s) ? s : '';
 }
 
+/** The card's pictures: a list now, one picture in cards saved before. */
+export function cardImages(c) {
+  const list = Array.isArray(c?.images) ? c.images : c?.image ? [c.image] : [];
+  return list.filter(u => typeof u === 'string' && u.trim());
+}
+
+/** More than one picture: they take turns, fading into each other. */
+function slides(box, list, alt, every) {
+  const pics = list.map((u, n) => { const i = new Image(); i.src = img(u); i.alt = n ? '' : alt; i.decoding = 'async'; if (n) i.loading = 'lazy'; i.className = n ? '' : 'on'; return i; });
+  box.append(...pics);
+  if (pics.length < 2) return;
+  box.classList.add('lcn-slides');
+  let at = 0;
+  box._slides = setInterval(() => {
+    if (document.hidden) return;
+    const next = (at + 1) % pics.length, show = () => { pics[at].classList.remove('on'); pics[next].classList.add('on'); at = next; };
+    if (pics[next].complete) show(); else pics[next].loading = 'eager'; // not loaded yet: try again next turn
+  }, Math.min(30, Math.max(2, Number(every) || 5)) * 1000);
+}
+
 function media(box, c) {
-  const want = c.media === 'image' && c.image ? 'image:' + c.image : c.media === 'video' && videoSrc(c.video) ? 'video:' + videoSrc(c.video) : 'none';
+  const list = cardImages(c);
+  const want = c.media === 'image' && list.length ? 'image:' + list.join('|') + '@' + (c.every || 5) : c.media === 'video' && videoSrc(c.video) ? 'video:' + videoSrc(c.video) : 'none';
   box.hidden = want === 'none';
   if (box.dataset.now === want) return; // the saved copy and the fresh copy agree: leave a playing video alone
-  box.dataset.now = want; box.replaceChildren();
+  box.dataset.now = want; clearInterval(box._slides); box.classList.remove('lcn-slides'); box.replaceChildren();
   if (want.startsWith('image:')) {
-    const i = new Image(); i.src = img(c.image); i.alt = c.title || ''; i.decoding = 'async'; box.append(i);
+    slides(box, list, c.title || '', c.every);
   } else if (want.startsWith('video:')) {
     const f = document.createElement('iframe'); const src = videoSrc(c.video);
     f.title = c.title || 'Live video'; f.allow = 'autoplay; encrypted-media; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
