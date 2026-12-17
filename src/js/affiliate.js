@@ -57,7 +57,7 @@ function draw(root, a) {
     };
     return;
   }
-  const link = `${location.origin}${L.base}?ref=${a.code}`, have = Math.max(0, Number(a.available) || 0), asked = Number(a.requested) > 0;
+  const link = `${location.origin}${L.base}registration/?ref=${a.code}`, have = Math.max(0, Number(a.available) || 0), asked = Number(a.requested) > 0;
   const can = !a.blocked && !asked && have >= 5;
   const stats = [['Invited sign-ups', a.signups], ['Paid for Premium', a.converted], ['Available', pounds(have)], ...(Number(a.pending) > 0 ? [['Being checked', pounds(a.pending)]] : []), ['Total withdrawn', pounds(a.withdrawn)]];
   root.innerHTML = `

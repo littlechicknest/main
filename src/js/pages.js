@@ -48,7 +48,10 @@ const wireGoogle = (root, out, back) => root.querySelectorAll('[data-google]').f
 function loginPage(root) {
   // WordPress (kept for the shop's printing) sends its admins here: pass them on to WordPress's own log in
   if (L.base === '/' && /^\/wp-admin(\/|$)/.test(safeBack() || '')) return location.replace('/wp-login.php?redirect_to=' + encodeURIComponent(location.origin + safeBack()));
-  let mode = location.hash === '#signup' ? 'signup' : 'signin';
+  // an invite link (registration/?ref=…): a friendly hello, sign up first, then straight to Premium
+  const invited = params.has('ref') && !!inviteCode(), next = invited ? 'premium/' : null;
+  if (invited) getUser().then(u => u && location.replace(L.base + 'premium/')).catch(() => {}); // already has an account: nothing to sign up for
+  let mode = location.hash === '#signup' || invited ? 'signup' : 'signin';
   const draw = () => {
     const T = {
       signin: ['Log in', 'One account for the live cams and the shop.'],
@@ -58,7 +61,8 @@ function loginPage(root) {
     }[mode];
     root.innerHTML = `
       <div class="lcn-card lcn-narrow lcn-auth">
-        <h1>${T[0]}</h1><p class="lcn-sub">${T[1]}</p>
+        ${invited && mode === 'signup' ? '<div class="lcn-invited"><b>A friend invited you to Little Chick Nest!</b><span>Create your free account, then get Premium to watch every camera of our happy hens, live.</span></div>' : ''}
+        <h1>${T[0]}</h1><p class="lcn-sub">${invited && mode === 'signup' ? 'It takes a minute. Same account works in the shop.' : T[1]}</p>
         ${mode === 'signin' || mode === 'signup' ? `${googleBtn('Continue with Google')}<div class="lcn-or"><span>or use your email</span></div>` : ''}
         <form class="lcn-form" novalidate>
           ${mode === 'signup' ? '<label>Your name<input name="name" autocomplete="name" required></label>' : ''}
@@ -73,7 +77,7 @@ function loginPage(root) {
       </div>`;
     root.querySelectorAll('[data-m]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); mode = a.dataset.m; draw(); }));
     const form = $('form', root), out = $('.lcn-msg', root);
-    wireGoogle(root, out);
+    wireGoogle(root, out, safeBack() || (next && L.base + next));
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
@@ -84,9 +88,9 @@ function loginPage(root) {
           if (error) throw error;
           go(safeBack() || 'membership-account');
         } else if (mode === 'signup') {
-          const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.password, options: { data: { full_name: f.name?.trim(), ref: inviteCode() || undefined }, emailRedirectTo: location.origin + L.base + 'membership-account' } });
+          const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.password, options: { data: { full_name: f.name?.trim(), ref: inviteCode() || undefined }, emailRedirectTo: location.origin + L.base + (next || 'membership-account') } });
           if (error) throw error;
-          if (data.session) go(safeBack() || 'live-cam');
+          if (data.session) go(safeBack() || next || 'live-cam');
           else msg(out, 'Check your inbox and tap the link to confirm your email. Then log in.', true);
         } else if (mode === 'forgot') {
           const { error } = await sb.auth.resetPasswordForEmail(f.email.trim(), { redirectTo: location.origin + L.base + 'password-recovery' });
