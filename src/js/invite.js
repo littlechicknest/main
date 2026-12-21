@@ -73,18 +73,14 @@ function page({ running: p, withdraw: w }) {
   <p class="iv-small"><a class="iv-ta" href="#terms">Terms apply</a>. A free account is all you need.</p>
 </div>${picture}</section>
 
+<h2 id="how">How to use it: 6 easy steps</h2>
+${howTo(p, w)}
+
 <h2>What you ${e}</h2>
 <p class="iv-lead">${offer ? `If your friend first pays for Premium between ${between} inclusive, you ${e} rewards for ${top === null ? 'every paid month' : n === 1 ? 'their first paid month' : `up to ${num(n)} paid months, including renewals after the offer ends`}.` : `When a friend you invited pays for Premium, you ${e}:`}</p>
 <div class="iv-two">${cards.map(([a, b, c]) => `<div class="lcn-card"><b class="iv-sum">${a}</b><p><b>${b}</b></p><p>${c}</p></div>`).join('')}</div>
 <p class="iv-small iv-gap">${top === null ? 'This goes on for as long as your friend keeps paying for Premium.' : n > 1 ? `${cap(num(n))} paid months add up to <b>${cash(top)}</b>: ${sum}. Subscription commission stops after month ${num(n)}, even if your friend stays with us.` : 'There is one reward for each friend.'}${same ? ` Friends in one home, on the same wifi, can each join with your link too: see <a href="#same-ip">the same internet connection</a> below.` : ''}</p>
 ${shop ? `<h2>${cap(e)} ${p.shop_percent}% on shop sales</h2><p>You also ${e} ${p.shop_percent}% on each item someone buys through your link. For example, a £20 item ${e === 'earn' ? 'earns' : 'gives'} you ${cash(20 * p.shop_percent / 100)}. Delivery does not count.${top !== null ? ` Shop commission is separate from the ${cash(top)} subscription limit.` : ''}</p>` : ''}
-
-<h2>How to get started</h2>
-<ol class="iv-steps">
-  <li><b>Get your link</b><span>Log in or create a free account. Open My account and choose Invite friends. You don't need Premium to take part.</span></li>
-  <li><b>Share your link</b><span>Send it to friends or share it with your followers. If you post it publicly, label your post as an ad and say that you ${e === 'earn' ? 'earn commission' : 'get a reward'}.</span></li>
-  <li><b>Follow your ${e === 'earn' ? 'earnings' : 'rewards'}</b><span>Each payment that counts adds to your balance in My account.</span></li>
-</ol>
 
 <h2>Getting paid</h2>
 <p>Once your total balance reaches ${cash(w.min)}, choose Withdraw in your account. We check each request${w.days.length ? ` and process payouts on the ${days(w)} of each month` : ' and send the money by hand, so it does not arrive instantly'}.${need > 1 && need < 13 ? ` You don't have to wait for renewals: if ${num(need)} new friends each pay for their first month${offer ? ' during the offer' : ''}, you ${e} ${need} × ${cash(p.months[0])} = ${cash(need * p.months[0])} and can ask for a withdrawal.` : ''}</p>
@@ -105,6 +101,22 @@ ${shop ? `<h2>${cap(e)} ${p.shop_percent}% on shop sales</h2><p>You also ${e} ${
   <p>These terms are part of our <a href="${L.base}terms-conditions">Terms &amp; Conditions</a>. How we use IP addresses is in our <a href="${L.base}privacy-policy">Privacy Policy</a>.</p>
 </section>
 <p class="iv-end">${button} <a class="iv-more" href="${L.base}faq">More questions and answers</a></p>`;
+}
+
+/** "How to use it" in six plain steps, for the page and for My account. */
+export function howTo(p, w) {
+  const e = p.key === 'new' ? 'earn' : 'get', sum = p.months.reduce((t, a) => t + a, 0);
+  const steps = [
+    ['Make a free account', 'Press <b>Log in</b> at the top of the page. New here? Make an account. It is free.'],
+    ['Get your link', 'Go to <b>My account</b>, then <b>Invite friends</b>. Press the orange <b>Get my invite link</b> button. Your link is your own special web address.'],
+    ['Copy your link', 'Press <b>Copy link</b>. Now your phone or computer remembers it, ready to paste.'],
+    ['Send it to a friend', '<b>The most important step!</b> Open WhatsApp, Messenger, text or email. Press and hold where you type, choose <b>Paste</b>, then press <b>Send</b>.'],
+    ['Your friend joins', 'Your friend taps <b>your</b> link, makes a free account, then pays for Premium.'],
+    [`You ${e} money`, `For each friend who pays:<br>${p.months.map((a, i) => `Paid month ${i + 1}: <b>${cash(a)}</b>`).join('<br>')}${p.later > 0 ? `<br>Every month after that: <b>${cash(p.later)}</b>` : `<br>That is up to <b>${cash(sum)}</b> for each friend.`}<br>When you have <b>${cash(w.min)}</b>, press <b>Withdraw</b> in My account.`],
+  ];
+  return `<ol class="iv-steps">${steps.map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join('')}</ol>
+<p><b>No link sent = no money.</b> Your friend must use your link, and must be new to Little Chick Nest.</p>
+<p class="lcn-sub">Sharing on Facebook, TikTok or YouTube? Write <b>Ad</b> at the start and say you ${e === 'earn' ? 'earn money' : 'get a reward'} from it. Only people aged 18 or over can be paid, so ask a grown-up if you are younger.</p>`;
 }
 
 /** The Invite friends page. */

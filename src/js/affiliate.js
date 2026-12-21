@@ -1,7 +1,7 @@
 // Affiliates: remembers the invite code of a link (?ref=...), hands it over after sign-up, and draws My account > Invite friends.
 // All sums and rules live in the database; this page only shows them.
 import { sb } from './data.js';
-import { info, rules, cash, WAYS, nextPayday, adLine } from './invite.js';
+import { info, rules, cash, WAYS, nextPayday, adLine, howTo } from './invite.js';
 
 const L = window.LCN || { base: '/' };
 const KEY = 'lcn-invite', DAYS = 30;
@@ -51,7 +51,7 @@ function draw(root, a, now) {
   if (!a?.code && !p) { root.innerHTML = '<section class="lcn-card"><h2>Invite friends to the nest</h2><p>Our invite programme is taking a break right now. Please look here again soon.</p></section>'; return; }
   if (!a?.code) {
     root.innerHTML = `<section class="lcn-card"><h2>Invite friends to the nest</h2><p>Share your own link and ${p.key === 'new' ? 'earn' : 'get'} rewards when friends join.</p>${RULES}
-      <div class="lcn-actions"><button class="lcn-btn" id="afJoin">Get my invite link</button></div><div class="lcn-msg" hidden></div></section>`;
+      <div class="lcn-actions"><button class="lcn-btn" id="afJoin">Get my invite link</button></div><div class="lcn-msg" hidden></div></section>${p ? `<section class="lcn-card"><h2>How to use it: 6 easy steps</h2>${howTo(p, w)}</section>` : ''}`;
     $('#afJoin', root).onclick = async e => {
       const b = e.currentTarget; b.disabled = true;
       const { data, error } = await sb.rpc('web_affiliate_join');
@@ -75,6 +75,7 @@ function draw(root, a, now) {
       <p>${asked ? `You asked for ${pounds(a.requested)}. We are checking it${payday ? `. Our next payout day is ${payday}` : ' and will send it soon'}. You can ask again once it is paid.` : can ? `You have ${pounds(have)}. Take it all, or only part of it (from ${cash(w.min)}).${payday ? ` Next payout day: ${payday}.` : ''}` : `You can withdraw once you have ${pounds(w.min)}. You have ${pounds(have)}.`}</p>
       <button class="lcn-btn" id="afOut" ${can ? '' : 'disabled'}>Withdraw</button>
       ${a.payouts.length ? `<ul class="af-pay">${a.payouts.map(p => `<li><b>${pounds(p.amount)}</b> by ${WAYS[p.method]?.[0] || esc(p.method)}, ${new Date(p.paid_at || p.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} <span class="af-s ${esc(p.status)}">${STATE[p.status] || ''}</span></li>`).join('')}</ul>` : ''}</section>
+    ${p ? `<section class="lcn-card"><h2>How to use it: 6 easy steps</h2>${howTo(p, w)}</section>` : ''}
     ${p ? `<section class="lcn-card"><h2>How it works</h2>${RULES}</section>` : ''}
     <dialog class="af-box" aria-labelledby="afT"><form class="lcn-form" method="dialog" novalidate><h2 id="afT">Withdraw</h2><p class="lcn-sub">You have ${pounds(have)} available.</p>
       <label>How should we send it?<select name="method" class="af-sel">${w.methods.map(m => `<option value="${esc(m)}">${WAYS[m]?.[0] || esc(m)}</option>`).join('')}</select></label>
