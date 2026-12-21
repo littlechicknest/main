@@ -34,7 +34,7 @@ function story(type: string, o: any, prev: any): { kind: string; amount?: number
   return null;
 }
 
-/** The exact payment behind an invoice, with Stripe's anonymous name for its card, so one card can not collect rewards for many accounts. Null = the key may not read it: the admin is asked to look. */
+/** The exact payment behind an invoice, so a refund or dispute of it later takes back its own reward. Null = the key may not read it: the reward gets a note for the admin. */
 async function chargeOf(invoice: any): Promise<any> {
   const id = (x: any) => (typeof x === 'string' ? x : x?.id);
   try {
@@ -50,8 +50,12 @@ async function chargeOf(invoice: any): Promise<any> {
 
 async function handle(ev: any): Promise<string> {
   const o = ev.data.object;
-  if (ev.type === 'charge.refunded' || ev.type === 'charge.dispute.created') { // only matters when that payment earned an affiliate £1
-    const n = await rpc<number>('web_affiliate_refunded', ev.type === 'charge.refunded' ? { p_charge: o.id, p_why: 'Payment refunded' } : { p_charge: typeof o.charge === 'string' ? o.charge : o.charge.id, p_why: 'Payment disputed' });
+  if (ev.type === 'charge.refunded' || ev.type === 'charge.dispute.created') { // only matters when that payment earned the inviter a reward
+    const id = (x: any) => (typeof x === 'string' ? x : x?.id), why = ev.type === 'charge.refunded' ? 'Payment refunded' : 'Payment disputed';
+    // shop commission is kept under the payment's pi_ number. A refunded shop order is seen by the database itself, a disputed one only here
+    const ids = ev.type === 'charge.refunded' ? [o.id] : [id(o.charge), id(o.payment_intent)].filter(Boolean);
+    let n = 0;
+    for (const p_charge of ids) n += await rpc<number>('web_affiliate_refunded', { p_charge, p_why: why });
     return n ? 'affiliate reward taken back' : 'no affiliate reward';
   }
   const ref = ev.type.startsWith('customer.subscription.') ? o.id
@@ -77,10 +81,10 @@ async function handle(ev: any): Promise<string> {
       .upsert({ id: ev.id, ...who, ...s, stripe_subscription: sub.id, at: new Date(ev.created * 1000).toISOString() }, { onConflict: 'id', ignoreDuplicates: true });
     if (error) throw error;
   }
-  // last, so Premium and the history are already saved. Safe to repeat: each invited person counts once.
+  // last, so Premium and the history are already saved. Safe to repeat: each invoice counts once. Which programme and how much: the database decides.
   if (paid) {
     const charge = await chargeOf(o);
-    console.log('affiliate', await rpc('web_affiliate_paid', { p_user: who.user_id, p_tx: o.id, p_paid_at: new Date(paid.at * 1000).toISOString(), p_amount: paid.amount, p_charge: charge?.id ?? null, p_card: charge?.payment_method_details?.card?.fingerprint ?? null }));
+    console.log('affiliate', await rpc('web_affiliate_paid', { p_user: who.user_id, p_tx: o.id, p_paid_at: new Date(paid.at * 1000).toISOString(), p_amount: paid.amount, p_charge: charge?.id ?? null }));
     if (charge?.amount_refunded > 0 || charge?.disputed) await rpc('web_affiliate_refunded', { p_charge: charge.id, p_why: 'Payment refunded or disputed' });
   }
   return s?.kind ?? 'saved';

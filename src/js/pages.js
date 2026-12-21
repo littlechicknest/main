@@ -2,6 +2,7 @@
 // Two plans only: Free (any signed-in account) and Premium (£5.99/month).
 import { sb, img } from './data.js';
 import { mountPlayer } from './player.js';
+import { learn } from './breaks.js';
 import { FLOCK_APPS } from './flock.js';
 import { affiliatePanel, claimInvite, inviteCode } from './affiliate.js';
 
@@ -49,8 +50,8 @@ function loginPage(root) {
   // WordPress (kept for the shop's printing) sends its admins here: pass them on to WordPress's own log in
   if (L.base === '/' && /^\/wp-admin(\/|$)/.test(safeBack() || '')) return location.replace('/wp-login.php?redirect_to=' + encodeURIComponent(location.origin + safeBack()));
   // an invite link (registration/?ref=…): a friendly hello, sign up first, then straight to Premium
-  const invited = params.has('ref') && !!inviteCode(), next = invited ? 'premium/' : null;
-  if (invited) getUser().then(u => u && location.replace(L.base + 'premium/')).catch(() => {}); // already has an account: nothing to sign up for
+  const invited = params.has('ref') && !!inviteCode(), toShop = invited && params.get('go') === 'shop', next = toShop ? 'registration/' + location.search : invited ? 'premium/' : null; // a shop link comes back here logged in, so the invite is saved before the shop opens
+  if (invited) getUser().then(async u => { if (!u) return; if (toShop) await claimInvite().catch(() => {}); location.replace(toShop ? SHOP : L.base + 'premium/'); }).catch(() => {}); // already has an account: nothing to sign up for
   let mode = location.hash === '#signup' || invited ? 'signup' : 'signin';
   const draw = () => {
     const T = {
@@ -61,7 +62,7 @@ function loginPage(root) {
     }[mode];
     root.innerHTML = `
       <div class="lcn-card lcn-narrow lcn-auth">
-        ${invited && mode === 'signup' ? '<div class="lcn-invited"><b>A friend invited you to Little Chick Nest!</b><span>Create your free account, then get Premium to watch every camera of our happy hens, live.</span></div>' : ''}
+        ${invited && mode === 'signup' ? `<div class="lcn-invited"><b>A friend invited you to Little Chick Nest!</b><span>${toShop ? 'Create your free account or log in, and we take you to our shop.' : 'Create your free account, then get Premium to watch every camera of our happy hens, live.'}</span></div>` : ''}
         <h1>${T[0]}</h1><p class="lcn-sub">${invited && mode === 'signup' ? 'It takes a minute. Same account works in the shop.' : T[1]}</p>
         ${mode === 'signin' || mode === 'signup' ? `${googleBtn('Continue with Google')}<div class="lcn-or"><span>or use your email</span></div>` : ''}
         <form class="lcn-form" novalidate>
@@ -86,7 +87,7 @@ function loginPage(root) {
         if (mode === 'signin') {
           const { error } = await sb.auth.signInWithPassword({ email: f.email.trim(), password: f.password });
           if (error) throw error;
-          go(safeBack() || 'membership-account');
+          go(safeBack() || (toShop && next) || 'membership-account');
         } else if (mode === 'signup') {
           const { data, error } = await sb.auth.signUp({ email: f.email.trim(), password: f.password, options: { data: { full_name: f.name?.trim(), ref: inviteCode() || undefined }, emailRedirectTo: location.origin + L.base + (next || 'membership-account') } });
           if (error) throw error;
@@ -114,7 +115,9 @@ function loginPage(root) {
 const fmt = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 async function accountPage(root) {
   const user = await getUser();
-  if (!user) return go('login?redirect_to=' + encodeURIComponent(location.pathname));
+  const invite = location.hash === '#affiliate' || params.get('tab') === 'invite'; // ?tab=invite survives the log in page, a # does not
+  if (!user) return go('login?redirect_to=' + encodeURIComponent(location.pathname + (invite ? '?tab=invite' : '')));
+  if (params.has('tab')) history.replaceState(null, '', location.pathname + (invite ? '#affiliate' : ''));
   root.innerHTML = '<div class="lcn-card"><p class="lcn-sub">Loading your account…</p></div>';
   await claimInvite().catch(() => {}); // before they can pay
   await sb.rpc('web_claim').then(() => {}, () => {}); // Premium bought on the old site or gifted by email
@@ -136,7 +139,7 @@ async function accountPage(root) {
         <div><h1>Hello, ${esc(first)}</h1><p class="lcn-sub">${esc(user.email)}</p></div>
         <span class="lcn-plan ${premium ? 'p' : ''}">${premium ? 'Premium' : 'Free'}</span>
       </header>
-      <nav class="lcn-tabs" aria-label="My account"><a href="#">Account</a><a href="#affiliate">Affiliate</a></nav>
+      <nav class="lcn-tabs" aria-label="My account"><a href="#">Account</a><a href="#affiliate">Invite friends</a></nav>
       <div id="tabAff" hidden></div><div id="tabAcc">
       ${premium ? `
       <section class="lcn-card lcn-acc-plan">
@@ -241,6 +244,7 @@ async function livePage(root) {
   catch { root.innerHTML = `<div class="lcn-card"><p class="lcn-sub">We could not load the cameras just now.</p><button class="lcn-btn" onclick="location.reload()">Try again</button></div>`; return; }
   const open = (cams || []).filter(c => !c.locked && (c.youtube_id || c.embed_html));
   const premium = tier === 'premium';
+  learn(open.map(c => c.slug)); // all at once, so switching camera does not have to wait
   if (premium) {
     root.innerHTML = `<h1 class="lcn-h1">Live cams</h1><div class="lcn-stage"></div>
       <div class="lcn-cam-list" role="group" aria-label="Choose a camera">${open.map((c, i) => `<button type="button" class="lcn-cam-pick${i ? '' : ' on'}" data-i="${i}" aria-pressed="${!i}"><span class="lcn-live-dot"></span><span class="t">${esc(c.title)}</span></button>`).join('')}</div>`;

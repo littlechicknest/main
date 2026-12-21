@@ -78,6 +78,10 @@ Deno.serve(async (req) => {
       return json({ premium: !!m?.stripe_customer && !!(await subscriptions(user.id, m.stripe_customer)).paid });
     }
 
+    // the invite programme counts first payments per IP address. Cloudflare sets this header itself, a visitor can't make it up
+    const ip = req.headers.get('cf-connecting-ip') ?? req.headers.get('x-real-ip');
+    if (ip) await rpc('web_saw_ip', { p_user: user.id, p_ip: ip }).catch((e) => console.error('ip not saved', e.message)); // never in the way of a payment
+
     let key: string | null = null;
     for (let i = 0; i < 20 && !(key = await rpc<string | null>('web_checkout_lock', { p_user: user.id })); i++) await new Promise((r) => setTimeout(r, 700));
     if (!key) return json({ error: 'Your payment page is already opening in another tab. Please wait a moment and try again.' }, 409);

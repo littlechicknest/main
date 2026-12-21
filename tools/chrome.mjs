@@ -97,7 +97,7 @@ export const footer = `<footer class="ftr">
     </div>
   </div>
   <div class="ftr-col"><h4>The flock</h4><a href="%BASE%our-hens">Our hens</a><a href="%BASE%our-chicks">Our chicks</a><a href="%BASE%live-cam">Live cam</a><a href="%BASE%kids-corner">Kids corner</a></div>
-  <div class="ftr-col"><h4>Members</h4><a href="%BASE%membership">Plans</a><a href="%BASE%premium">Premium</a><a href="%BASE%login">Log in</a><a href="#get-app">Get the app</a></div>
+  <div class="ftr-col"><h4>Members</h4><a href="%BASE%membership">Plans</a><a href="%BASE%premium">Premium</a><a href="%BASE%invite-friends/">Invite friends</a><a href="%BASE%login">Log in</a><a href="#get-app">Get the app</a></div>
   <div class="ftr-col"><h4>Help</h4><a href="%BASE%about">About us</a><a href="%BASE%faq">Help &amp; FAQ</a><a href="%BASE%contact-new">Contact us</a><a href="%BASE%shop/">Shop</a></div>
 </div>
 <div class="ftr-bot">

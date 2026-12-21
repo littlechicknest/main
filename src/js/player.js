@@ -1,5 +1,7 @@
 // Our own video player around YouTube (or an embed code): play/pause, sound, full screen.
 // YouTube's own controls and links are hidden behind a shield, so viewers stay on the site.
+import { learn, resting, restCard } from './breaks.js';
+
 let apiP;
 const ytApi = () => apiP ||= new Promise(res => {
   if (window.YT?.Player) return res(window.YT);
@@ -20,7 +22,7 @@ const ICON = {
 const iframeSrc = html => (String(html).match(/<iframe[^>]+src=["']([^"']+)["']/i) || [])[1] || (/^https:\/\//.test(String(html).trim()) ? String(html).trim() : '');
 const isFs = el => (document.fullscreenElement || document.webkitFullscreenElement) === el || el.classList.contains('lcn-fs');
 
-/** box: empty element. cam: { youtube_id?, embed_html?, title } */
+/** box: empty element. cam: { slug?, youtube_id?, embed_html?, title } */
 export function mountPlayer(box, cam, { autoplay = true } = {}) {
   box.classList.add('lcn-player');
   box.innerHTML = `<div class="lcn-player-media"></div><div class="lcn-player-shield" aria-hidden="true"></div>
@@ -30,33 +32,55 @@ export function mountPlayer(box, cam, { autoplay = true } = {}) {
   box.addEventListener('contextmenu', e => e.preventDefault());
   const media = box.querySelector('.lcn-player-media'), bar = box.querySelector('.lcn-player-bar');
   const btn = a => bar.querySelector(`[data-a=${a}]`);
-  let player = null, playing = autoplay, muted = true;
+  const key = cam.slug || cam.youtube_id;
+  let player = null, playing = autoplay, muted = true, rest = null, card = null, started = 0;
 
   const paint = () => {
-    btn('play').innerHTML = playing ? ICON.pause : ICON.play; btn('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    btn('sound').innerHTML = muted ? ICON.mute : ICON.sound; btn('sound').setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
+    if (btn('play')) { btn('play').innerHTML = playing ? ICON.pause : ICON.play; btn('play').setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+    if (btn('sound')) { btn('sound').innerHTML = muted ? ICON.mute : ICON.sound; btn('sound').setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off'); }
     btn('full').innerHTML = isFs(box) ? ICON.exit : ICON.full; box.classList.toggle('paused', !playing);
   };
 
-  if (cam.youtube_id) {
-    const t = document.createElement('div'); media.appendChild(t);
-    ytApi().then(YT => {
-      player = new YT.Player(t, {
-        host: 'https://www.youtube-nocookie.com', videoId: cam.youtube_id, width: '100%', height: '100%',
-        playerVars: { autoplay: autoplay ? 1 : 0, mute: 1, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3 },
-        events: {
-          onReady: e => { e.target.mute(); if (autoplay) e.target.playVideo(); },
-          onStateChange: e => { if (e.data === 1) playing = true; else if (e.data === 2) playing = false; paint(); },
-        },
+  const stop = () => { started++; try { player?.destroy?.(); } catch { /* it was still loading */ } player = null; media.replaceChildren(); };
+  const start = () => {
+    const mine = ++started; playing = autoplay; muted = true; media.replaceChildren();
+    if (cam.youtube_id) {
+      const t = document.createElement('div'); media.appendChild(t);
+      ytApi().then(YT => {
+        if (mine !== started) return; // the camera went to rest while YouTube was loading
+        player = new YT.Player(t, {
+          host: 'https://www.youtube-nocookie.com', videoId: cam.youtube_id, width: '100%', height: '100%',
+          playerVars: { autoplay: autoplay ? 1 : 0, mute: 1, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3 },
+          events: {
+            onReady: e => { if (mine !== started) return; e.target.mute(); if (autoplay) e.target.playVideo(); },
+            onStateChange: e => { if (mine !== started) return; if (e.data === 1) playing = true; else if (e.data === 2) playing = false; paint(); },
+          },
+        });
+        const f = media.querySelector('iframe'); if (f) { f.title = cam.title || 'Live camera'; f.setAttribute('allow', 'autoplay; encrypted-media'); }
       });
-      const f = media.querySelector('iframe'); if (f) { f.title = cam.title || 'Live camera'; f.setAttribute('allow', 'autoplay; encrypted-media'); }
-    });
-  } else {
-    // embed code from another provider: we can only frame it, its own buttons do the rest
-    const src = iframeSrc(cam.embed_html);
-    if (src) media.innerHTML = `<iframe src="${src.replace(/"/g, '&quot;')}" title="${(cam.title || 'Live camera').replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    box.querySelector('.lcn-player-shield').remove(); btn('play').remove(); btn('sound').remove();
-  }
+    } else {
+      // embed code from another provider: we can only frame it, its own buttons do the rest
+      const src = iframeSrc(cam.embed_html);
+      if (src) media.innerHTML = `<iframe src="${src.replace(/"/g, '&quot;')}" title="${(cam.title || 'Live camera').replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    }
+    paint();
+  };
+  if (!cam.youtube_id) { box.querySelector('.lcn-player-shield').remove(); btn('play').remove(); btn('sound').remove(); }
+
+  // rest times: the video is taken away, not only covered, so it makes no sound and uses no data
+  const look = () => {
+    const r = resting(key), was = rest; rest = r && JSON.stringify([r.title, r.text, r.image, r.timer]);
+    if (rest !== was) {
+      card?.remove(); card = null; box.classList.toggle('lcn-resting', !!r);
+      if (r) { if (!was) stop(); card = restCard(r); bar.before(card); } else start();
+    }
+    if (r) card.count(r);
+  };
+  learn([key]).then(() => {
+    if (!box.isConnected) return;
+    look(); if (!rest) start();
+    const t = setInterval(() => { if (box.isConnected) look(); else clearInterval(t); }, 1000);
+  });
 
   const toggle = () => { if (!player) return; playing ? player.pauseVideo() : player.playVideo(); playing = !playing; paint(); };
   box.querySelector('.lcn-player-shield')?.addEventListener('click', toggle);

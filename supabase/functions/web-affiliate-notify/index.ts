@@ -5,6 +5,7 @@
 // Without them nothing is sent: the admin panel still shows the request, and the affiliate still sees the answer on their account page.
 import { admin, json, preflight, UUID } from '../_shared/web.ts';
 
+const VIA: Record<string, string> = { paypal: 'PayPal', stripe: 'Stripe', payoneer: 'Payoneer', bank: 'bank transfer', card: 'card payout' };
 const env = (k: string) => Deno.env.get(k)?.trim() || '';
 const ADMIN_EMAIL = () => env('ADMIN_EMAIL') || 'littlechicknest@gmail.com';
 const post = async (url: string, body: unknown, headers: Record<string, string> = {}) => {
@@ -58,15 +59,16 @@ Deno.serve(async (req) => {
   const { data: p, error } = await admin.from('web_affiliate_payouts').select('email,amount_gbp,method,destination,status,admin_note,created_at').eq('id', id).maybeSingle();
   if (error || !p) return json({ error: 'Payout not found' }, 404);
 
-  const money = `£${Number(p.amount_gbp).toFixed(2)}`, via = p.method === 'paypal' ? 'PayPal' : 'Stripe';
+  const money = `£${Number(p.amount_gbp).toFixed(2)}`, via = VIA[p.method] ?? p.method;
+  const bank = p.method === 'bank'; // account numbers never go into an email or a chat
   const jobs: Record<string, Promise<string>> = {};
   const now = status ?? p.status; // what happened when the message was asked for
   if (now === 'pending') {
-    const text = `Someone asked for their affiliate money.\n\nWho: ${p.email}\nAmount: ${money}\nBy: ${via}\nSend it to: ${p.destination}\n\nCheck their invites, send the money, then press "Mark as paid":\nhttps://littlechicknest.com/panel-admin/#/affiliates`;
+    const text = `Someone asked for their affiliate money.\n\nWho: ${p.email}\nAmount: ${money}\nBy: ${via}\nSend it to: ${bank ? 'their bank account (open the admin page to see it)' : p.destination}\n\nCheck their invites, send the money, then press "Mark as paid":\nhttps://littlechicknest.com/panel-admin/#/affiliates`;
     jobs.email = email(ADMIN_EMAIL(), `Affiliate withdrawal request: ${money} by ${via}`, text);
     jobs.telegram = telegram(text);
   } else if (now === 'paid') {
-    jobs.email = email(p.email, `We have sent your ${money}`, `Hello,\n\nGood news: we have sent your affiliate money of ${money} by ${via} to ${p.destination}.${p.admin_note ? `\nReference: ${p.admin_note}` : ''}\n\nThank you for telling people about our hens!\nLittle Chick Nest`);
+    jobs.email = email(p.email, `We have sent your ${money}`, `Hello,\n\nGood news: we have sent your affiliate money of ${money} by ${via} to ${bank ? 'your bank account' : p.destination}.${p.admin_note ? `\nReference: ${p.admin_note}` : ''}\n\nThank you for telling people about our hens!\nLittle Chick Nest`);
   } else {
     jobs.email = email(p.email, 'About your affiliate withdrawal', `Hello,\n\nWe could not send your affiliate money of ${money}.${p.admin_note ? `\nReason: ${p.admin_note}` : ''}\nThe money is back in your affiliate balance. Please reply to this email if you have a question.\n\nLittle Chick Nest`);
   }
